@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Hedge Fund Research Sandbox</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142c31;--green:#006953;--mint:#c6f5da;--edge:#d7dfda;--grey:#536669;--paper:#f5f6f2}
+body{color:var(--ink);margin:0;background:var(--paper);font:16px/1.55 system-ui,-apple-system,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+button,input,textarea{font:inherit;color:inherit}button{background:white;border:1px solid var(--edge);border-radius:7px;padding:7px 13px;font-weight:600;font-size:14px;cursor:pointer}
+button:hover{background:#e8f8ef;color:var(--green)}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #be8425;outline-offset:2px}
+main,nav{max-width:1440px;margin:auto;padding:0 32px}header{background:#0d3436;color:#fff}
+nav,.row,.pillbar,.actions{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+nav{padding-block:18px}nav strong{font-size:16px;letter-spacing:-.3px;display:flex;align-items:center;gap:12px}
+nav button{background:transparent;border-color:#587371;font-size:13px}
+.logo{display:inline-block;width:19px;height:19px;background:linear-gradient(90deg,var(--mint) 23%,transparent 23% 38%,var(--mint) 38% 61%,transparent 61% 76%,var(--mint) 76%);transform:skew(-14deg)}
+.eyebrow,.small{color:var(--grey);font-size:13px}.eyebrow{font:600 12px/1.5 ui-monospace,monospace;color:var(--green);letter-spacing:1.5px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4vw,40px);line-height:1.22;letter-spacing:-.55px;margin:10px 0}
+h2{font-size:19px;letter-spacing:-.25px}.lead{padding:30px 0 20px}.lead p{max-width:1000px;color:var(--grey)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button.active,.primary{background:var(--green);border-color:var(--green);color:white}
+.primary:hover{background:#08483e;color:white}.board{display:grid;grid-template-columns:minmax(0, .88fr) minmax(0, 1.12fr);gap:20px;margin:20px 0}
+.card{background:white;border:1px solid var(--edge);border-radius:12px;overflow:hidden;min-width:0}
+.pad,.head{padding:22px 24px}.head{border-bottom:1px solid var(--edge);padding-block:16px}
+#brief{white-space:pre-line;font-size:16px;line-height:1.83;margin:15px 0;overflow-wrap:anywhere}
+#brief::first-line{font-weight:500}#rounds{display:flex;gap:5px}#rounds i{background:#d9e4df;height:5px;width:24px;border-radius:4px}#rounds i.on{background:#007e61}
+#docnav{margin-top:15px}#docnav button{font-size:13px;padding:5px 8px;font-weight:500}
+details{margin:13px 0}summary{color:var(--green);font-weight:600;cursor:pointer;font-size:14px}
+details p{margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+textarea{width:100%;min-height:144px;resize:vertical;border:1px solid #b8c9c0;border-radius:9px;padding:14px;background:#fdfefc;display:block;margin:10px 0 15px}
+.actions{justify-content:flex-start}.small{line-height:1.6}#note{margin:14px 0 0}.guide{padding:22px 26px;background:#ecf6ef;border:1px solid #cfdfd4;border-radius:10px}
+.guide p{margin-top:8px}footer{padding:20px 0 36px}.note{color:var(--grey)}
+#sample{background:#eff9f2;border-color:#a2cdbc;color:#055748}
+#sample:hover{background:#daf5e4}.modes{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#worked{border-top:1px solid var(--edge);margin-block:14px;padding-top:14px}
+#worked p{white-space:pre-line;overflow-wrap:anywhere;font-size:15px;line-height:1.8}
+#worked .memo{margin:10px 0 18px}#feedback{margin:10px 0}#feedback div{background:#f5f7f5;border-left:3px solid #4a977b;margin-bottom:10px;padding:12px 14px}
+#feedback div.fail{border-color:#ae472d;background:#fdf5f2}#feedback div.partial,#feedback div.absent{border-color:#cf8f34;background:#fcf8ef}
+#feedback b{font-size:13px}#feedback p{margin-top:5px}
+[hidden]{display:none!important}
+@media(max-width:830px){.board{grid-template-columns:1fr}main,nav{padding-inline:16px}.pad,.head{padding:16px}.lead{padding-top:20px}#source{height:380px}.tabs button{font-size:13px}nav strong{font-size:14px}.logo{width:14px;height:14px}#brief{font-size:15px}}
+
+#board{align-items:start}
+nav strong{letter-spacing:-.1px}
+.tools{background:#fafbf9;border-bottom:1px solid var(--edge);padding:12px 18px}
+.search,.pager{display:flex;align-items:center;gap:6px;min-width:0}
+.tools button,.filebar button,#refs button{font-size:13px;line-height:1.5;padding:4px 10px}
+.tools input{background:white;border:1px solid #cbd8d1;border-radius:6px;padding:6px 9px;min-width:0;font-size:14px}
+#query{flex:1}#number{width:76px}#matches{white-space:nowrap}.navrow{margin-top:10px;gap:6px;font-size:13px}
+#source{background:#fff;overflow:auto;font:13px/1.65 ui-monospace,"SFMono-Regular",Consolas,monospace;padding:10px 0;overscroll-behavior:contain;color:#263838;scrollbar-width:thin;height:clamp(325px,calc(100vh - 280px),680px)}
+#source>div{display:grid;grid-template-columns:60px minmax(0,1fr);padding-right:16px}
+#source .ln{font-size:12px;text-align:right;padding:1px 12px 0 0;color:#76817e;user-select:none}
+#source .raw{white-space:pre-wrap;overflow-wrap:anywhere;padding-left:12px;border-left:1px solid #e4e8e6}
+#source .target{background:#edf8f0}
+mark{background:#f7e5a7;color:#263838}mark.focus{background:#ffd085;outline:1px solid #b88431}
+.filebar{padding:11px 18px;border-top:1px solid var(--edge)}
+#refs{display:flex;flex-wrap:wrap;gap:7px}
+#ref-title{font-size:15px;margin:18px 0 10px}#refs button{text-align:left;font-weight:500}
+@media(min-width:831px){#board>.card:nth-child(2){position:sticky;top:10px}}
+@media(max-width:830px){.tools,.filebar{padding:12px}#source>div{grid-template-columns:48px minmax(0,1fr);padding-right:10px}
+#source .ln{padding-right:6px}#source .raw{padding-left:8px}
+#source{font-size:12px;height:420px}#number{width:70px}.navrow{justify-content:start;column-gap:18px}#matches{font-size:12px}}
+@media(max-width:430px){nav{gap:6px}nav strong{font-size:13px;gap:7px}nav button,.tools button{padding:5px 8px}.card>.head{padding:14px}#docnav{gap:5px}#query{width:110px}}
+</style>
+<header><nav><strong><i class="logo"></i> Hedge Fund Research Sandbox</strong><button id="lang"></button></nav></header>
+<main>
+<div class="lead"><div class="eyebrow" id="tag"></div><h1 id="title"></h1><p id="desc"></p></div>
+<div class="row"><div class="tabs"><button id="case01"></button><button id="case02"></button></div><div class="modes"><span class="small" id="local"></span><button id="sample"></button></div></div>
+<div class="board" id="board">
+<section class="card">
+<div class="head row"><h2 id="round" aria-live="polite"></h2><div id="rounds" aria-hidden="true"></div></div>
+<div class="pad"><div class="eyebrow" id="who"></div><div lang="zh-CN" id="brief"></div>
+<div id="worked" hidden>
+<div class="row"><div id="exampleTitle" class="eyebrow"></div><div id="steps" class="tabs"></div></div>
+<p id="memo" class="memo" lang="zh-CN"></p><h2 id="evaluation"></h2><div id="feedback"></div>
+<button id="next" class="primary"></button>
+</div>
+<div id="prior"></div>
+<div id="editor"><label for="answer" id="label"></label><textarea id="answer"></textarea></div>
+<div class="actions"><button class="primary" id="advance"></button><button id="save"></button><button id="reset"></button></div>
+<p id="note" class="small"></p></div>
+</section>
+<section class="card"><div class="head"><div class="row"><h2 id="folder"></h2><span id="count" class="small"></span></div><div id="docnav" class="tabs"></div></div>
+<div class="tools">
+<div class="search"><input type="search" id="query" autocomplete="off" spellcheck="false"><span id="matches" class="small" aria-live="polite"></span><button id="back">↑</button><button id="forward">↓</button></div>
+<div class="row navrow"><div class="pager"><button id="prev">‹</button><span id="lines"></span><button id="after">›</button></div>
+<div class="pager"><label id="line-label" for="number"></label><input id="number" type="number" min="1" step="1" required><button id="go"></button></div></div>
+</div>
+<article id="source" tabindex="0"></article>
+<div class="row filebar"><span class="small" id="current-name"></span><button id="download"></button></div>
+</section>
+</div>
+<section class="guide" id="guide" hidden><h2 id="review"></h2><p id="check"></p><p id="limits"></p><h3 id="ref-title"></h3><div id="refs"></div></section>
+<footer class="small" id="notice"></footer>
+</main>
+<script>
+'use strict';
+const payload=/*CASE_DATA*/;
+const {cases,files,refs}=payload;
+const el=id=>document.getElementById(id);
+const empty=()=>({draft:'',answers:[],doc:0,positions:{},seenExample:false});
+const runs={'01':empty(),'02':empty()};
+const reviewViews={'01':empty(),'02':empty()};
+const activeView=()=>sample?reviewViews[c]:runs[c];
+const pageLines=110;
+let sample=false, idx=0, c='01', zh=(location.hash.startsWith('#zh')||(!location.hash&&navigator.language.startsWith('zh')));
+const tr=(en,cn)=>zh?cn:en;
+function txt(id,en,cn){el(id).textContent=tr(en,cn)}
+function toggle(b,on){b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))}
+function btn(id,en,cn){el(id).title=tr(en,cn);el(id).setAttribute('aria-label',tr(en,cn))}
+function saveBlob(blob,name){
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+const labels={
+ 'ANT_20261026_S1.txt':['Oct 26 · S-1','10 月 26 日 · S-1'],
+ 'ANT_20261117_S1A3.txt':['Nov 17 · S-1/A','11 月 17 日 · S-1/A'],
+ 'ANT_roadshow_note.txt':['Roadshow note','路演摘记']
+};
+let lines=[],opened='',hits=[],at=-1,offset=0,focusLine=-1;
+const current=()=>activeView().positions[opened];
+function labelDocument(name){return tr(...labels[name])}
+function number(n){return n.toLocaleString('en-US')}
+function display(){
+ const end=Math.min(lines.length,offset+pageLines);
+ el('lines').textContent=number(offset+1)+'–'+number(end)+' / '+number(lines.length);
+ el('prev').disabled=offset===0;el('after').disabled=end===lines.length;
+ el('matches').textContent=el('query').value.trim()? (hits.length?(at+1)+' / '+number(hits.length):tr('No hits','无匹配')):'';
+ el('back').disabled=el('forward').disabled=hits.length===0;
+ const fragment=document.createDocumentFragment();
+ const q=el('query').value.trim(), re=q?new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'giu'):null;
+ for(let i=offset;i<end;i++){
+  const d=document.createElement('div'),num=document.createElement('span'),t=document.createElement('span');
+  num.className='ln';num.textContent=i+1;num.setAttribute('aria-hidden','true');
+  t.className='raw';
+  if(i===focusLine)d.className='target';
+  let last=0;
+  if(re)for(const match of lines[i].matchAll(re)){
+   const mark=document.createElement('mark');mark.textContent=match[0];
+   if(at>=0 && hits[at][0]===i && hits[at][1]===match.index)mark.className='focus';
+   t.append(lines[i].slice(last,match.index),mark);last=match.index+match[0].length;
+  }
+  t.append(lines[i].slice(last));d.append(num,t);fragment.append(d);
+ }
+ const view=el('source');view.replaceChildren(fragment);
+ view.scrollTop=0;
+ const target=view.querySelector('mark.focus')||view.querySelector('.target');
+ if(target && focusLine>=0)view.scrollTop=Math.max(0,target.getBoundingClientRect().top-view.getBoundingClientRect().top-70);
+ Object.assign(current(),{query:el('query').value,at,offset,focusLine,scroll:view.scrollTop});
+}
+function findAll(){
+ const q=el('query').value.trim();
+ hits=[];at=-1;
+ if(!q)return;
+ const re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'giu');
+ lines.forEach((s,i)=>{for(const m of s.matchAll(re))hits.push([i,m.index])});
+}
+function locate(i){
+ focusLine=Math.max(0,Math.min(lines.length-1,i));
+ offset=pageLines*Math.floor(focusLine/pageLines);
+ display();
+}
+function move(step){
+ if(!hits.length)return;
+ at=(at+step+hits.length)%hits.length;
+ locate(hits[at][0]);
+}
+function lookup(){
+ findAll();
+ if(hits.length)move(1);
+ else {focusLine=-1;display()}
+}
+function showDoc(i){
+ const name=cases[c].names[i],run=activeView(),view=el('source');
+ opened=name;run.doc=i;
+ view.lang=name===payload.note?'zh-CN':'en';
+ lines=files[name].split('\n');
+ if(lines.at(-1)==='')lines.pop();
+ Array.from(el('docnav').children).forEach((b,j)=>toggle(b,i===j));
+ el('current-name').textContent=name+'  ·  '+number(cases[c].signatures[name].bytes)+' B';
+ el('number').max=lines.length;el('number').value='';
+ const s=run.positions[name]??={query:'',at:-1,offset:0,focusLine:-1,scroll:0};
+ const previous=s.scroll;
+ el('query').value=s.query;findAll();
+ at=s.at;offset=s.offset;focusLine=s.focusLine;
+ display();view.scrollTop=previous;s.scroll=view.scrollTop;
+}
+el('source').onscroll=()=>{if(opened&&current())current().scroll=el('source').scrollTop};
+el('query').oninput=lookup;
+el('query').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();move(e.shiftKey?-1:1)}};
+el('back').onclick=()=>move(-1);el('forward').onclick=()=>move(1);
+el('prev').onclick=()=>{offset=Math.max(0,offset-pageLines);focusLine=-1;display()};
+el('after').onclick=()=>{if(offset+pageLines<lines.length){offset+=pageLines;focusLine=-1;display()}};
+el('go').onclick=()=>{
+ const k=Number(el('number').value);
+ if(!Number.isInteger(k)||k<1||k>lines.length){el('number').focus();el('number').reportValidity();return}
+ el('query').value='';findAll();locate(k-1);
+};
+el('number').onkeydown=e=>{if(e.key==='Enter')el('go').click()};
+el('download').onclick=()=>saveBlob(new Blob([files[opened]],{type:'text/plain;charset=utf-8'}),opened);
+function references(){
+ el('refs').replaceChildren();
+ if(el('guide').hidden)return;
+ txt('ref-title','Check the cited lines','原文定位 · 点击查看');
+ for(const [key,ranges] of Object.entries(refs)){
+  const name=key[0]==='A'?'ANT_20261026_S1.txt':'ANT_20261117_S1A3.txt';
+  const i=cases[c].names.indexOf(name);if(i<0)continue;
+  for(const [start,end] of ranges){
+   const a=document.createElement('button');
+   a.textContent=key+' · '+(key[0]==='A'?tr('Oct','10 月'):tr('Nov','11 月'))+' L'+start+'–'+end;
+   a.onclick=()=>{showDoc(i);el('query').value='';findAll();locate(start-1);el('source').scrollIntoView({block:'center'})};
+   el('refs').append(a);
+  }
+ }
+}
+function render(){
+ const run=runs[c],item=cases[c],n=sample?idx:run.answers.length,total=item.prompts.length,done=n===total;
+ document.documentElement.lang=zh?'zh-CN':'en';
+ txt('lang','中文','English');
+ txt('tag','RESEARCH DESK   /   2026','投研工作台   /   2026');
+ txt('title','Anthropic and its cloud partners','Anthropic 与云平台的合作');
+ txt('desc','Prepare a memo for the investment committee using the files available on the briefing date. The assignments are in Chinese.','请按委托当日可见的材料，独立检索原文，提交一页投委会意见。');
+ txt('case01','01   ·   October 27','01   ·   10 月 27 日');
+ txt('case02','02   ·   November 17','02   ·   11 月 17 日');
+ for(const id of Object.keys(runs))toggle(el('case'+id),c===id);
+ txt('local','In this tab only  /  No model calls','仅在本页处理  /  不调用模型');
+ txt('notice','This reader is for practice. It contains later prompts and worked answers. For blind runs, give the agent only the isolated tool.','此页供人阅读与试答，源文件包含后续追问及样卷。正式盲测时只让模型访问当轮隔离工作区。');
+ el('guide').hidden=true;
+ el('round').textContent=done?tr('Review your work','交卷复核'):tr('Turn ','第 ')+(n+1)+' / '+total+tr('',' 轮');
+ el('rounds').replaceChildren(...item.prompts.map((p,i)=>{const bar=document.createElement('i');if(i<=n)bar.className='on';return bar}));
+ txt('who',done?'COMPLETE':n?'FOLLOW-UP':'INVESTMENT COMMITTEE',done?'已交齐':n?'追加委托':'投委会委托');
+ el('brief').textContent=done?tr('Compare each submission with the notes below.','展开各轮原文，与下方复核要点对照。'):item.prompts[n];
+ txt('sample',sample?'Return to practice':'Review sample · spoilers',sample?'返回自行作答':'阅卷示例 · 含答案');
+ el('worked').hidden=!sample;
+ if(!sample){
+  for(const id of ['memo','steps','feedback','exampleTitle','evaluation','next'])el(id).replaceChildren();
+ }
+ el('prior').hidden=el('save').hidden=el('reset').hidden=el('note').hidden=sample;
+ if(sample){
+  const data=item.samples[idx];
+  txt('exampleTitle','TEACHING EXAMPLE','教学样卷 · 非实测');
+  txt('evaluation','Review notes','逐项批注');
+  el('memo').textContent=data.answer;
+  el('steps').replaceChildren(...item.samples.map((_,i)=>{
+   const btn=document.createElement('button');btn.textContent=tr('Turn ','第 ')+(i+1)+tr('',' 轮');
+   toggle(btn,i===idx);btn.onclick=()=>jump(i);return btn;
+  }));
+  const labels={pass:['Supported','成立'],fail:['Incorrect','错误'],partial:['Incomplete','不完整'],absent:['Missing','未给出']};
+  el('feedback').replaceChildren(...data.comments.slice().sort((a,b)=>['fail','partial','absent','pass'].indexOf(a[0])-['fail','partial','absent','pass'].indexOf(b[0])).map(([v,q,r])=>{
+   const div=document.createElement('div'), b=document.createElement('b'), p=document.createElement('p');
+   div.className=v;b.textContent=tr(...labels[v])+(q?'  ·  '+q:'');p.textContent=r;div.append(b,p);return div;
+  }));
+  txt('next',idx+1===total?'Read calculation notes':'Next turn',idx+1===total?'看复算说明':'看下一轮');
+ }
+ el('prior').replaceChildren();
+ run.answers.forEach((a,i)=>{
+  const d=document.createElement('details'),t=document.createElement('summary'),p=document.createElement('p'),v=document.createElement('p');
+  t.textContent=tr('View turn ','查看第 ')+(i+1)+tr('',' 轮题面与原稿');p.textContent=item.prompts[i];p.className='note';v.textContent=a;d.append(t,p,v);el('prior').append(d);
+ });
+ el('answer').value=run.draft;
+ el('answer').placeholder=tr('Write here or paste an answer…','在此撰写或粘贴答卷…');
+ txt('label','Research memo','研究意见');
+ el('editor').hidden=el('advance').hidden=done||sample;
+ el('advance').disabled=!run.draft.trim();
+ txt('advance',n===total-1?'Finish & review':'Submit & continue',n===total-1?'提交并复核':'提交并继续');
+ txt('save','Export JSON','导出记录');
+ el('save').disabled=!n;
+ txt('reset','Restart','重新开始');
+ txt('note','Submitted turns lock in this page. Export before closing. Unsaved drafts and other cases are excluded.','交卷后本页锁定该轮内容。关闭前请导出，文件仅含本题已交各轮。');
+ txt('folder','Source documents','研究资料');
+ const names=item.names;
+ const hint=tr('Search this file','检索当前文件');
+ el('query').placeholder=hint;el('query').setAttribute('aria-label',hint);
+ btn('back','Previous match','上个匹配');btn('forward','Next match','下个匹配');
+ btn('prev','Previous page','上一页');btn('after','Next page','下一页');
+ txt('line-label','Line','行号');txt('go','Go','跳转');txt('download','Save full text','保存原文');
+ el('count').textContent=names.length+tr(names.length===1?' file':' files',' 份材料');
+ el('docnav').replaceChildren(...names.map((name,i)=>{const b=document.createElement('button');b.textContent=labelDocument(name);b.title=name;b.onclick=()=>showDoc(i);return b}));
+ showDoc(activeView().doc);
+ const showReview=done||(sample&&n===total-1);el('guide').hidden=!showReview;
+ txt('review','Reviewer notes','复核要点');
+ references();
+ if(!showReview){el('check').textContent=el('limits').textContent=''}
+ else if(c==='01'){
+  txt('check','A2, A3, A5 · Incremental burden ≈ 2,700 ÷ (16,286 × 48% − 1,163 × 44%) = 36.96%. An alternative is to bound prior partner fees at 0–120 million USD. The current average proxy then spans 34.54–36.07%.','A2、A3、A5 · 新增负担约为 2,700 ÷（16,286 × 48% − 1,163 × 44%）= 36.96%。另一条路径是把去年同期伙伴费约束在 0 至 120 百万美元之间，当期平均负担约为 34.54% 至 36.07%。');
+  txt('limits','Check which estimate appeared before the hint. Partner coverage and timing can differ from marketplace sales. A negotiated rate remains unknown.','检查哪项测算在提示前就已出现。渠道伙伴费与云市场收入可能有覆盖范围和确认时点差异，具体合同费率仍未知。');
+ }else{
+  txt('check','A2, A5, B1, B3, B7 · Convert cumulative shares to amounts first. Q3 marketplace sales represent about (33,242 × 44% − 16,286 × 48%) ÷ 16,956 = 40.16% of Q3 revenue.','A2、A5、B1、B3、B7 · 先把累计占比还原成金额。三季度渠道收入占比约为（33,242 × 44% − 16,286 × 48%）÷ 16,956 = 40.16%。');
+  txt('limits','B3, B4, B5 · The combined expense ratio fell from 22% to 14% between Q1 and Q3. Mix and contract changes both helped. No individual commission is identified. Separate this from the Q2 to Q3 compute-cost effect.','B3、B4、B5 · 一季度至三季度，整项费用率从 22% 降至 14%。渠道占比与条款变化都有贡献，无法据此确定单家抽成。另核二季度至三季度的算力成本影响。');
+ }
+}
+function jump(i){idx=i;render();el('round').scrollIntoView({block:'start'})}
+el('sample').onclick=()=>{
+ sample=!sample;
+ if(sample)runs[c].seenExample=true;
+ idx=0;render();
+};
+el('next').onclick=()=>{if(idx+1===cases[c].prompts.length)el('guide').scrollIntoView();else jump(idx+1)};
+for(const key of Object.keys(runs))el('case'+key).onclick=()=>{c=key;sample=false;idx=0;render()};
+el('lang').onclick=()=>{zh=!zh;render()};
+el('answer').oninput=()=>{runs[c].draft=el('answer').value;el('advance').disabled=!runs[c].draft.trim()};
+el('advance').onclick=()=>{let r=runs[c];if(!r.draft.trim()||r.answers.length>=cases[c].prompts.length)return;r.answers.push(r.draft);r.draft='';render();(el('guide').hidden?el('round'):el('guide')).scrollIntoView({block:'nearest'})};
+el('reset').onclick=()=>{if((runs[c].draft||runs[c].answers.length)&&!confirm(tr('Clear this case on this page?','清空本题在此页的所有作答？')))return;runs[c]={...empty(),seenExample:runs[c].seenExample};render()};
+el('save').onclick=()=>{
+ const item=cases[c],out={mode:'practice',case:c,case_sha256:item.case_sha256,example_opened:runs[c].seenExample,answers:runs[c].answers};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));
+ const link=document.createElement('a');link.href=url;link.download='practice-'+c+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+render();
+</script>
+</html>

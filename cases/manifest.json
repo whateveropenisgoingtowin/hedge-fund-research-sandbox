@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "cases": {
+    "01": {
+      "materials": {
+        "ANT_20261026_S1.txt": {
+          "bytes": 1623243,
+          "sha256": "c5e906c451319a90e72d14023d9a0a78fd15a89b6178166950f7d23280e93d0a"
+        }
+      },
+      "prompts": [
+        {
+          "file": "brief.txt",
+          "bytes": 725,
+          "sha256": "cfb0e354c76de0429be83f618996dd617e0aaac801a82a4f2efd2a062b897add"
+        },
+        {
+          "file": "02.txt",
+          "bytes": 448,
+          "sha256": "16b63b0a40d4bd48facd48519c12d3f3e59255f00c67d56ccbc71730b74f116e"
+        },
+        {
+          "file": "03.txt",
+          "bytes": 297,
+          "sha256": "d253bd045a864f5080fd9c971851439d15bd04e934f803253a1584e948cfe151"
+        }
+      ]
+    },
+    "02": {
+      "materials": {
+        "ANT_20261026_S1.txt": {
+          "bytes": 1623243,
+          "sha256": "c5e906c451319a90e72d14023d9a0a78fd15a89b6178166950f7d23280e93d0a"
+        },
+        "ANT_20261117_S1A3.txt": {
+          "bytes": 1672831,
+          "sha256": "d4a8e5bfe827a82ed3ef22648f998c903cc231db63f00795654f82fa080affeb"
+        },
+        "ANT_roadshow_note.txt": {
+          "bytes": 870,
+          "sha256": "0dbcaa9a65122ae4b26e6b1a2054bc1d7bd64206a31afd96bd311611342d8312"
+        }
+      },
+      "prompts": [
+        {
+          "file": "brief.txt",
+          "bytes": 744,
+          "sha256": "edd32d1bc3497b3357e284f36a51eeb7d6d7a58381b8d840f0c8e0df322cacaf"
+        },
+        {
+          "file": "02.txt",
+          "bytes": 448,
+          "sha256": "16b63b0a40d4bd48facd48519c12d3f3e59255f00c67d56ccbc71730b74f116e"
+        }
+      ]
+    }
+  }
+}

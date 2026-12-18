@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Build the offline reader from the exact archived input bytes."""
+
+import argparse
+import json
+from pathlib import Path
+import sys
+
+from examples.worked import OCTOBER, NOVEMBER, REFERENCES
+import hfr
+
+
+def payload(roadshow_note=None):
+    catalog = hfr.ROOT / "cases"
+    source = catalog / "materials"
+    cases, files = {}, {}
+    for key in ("01", "02"):
+        spec = hfr.load_case(catalog, key)
+        materials = hfr.import_materials(source, spec, roadshow_note if key == "02" else None)
+        for name, data in materials.items():
+            files[name] = data.decode("utf-8")
+        samples = []
+        for answer, criteria, first, *extra in (OCTOBER if key == "01" else NOVEMBER):
+            comments = [list(x) for x in criteria.values()]
+            comments.extend([[x["verdict"], x["quote"], x["reason"]] for x in [first, *extra]])
+            samples.append(dict(answer=answer, comments=comments))
+        hfr.check(len(samples) == len(spec["prompts"]), "Missing example turn")
+        prompts = []
+        for p in spec["prompts"]:
+            data = hfr.read_file(catalog / key / p["file"])
+            hfr.match(p["file"], data, {k: p[k] for k in ("bytes", "sha256")})
+            prompts.append(data.decode("utf-8"))
+        cases[key] = dict(samples=samples, case_sha256=hfr.sha(hfr.encode(spec)),
+                          names=list(hfr.material_names(spec)), signatures=spec["materials"],
+                          prompts=prompts)
+    return dict(cases=cases, files=files, note=hfr.NOTE, refs=REFERENCES)
+
+
+def build(roadshow_note=None):
+    # Do not parse or transform filing text. The browser displays text nodes only.
+    data = json.dumps(payload(roadshow_note), ensure_ascii=False, separators=(",", ":"))
+    data = data.replace("<", r"\u003c").replace("\u2028", r"\u2028").replace("\u2029", r"\u2029")
+    template = hfr.read_file(hfr.ROOT / "ui" / "desk.html").decode("utf-8")
+    hfr.check(template.count("/*CASE_DATA*/") == 1, "Invalid template marker")
+    return template.replace("/*CASE_DATA*/", data).encode("utf-8")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="check an existing generated page")
+    parser.add_argument("--roadshow-note", type=Path, help="optional matching local note, requires a private --out")
+    parser.add_argument("--out", type=Path, help="private page outside the checkout")
+    args = parser.parse_args(argv)
+    if args.roadshow_note is not None:
+        hfr.check(args.out, "Choose a private --out outside the repository")
+    if args.out is not None:
+        hfr.check_outside_repository(args.out)
+    page = args.out if args.out is not None else hfr.ROOT / "index.html"
+    html = build(args.roadshow_note)
+    if args.check:
+        hfr.check(hfr.read_file(page) == html, "Page and source inputs differ")
+    elif args.out is not None:
+        hfr.write_new(page, html)
+    else:
+        hfr.check(not page.is_symlink(), "Refusing to overwrite a linked page")
+        page.write_bytes(html)
+    print(page.name, hfr.sha(html))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, KeyError, RuntimeError) as error:
+        print(f"Error: {error}", file=sys.stderr)
+        sys.exit(2)

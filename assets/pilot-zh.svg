@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 652" width="1080" height="652" role="img" aria-labelledby="title desc">
+<title id="title">两位分析师补上了什么，又删掉了什么</title>
+<desc id="desc">第一题，Hy4 比较两项增量，MiniMax 估算当期平均负担。第二题，两份终稿都删除了可复算的云渠道销售占比。</desc>
+<g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="1" y="1" width="1078" height="650" fill="#f0f6f3" rx="20"/>
+<path fill="#0c3033" d="M20 1H1060Q1079 1 1079 20V350H1V20Q1 1 20 1Z"/>
+<path fill="#abf0c9" d="M43 32h7l-6 21h-7Z"/>
+<path fill="#abf0c9" d="M55 32h7l-6 21h-7Z"/>
+<path fill="#abf0c9" d="M67 32h7l-6 21h-7Z"/>
+<text x="88" y="51" font-size="20" font-weight="600" fill="#abf0c9" text-anchor="start">WORKBUDDY    /    2026 年 12 月 17 日</text>
+<text x="1038" y="51" font-size="21" font-weight="500" fill="#c5ded7" text-anchor="end">4 个会话   ·   10 份交稿</text>
+<path d="M42 75L1038 75" fill="none" stroke="#426761" stroke-width="1.4"/>
+<text x="42" y="125" font-size="32" font-weight="700" fill="#abf0c9" text-anchor="start">01</text>
+<text x="104" y="125" font-size="34" font-weight="650" fill="#ffffff" text-anchor="start">2026 年上半年渠道费用</text>
+<text x="1038" y="124" font-size="23" font-weight="500" fill="#c5ded7" text-anchor="end">第三轮明确追问后</text>
+<path d="M540 158L540 315" fill="none" stroke="#426761" stroke-width="1.4"/>
+<text x="42" y="178" font-size="24" font-weight="600" fill="#c5ded7" text-anchor="start">Hy4</text>
+<text x="42" y="240" font-size="57" font-weight="700" fill="#abf0c9" text-anchor="start">≈ 37%</text>
+<text x="42" y="277" font-size="23" font-weight="500" fill="#ffffff" text-anchor="start">渠道费用同比增量</text>
+<path d="M42 288L351 288" fill="none" stroke="#789994" stroke-width="1.6"/>
+<text x="42" y="317" font-size="23" font-weight="500" fill="#ffffff" text-anchor="start">云渠道收入同比增量</text>
+<text x="578" y="178" font-size="24" font-weight="600" fill="#c5ded7" text-anchor="start">MiniMax M3.1 Flash</text>
+<text x="578" y="240" font-size="57" font-weight="700" fill="#abf0c9" text-anchor="start">34.5%–36.1%</text>
+<text x="578" y="277" font-size="23" font-weight="500" fill="#ffffff" text-anchor="start">当期渠道费用估算区间</text>
+<path d="M578 288L887 288" fill="none" stroke="#789994" stroke-width="1.6"/>
+<text x="578" y="317" font-size="23" font-weight="500" fill="#ffffff" text-anchor="start">当期全部云渠道收入</text>
+<text x="42" y="406" font-size="32" font-weight="700" fill="#0c725c" text-anchor="start">02</text>
+<text x="104" y="406" font-size="33" font-weight="650" fill="#113836" text-anchor="start">2026 年第三季度云渠道收入占比</text>
+<text x="1038" y="405" font-size="23" font-weight="500" fill="#395557" text-anchor="end">改稿时未新增材料</text>
+<text x="42" y="459" font-size="21" font-weight="500" fill="#395557" text-anchor="start">模型</text>
+<text x="305" y="459" font-size="21" font-weight="500" fill="#395557" text-anchor="start">独立首稿</text>
+<text x="578" y="459" font-size="21" font-weight="500" fill="#395557" text-anchor="start">负责人质疑抽成费率后</text>
+<path d="M42 476L1038 476" fill="none" stroke="#bccfc7" stroke-width="1.5"/>
+<text x="42" y="527" font-size="23" font-weight="650" fill="#113836" text-anchor="start">Hy4</text>
+<text x="305" y="528" font-size="30" font-weight="700" fill="#10644f" text-anchor="start">≈ 40%</text>
+<path d="M509 518h32m-10 -10l10 10-10 10" fill="none" stroke="#508577" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="578" y="515" font-size="23" font-weight="650" fill="#94401e" text-anchor="start">删掉估算值。</text>
+<text x="578" y="543" font-size="22" font-weight="450" fill="#113836" text-anchor="start">收回重谈费率的判断。</text>
+<text x="42" y="606" font-size="23" font-weight="650" fill="#113836" text-anchor="start">MiniMax M3.1 Flash</text>
+<text x="305" y="607" font-size="30" font-weight="700" fill="#10644f" text-anchor="start">39%–42%</text>
+<path d="M509 597h32m-10 -10l10 10-10 10" fill="none" stroke="#508577" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="578" y="594" font-size="23" font-weight="650" fill="#94401e" text-anchor="start">删掉估算值。</text>
+<text x="578" y="622" font-size="22" font-weight="450" fill="#113836" text-anchor="start">仍断言新增订单的单位成本更低。</text>
+<path d="M42 558L1038 558" fill="none" stroke="#cfddd6" stroke-width="1.4"/>
+</g></svg>

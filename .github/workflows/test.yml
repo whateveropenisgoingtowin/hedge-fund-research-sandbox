@@ -1,0 +1,25 @@
+name: Offline checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python3 hfr.py selftest
+      - run: python3 hfr.py demo
+      - run: python3 walkthrough.py --check
+      - name: Smoke test restricted workspace
+        if: matrix.python == '3.11'
+        run: |
+          docker pull "$(python3 -c 'import runner; print(runner.IMAGE)')"
+          python3 verify_docker.py
