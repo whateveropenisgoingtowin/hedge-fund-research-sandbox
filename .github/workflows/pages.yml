@@ -1,11 +1,14 @@
 name: Publish the standalone walkthrough
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pages.yml']
 permissions:
   contents: read
 jobs:
   bundle:
-    if: github.ref == 'refs/heads/main' && github.event.repository.private == false
+    if: github.ref == 'refs/heads/main' && github.event.repository.private == false && (github.event_name == 'workflow_dispatch' || github.event.before == '2b5e3193770885febdda2435a52fcfed69dbe9d5')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
