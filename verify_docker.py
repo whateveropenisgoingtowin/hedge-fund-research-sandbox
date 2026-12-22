@@ -90,12 +90,12 @@ def run_case(key, note, folder):
     spec = hfr.load_case(catalog, key)
     hfr.start(run, key, catalog / "materials", "infrastructure-check", catalog,
               roadshow_note=note if key == "02" else None)
-    expected = {"01/" + name: info for name, info in spec["materials"].items()}
+    expected = {}
     rounds = []
     cmd = [sys.executable, "-B", str(hfr.ROOT / "runner.py"), str(run)]
     for n, prompt in enumerate(spec["prompts"], 1):
-        path = f"{n:02d}/" + ("brief.txt" if n == 1 else "prompt.txt")
-        expected[path] = {k: prompt[k] for k in ("bytes", "sha256")}
+        for name, info in hfr.expected_inputs(spec, n).items():
+            expected[f"{n:02d}/" + name] = info
         check = subprocess.run(cmd + ["--", "python", "-I", "-c", PROBE], timeout=60,
                                capture_output=True, text=True)
         hfr.check(check.returncode == 0, f"Docker failed in {key}/{n}: {check.stderr.strip()[:600]}")
@@ -120,7 +120,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--roadshow-note", type=Path, help="optional byte-identical copy of the bundled case 02 note")
     args = parser.parse_args()
-    keys = ("01", "02")
+    keys = ("01", "02", "CSCO", "M4")
     catalog = hfr.ROOT / "cases"
     for key in keys:
         hfr.import_materials(catalog / "materials", hfr.load_case(catalog, key),

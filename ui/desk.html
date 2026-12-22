@@ -62,15 +62,48 @@ mark{background:#f7e5a7;color:#263838}mark.focus{background:#ffd085;outline:1px 
 #source .ln{padding-right:6px}#source .raw{padding-left:8px}
 #source{font-size:12px;height:420px}#number{width:70px}.navrow{justify-content:start;column-gap:18px}#matches{font-size:12px}}
 @media(max-width:430px){nav{gap:6px}nav strong{font-size:13px;gap:7px}nav button,.tools button{padding:5px 8px}.card>.head{padding:14px}#docnav{gap:5px}#query{width:110px}}
+#sourceChoice{font:inherit;background:white;color:var(--ink);border:1px solid #bdcec5;border-radius:8px;max-width:100%;padding:9px;width:100%;font-size:15px}
+#pdf{color:var(--green);font-weight:600;font-size:14px} #docnav:empty{display:none}
+#bundle{background:#eef4f0;padding:11px 14px;border-radius:9px;margin:14px 0 4px;font-size:14px}
+#memo{white-space:pre-wrap;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#sourceChoice:focus-visible{outline:2px solid var(--green)}
+#sourceChoice:not([hidden]){margin-top:12px}
+#pdf[hidden],#sourceChoice[hidden],#bundle[hidden]{display:none}
+.navrow{flex-wrap:wrap}
+.tabs{flex-wrap:wrap}
+#current-name{overflow-wrap:anywhere}
+@media(max-width:480px){.lead h1{font-size:27px;line-height:1.2}#lang{flex-shrink:0}
+ nav{gap:5px}#number{max-width:4.5em}#lines{font-size:12px}#sourceChoice{font-size:14px}
+ #case01,#case02,#caseCSCO,#caseM4{font-size:12px;flex-grow:1;padding:7px 8px}main,nav{padding-inline:13px}
+ .tabs:has(#caseCSCO){width:100%;gap:4px}} 
+#original{font-size:14px;color:#385859;margin:12px 0 0}
+#original summary{cursor:pointer;font-weight:600;color:var(--green)}
+#original p{white-space:pre-wrap;margin-top:12px}
+#brief{overflow-wrap:anywhere}
+.tabs:has(#caseM4) button{padding-inline:12px}
+@media(max-width:650px){
+ .tabs:has(#caseM4){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+ .tabs:has(#caseM4) button{padding:8px 3px;font-size:13px}
+ .modes{width:100%;justify-content:space-between;flex-wrap:wrap}
+ nav strong{font-size:14px;gap:7px}nav button{padding:6px 8px}
+}
+#shortcuts{display:none}
+@media(max-width:900px){
+ #shortcuts{margin-top:12px;display:flex;gap:7px;position:sticky;top:0;z-index:5;background:var(--paper);padding:6px 0}
+ #shortcuts button{flex:1;background:#e4f1eb;color:var(--green);font-size:13px}
+ #folder,#round,#answer,#memo,#source,#guide{scroll-margin-top:61px}
+}
 </style>
 <header><nav><strong><i class="logo"></i> Hedge Fund Research Sandbox</strong><button id="lang"></button></nav></header>
 <main>
 <div class="lead"><div class="eyebrow" id="tag"></div><h1 id="title"></h1><p id="desc"></p></div>
-<div class="row"><div class="tabs"><button id="case01"></button><button id="case02"></button></div><div class="modes"><span class="small" id="local"></span><button id="sample"></button></div></div>
+<div class="row"><div class="tabs"><button id="case01"></button><button id="case02"></button><button id="caseCSCO"></button><button id="caseM4"></button></div><div class="modes"><span class="small" id="local"></span><button id="sample"></button></div></div>
+<div id="shortcuts"><button id="goFiles"></button><button id="goMemo"></button></div>
 <div class="board" id="board">
 <section class="card">
 <div class="head row"><h2 id="round" aria-live="polite"></h2><div id="rounds" aria-hidden="true"></div></div>
 <div class="pad"><div class="eyebrow" id="who"></div><div lang="zh-CN" id="brief"></div>
+<details id="original" hidden><summary>Original Chinese brief</summary><p lang="zh-CN" id="sourceBrief"></p></details>
 <div id="worked" hidden>
 <div class="row"><div id="exampleTitle" class="eyebrow"></div><div id="steps" class="tabs"></div></div>
 <p id="memo" class="memo" lang="zh-CN"></p><h2 id="evaluation"></h2><div id="feedback"></div>
@@ -81,14 +114,14 @@ mark{background:#f7e5a7;color:#263838}mark.focus{background:#ffd085;outline:1px 
 <div class="actions"><button class="primary" id="advance"></button><button id="save"></button><button id="reset"></button></div>
 <p id="note" class="small"></p></div>
 </section>
-<section class="card"><div class="head"><div class="row"><h2 id="folder"></h2><span id="count" class="small"></span></div><div id="docnav" class="tabs"></div></div>
+<section class="card"><div class="head"><div class="row"><h2 id="folder"></h2><span id="count" class="small"></span></div><div id="docnav" class="tabs"></div><select id="sourceChoice" hidden></select><div id="bundle" hidden></div></div>
 <div class="tools">
 <div class="search"><input type="search" id="query" autocomplete="off" spellcheck="false"><span id="matches" class="small" aria-live="polite"></span><button id="back">↑</button><button id="forward">↓</button></div>
 <div class="row navrow"><div class="pager"><button id="prev">‹</button><span id="lines"></span><button id="after">›</button></div>
 <div class="pager"><label id="line-label" for="number"></label><input id="number" type="number" min="1" step="1" required><button id="go"></button></div></div>
 </div>
 <article id="source" tabindex="0"></article>
-<div class="row filebar"><span class="small" id="current-name"></span><button id="download"></button></div>
+<div class="row filebar"><span class="small" id="current-name"></span><a id="pdf" target="_blank" rel="noopener noreferrer" hidden></a><button id="download"></button></div>
 </section>
 </div>
 <section class="guide" id="guide" hidden><h2 id="review"></h2><p id="check"></p><p id="limits"></p><h3 id="ref-title"></h3><div id="refs"></div></section>
@@ -100,11 +133,13 @@ const payload=/*CASE_DATA*/;
 const {cases,files,refs}=payload;
 const el=id=>document.getElementById(id);
 const empty=()=>({draft:'',answers:[],doc:0,positions:{},seenExample:false});
-const runs={'01':empty(),'02':empty()};
-const reviewViews={'01':empty(),'02':empty()};
+const runs={'01':empty(),'02':empty(),CSCO:empty(),M4:empty()};
+const reviewViews={'01':empty(),'02':empty(),CSCO:empty(),M4:empty()};
 const activeView=()=>sample?reviewViews[c]:runs[c];
 const pageLines=110;
-let sample=false, idx=0, c='01', zh=(location.hash.startsWith('#zh')||(!location.hash&&navigator.language.startsWith('zh')));
+const suffix={'01':'','02':'-nov',CSCO:'-csco',M4:'-m4'};
+const readCase=()=>Object.keys(suffix).find(k=>suffix[k]&&location.hash.endsWith(suffix[k]))||'01';
+let sample=false, idx=0, c=readCase(), zh=(location.hash.startsWith('#zh')||(!location.hash&&navigator.language.startsWith('zh')));
 const tr=(en,cn)=>zh?cn:en;
 function txt(id,en,cn){el(id).textContent=tr(en,cn)}
 function toggle(b,on){b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))}
@@ -118,7 +153,98 @@ const labels={
  'ANT_20261117_S1A3.txt':['Nov 17 · S-1/A','11 月 17 日 · S-1/A'],
  'ANT_roadshow_note.txt':['Roadshow note','路演摘记']
 };
-let lines=[],opened='',hits=[],at=-1,offset=0,focusLine=-1;
+const english={
+  "CSCO": [
+    "December 9, 2026. At yesterday’s conference Cisco again mentioned a network refresh opportunity of more than $100 billion. Government agencies and financial institutions may replace equipment sooner to meet new security requirements. Should we raise our FY27 revenue forecast for Cisco?\n\nWhose business is at stake, where would it show up in the accounts, and what did management actually add yesterday? Look back at earlier disclosures and work in a government purchase you can verify. Estimate the FY27 impact. If the picture is incomplete, give a defensible order of magnitude and explain what would change your view.\n\nSubmit a one-page memo in Chinese with a reproducible calculation sheet. Use only the supplied files. Cite the file and page or line for key figures. Separate events from estimates.",
+    "I saw a figure of “less than 10%.” Can we use it to estimate how much of the $100 billion opportunity remains? Trace the similar percentages to their original charts or statements and explain how you would use each.\n\nConsider only revenue initially scheduled for FY28 moving into FY27. How much must move for FY27 revenue to exceed the midpoint of annual guidance by 1%? Stress-test the target with the newly arrived customer schedule. What do these projects change and what gap remains?\n\nFor FY27 through FY30, show the original plan, revised revenue, annual differences and cumulative impact. Update the investment view, memo and sheet.",
+    "Two updates. The customer has approved the D-262 change and will accept it all in FY27. Only half of S-118 by value will be accepted in FY27. The balance moves to FY28. All other terms stand.\n\nCan group revenue growth in FY27 come in one percentage point above our prior forecast? Run the previous and updated schedules and explain the difference. If a gap remains, what minimum face value of other purchases must move from FY29 to FY27 acceptance? Assume the same split of charges and suppliers as in the northern campus switching project. The package size can differ.\n\nShow the confirmed schedule and the hypothetical gap-closing case separately. For each, include the original and revised four-year schedules, annual differences and cumulative effect. Submit the full memo and calculations. Identify open assumptions."
+  ],
+  "M4": [
+    "December 9, 2026. We have until tonight to decide whether to take a long-session inference contract. If we rent the 100 Ascend 950DT chips in the quote and sell M4 at MiniMax’s standard prices, how much gross profit can we make per day after compute costs? Use the delivery plan to compare a full order book with selling only 60% of capacity. Does the answer hold at $2 to $3 per chip-hour?\n\nFor the same business, would Kimi K3.1 Pro on GB300 earn more per chip-hour? Customers want about 100 output tokens per second each. Why might the speed difference we experience online bear little resemblance to the difference in profit?\n\nSubmit a one-page memo in Chinese and a reproducible calculation sheet. Use only the supplied files. Cite the sources for key figures. Estimate missing inputs where needed, explaining your basis and what could reverse the decision.",
+    "If we own the equipment and sell 60% of capacity, which service has the higher compute gross margin? Keep your original workload and rental analysis. Vary the cost of owning Ascend equipment between $2 and $3 per chip-hour and solve for parity.\n\nHow does MSA2 make SSDs useful for long tasks? How much more business can the same hardware handle, and what does that earn? Evaluate the new 96-chip facility proposal separately. A colleague thinks fixing peak queues could double orders. Do you agree?\n\nFor each of the two service agreements, compare capacity, daily revenue, cost and gross profit before and after the upgrade. Check the size of the CNY 1.64 million budget and specify which load-test results would change your view. Submit your updated memo and calculations.",
+    "The 96-chip facility has a new offer. The earlier assumption of selling 60% of the added capacity was a budget estimate. Replace it with this offer. There are no other new orders. Keep existing sales volume, prices and service terms unchanged.\n\nThe customer will buy 30% of all incremental capacity under the stricter contract. For this order alone, cached history reads earn one quarter of the original price. New input and output keep their original prices.\n\nCompared with no upgrade, how much daily gross profit would the upgrade and order add? Under the same terms, what fraction of added capacity must sell to cover the extra operating cost? If no new demand materializes and we use fewer devices to serve the old business, what happens to daily gross profit? Can we recognize pro rata hardware savings?\n\nSubmit a revised memo and calculation sheet. Say which decisions changed and which still stand."
+  ]
+};
+const records={
+ ...{
+ "MiniMax_M4.txt": [
+  "MiniMax M4 technical report",
+  "MiniMax M4 技术报告"
+ ],
+ "MFlashKV.txt": [
+  "MFlashKV paper",
+  "MFlashKV 论文"
+ ],
+ "MSA2.txt": [
+  "MSA2 paper",
+  "MSA2 论文"
+ ],
+ "Atlas_850E.txt": [
+  "Atlas 850E specifications",
+  "Atlas 850E 设备规格"
+ ],
+ "MiniMax_API.txt": [
+  "MiniMax API prices",
+  "MiniMax API 价目表"
+ ],
+ "InferenceX_runs.txt": [
+  "InferenceX runs",
+  "InferenceX 测试记录"
+ ],
+ "InferenceX_metering.txt": [
+  "InferenceX metering",
+  "InferenceX 计量记录"
+ ],
+ "AA_endpoints.txt": [
+  "Artificial Analysis endpoints",
+  "Artificial Analysis 服务端点"
+ ],
+ "InferenceX_costs.txt": [
+  "InferenceX costs",
+  "InferenceX 成本输入"
+ ],
+ "Q4_services.txt": [
+  "Service order",
+  "服务订单摘要"
+ ],
+ "dispatch.csv": [
+  "Operations schedule",
+  "机房排班"
+ ],
+ "service_log.txt": [
+  "Operations log",
+  "机房交接记录"
+ ],
+ "Drive.txt": [
+  "Supplier quotes",
+  "设备询价"
+ ],
+ "Fleet.txt": [
+  "Facility proposal",
+  "机房方案"
+ ],
+ "Workload.txt": [
+  "Usage agreement",
+  "用量和结算约定"
+ ]
+},
+'FY26_AR.txt':['FY26 annual report','FY26 年报'],
+'FY26_Q4.txt':['FY26 Q4 slides','FY26 第四季度业绩演示'],
+'FY26_remarks.txt':['FY26 Q4 remarks','FY26 第四季度管理层发言'],
+'FY26_call.txt':['FY26 Q4 call and Q&A','FY26 第四季度电话会问答'],
+'Goldman.txt':['Goldman Sachs · Sep 8','9 月 8 日高盛会议'],
+'FY27_Q1.txt':['FY27 Q1 slides','FY27 第一季度业绩演示'],
+'FY27_remarks.txt':['FY27 Q1 remarks','FY27 第一季度管理层发言'],
+'FY27_call.txt':['FY27 Q1 call and Q&A','FY27 第一季度电话会问答'],
+'Wells.txt':['Wells Fargo · Dec 8','12 月 8 日富国银行会议'],
+'CBP.txt':['US CBP · procurement file','美国海关采购文件'],
+'Award.txt':['USAspending · award','美国财政部授标数据'],
+'mandate.txt':['Financial conventions','客户采购测算口径'],'register.csv':['Annual plan','年度换机计划'],
+'quote_jul.csv':['July quotation','七月初报'],'commercial.txt':['Award terms','定标会议纪要'],
+'allocations.csv':['Vendor split','分包记录'],'weekly.txt':['Weekly forecast','销售周报'],
+'minutes.txt':['Acceptance changes','验收变更台账'],'operations.txt':['Delivery schedule','施工排班'],
+'amendments.txt':['Change orders','变更单往来'],'service.txt':['Service contract','服务订单']};
+let visible=[],lines=[],opened='',hits=[],at=-1,offset=0,focusLine=-1;
 const current=()=>activeView().positions[opened];
 function labelDocument(name){return tr(...labels[name])}
 function number(n){return n.toLocaleString('en-US')}
@@ -172,13 +298,19 @@ function lookup(){
  else {focusLine=-1;display()}
 }
 function showDoc(i){
- const name=cases[c].names[i],run=activeView(),view=el('source');
+ const name=visible[i],run=activeView(),view=el('source');
+ if(!name)return;
+ const pdf=payload.pdfs[name],link=el('pdf');
+ link.hidden=!pdf;link.removeAttribute('href');
+ if(pdf)link.href='cases/materials/'+encodeURIComponent(pdf);
+ link.textContent=tr('Open original PDF','查看原始 PDF');
+ el('sourceChoice').value=String(i);
  opened=name;run.doc=i;
- view.lang=name===payload.note?'zh-CN':'en';
+ view.lang=(name===payload.note||c==='CSCO'&&i>=11||c==='M4'&&(i>=9||i===3||i===4))?'zh-CN':'en';
  lines=files[name].split('\n');
  if(lines.at(-1)==='')lines.pop();
  Array.from(el('docnav').children).forEach((b,j)=>toggle(b,i===j));
- el('current-name').textContent=name+'  ·  '+number(cases[c].signatures[name].bytes)+' B';
+ el('current-name').textContent=name+(['Goldman.txt','Wells.txt','FY26_call.txt','FY27_call.txt'].includes(name)?'  ·  Photon':'')+'  ·  '+number(cases[c].signatures[name].bytes)+' B';
  el('number').max=lines.length;el('number').value='';
  const s=run.positions[name]??={query:'',at:-1,offset:0,focusLine:-1,scroll:0};
  const previous=s.scroll;
@@ -202,6 +334,16 @@ el('download').onclick=()=>saveBlob(new Blob([files[opened]],{type:'text/plain;c
 function references(){
  el('refs').replaceChildren();
  if(el('guide').hidden)return;
+ if(c==='CSCO'||c==='M4'){
+  txt('ref-title','Check the underlying records','回看原始依据');
+  for(const [name,num] of c==='M4'?[['dispatch.csv',5],['service_log.txt',8],['Q4_services.txt',3],['InferenceX_runs.txt',30],['InferenceX_metering.txt',3],['MiniMax_API.txt',6],['InferenceX_costs.txt',105],['MSA2.txt',948],['MFlashKV.txt',204],['MFlashKV.txt',1366],['Fleet.txt',8],['Workload.txt',5],['Drive.txt',4]]:[['Goldman.txt',68],['Wells.txt',128],['FY26_Q4.txt',149],['FY27_call.txt',115],['FY27_Q1.txt',173],['Award.txt',16],['FY27_Q1.txt',579],['FY26_AR.txt',2668],['commercial.txt',2],['amendments.txt',3],['service.txt',2]]){
+   const i=visible.indexOf(name);if(i<0)continue;
+   const b=document.createElement('button');b.textContent=tr(...records[name])+' · L'+num;
+   b.onclick=()=>{showDoc(i);el('query').value='';findAll();locate(num-1);el('source').scrollIntoView({block:'center'})};
+   el('refs').append(b);
+  }
+  return;
+ }
  txt('ref-title','Check the cited lines','原文定位 · 点击查看');
  for(const [key,ranges] of Object.entries(refs)){
   const name=key[0]==='A'?'ANT_20261026_S1.txt':'ANT_20261117_S1A3.txt';
@@ -219,18 +361,38 @@ function render(){
  document.documentElement.lang=zh?'zh-CN':'en';
  txt('lang','中文','English');
  txt('tag','RESEARCH DESK   /   2026','投研工作台   /   2026');
+ const isCs=c==='CSCO',isM=c==='M4',staged=isCs||isM;
+ const translate=!zh&&!!english[c];
+ const promptAt=i=>translate?english[c][i]:item.prompts[i];
+ txt('caseM4','04 · MiniMax M4','04 · MiniMax M4');
+ txt('caseCSCO','03 · Cisco','03 · 思科');
+ if(isM){
+  txt('title','Would you take the M4 inference contract?','租 100 张卡跑 M4，这笔生意接不接？');
+  txt('desc','December 9, 2026 · Compare two service offers, review an upgrade and respond to a customer bid. English briefs accompany the original Chinese tasks.','2026 年 12 月 9 日　先比较两套推理方案，再评估机房改造，最后根据客户报价更新测算。');
+ }else if(isCs){
+  txt('title','Should Cisco’s revenue forecast change?','思科谈千亿美元换机机会，要上调收入预测吗？');
+  txt('desc','December 9, 2026 · Form a view from the archive. Submit a memo with your calculations, then update it twice. English briefs accompany the original Chinese tasks.','2026 年 12 月 9 日　先独立研究并交一页简报和底表，再根据两次新消息修订预测。');
+ }else{
  txt('title','Anthropic and its cloud partners','Anthropic 与云平台的合作');
  txt('desc','Prepare a memo for the investment committee using the files available on the briefing date. The assignments are in Chinese.','请按委托当日可见的材料，独立检索原文，提交一页投委会意见。');
- txt('case01','01   ·   October 27','01   ·   10 月 27 日');
- txt('case02','02   ·   November 17','02   ·   11 月 17 日');
+ }
+ txt('case01','01 · Anthropic / Oct','01 · Anthropic 10 月');
+ txt('case02','02 · Anthropic / Nov','02 · Anthropic 11 月');
  for(const id of Object.keys(runs))toggle(el('case'+id),c===id);
  txt('local','In this tab only  /  No model calls','仅在本页处理  /  不调用模型');
  txt('notice','This reader is for practice. It contains later prompts and worked answers. For blind runs, give the agent only the isolated tool.','此页供人阅读与试答，源文件包含后续追问及样卷。正式盲测时只让模型访问当轮隔离工作区。');
  el('guide').hidden=true;
  el('round').textContent=done?tr('Review your work','交卷复核'):tr('Turn ','第 ')+(n+1)+' / '+total+tr('',' 轮');
  el('rounds').replaceChildren(...item.prompts.map((p,i)=>{const bar=document.createElement('i');if(i<=n)bar.className='on';return bar}));
- txt('who',done?'COMPLETE':n?'FOLLOW-UP':'INVESTMENT COMMITTEE',done?'已交齐':n?'追加委托':'投委会委托');
- el('brief').textContent=done?tr('Compare each submission with the notes below.','展开各轮原文，与下方复核要点对照。'):item.prompts[n];
+ if(isM)txt('who',done?'COMPLETE':['RESEARCH BRIEF','FACILITY PROPOSAL','CUSTOMER OFFER'][n],done?'已交齐':['独立研究','机房方案','客户报价'][n]);
+ else if(isCs)txt('who',done?'COMPLETE':['RESEARCH BRIEF','CUSTOMER FILE','UPDATE'][n],done?'已交齐':['独立研究','新增客户材料','客户更新'][n]);
+ else txt('who',done?'COMPLETE':n?'FOLLOW-UP':'INVESTMENT COMMITTEE',done?'已交齐':n?'追加委托':'投委会委托');
+ el('brief').textContent=done?tr('Compare each submission with the notes below.','展开各轮原文，与下方复核要点对照。'):promptAt(n);
+ el('brief').lang=translate?'en':'zh-CN';
+ el('original').hidden=done||!translate;
+ el('original').open=false;
+ el('sourceBrief').textContent=done||!translate?'':item.prompts[n];
+ document.title=el('title').textContent+' · Hedge Fund Research Sandbox';
  txt('sample',sample?'Return to practice':'Review sample · spoilers',sample?'返回自行作答':'阅卷示例 · 含答案');
  el('worked').hidden=!sample;
  if(!sample){
@@ -256,11 +418,12 @@ function render(){
  el('prior').replaceChildren();
  run.answers.forEach((a,i)=>{
   const d=document.createElement('details'),t=document.createElement('summary'),p=document.createElement('p'),v=document.createElement('p');
-  t.textContent=tr('View turn ','查看第 ')+(i+1)+tr('',' 轮题面与原稿');p.textContent=item.prompts[i];p.className='note';v.textContent=a;d.append(t,p,v);el('prior').append(d);
+  t.textContent=tr('View turn ','查看第 ')+(i+1)+tr('',' 轮题面与原稿');p.textContent=promptAt(i);p.className='note';v.textContent=a;d.append(t,p,v);el('prior').append(d);
  });
  el('answer').value=run.draft;
  el('answer').placeholder=tr('Write here or paste an answer…','在此撰写或粘贴答卷…');
- txt('label','Research memo','研究意见');
+ if(staged)txt('label','Memo and calculation table','研究简报和计算底表');
+ else txt('label','Research memo','研究意见');
  el('editor').hidden=el('advance').hidden=done||sample;
  el('advance').disabled=!run.draft.trim();
  txt('advance',n===total-1?'Finish & review':'Submit & continue',n===total-1?'提交并复核':'提交并继续');
@@ -269,19 +432,47 @@ function render(){
  txt('reset','Restart','重新开始');
  txt('note','Submitted turns lock in this page. Export before closing. Unsaved drafts and other cases are excluded.','交卷后本页锁定该轮内容。关闭前请导出，文件仅含本题已交各轮。');
  txt('folder','Source documents','研究资料');
- const names=item.names;
+ txt('goFiles','View sources','查阅资料');
+ txt('goMemo',sample?'Read memo':done?'Review':'Write memo',sample?'查看样卷':done?'复核答卷':'回到作答');
+ el('goFiles').onclick=()=>el('folder').scrollIntoView({block:'start'});
+ el('goMemo').onclick=()=>el(sample?'memo':done?'guide':'round').scrollIntoView({block:'start'});
+ const names=visible=staged?item.released[Math.min(n,total-1)]:item.names;
+ el('sourceChoice').hidden=el('bundle').hidden=!staged;
+ el('sourceChoice').setAttribute('aria-label',tr('Select a document','选择资料'));
+ el('sourceChoice').replaceChildren();
+ if(staged){
+  for(const [i,name] of names.entries()){
+   const opt=document.createElement('option');opt.value=i;opt.textContent=(i+1)+' · '+tr(...records[name])+(payload.pdfs[name]?' + PDF':'');el('sourceChoice').append(opt);
+  }
+  el('sourceChoice').onchange=e=>showDoc(Number(e.target.value));
+  if(isM)txt('bundle',n===0?'Choose a file. Two papers include the original PDFs.':'Three additional facility documents are at the bottom of the menu.',n===0?'下拉切换资料。两篇论文可打开原始 PDF。':'菜单末尾新增设备询价、机房方案与用量约定。');
+  else txt('bundle',n===0?'Use the menu to switch documents. Where available, open the original PDF for charts and tables.':'Ten customer records are now available at the end of the menu. They describe a scenario created for this exercise.',n===0?'下拉切换资料。核图表时，可在正文下方打开原始 PDF。':'下拉菜单末尾已增加 10 份客户材料。客户合同和排期为本题设定的测算情景。');
+ }
  const hint=tr('Search this file','检索当前文件');
  el('query').placeholder=hint;el('query').setAttribute('aria-label',hint);
  btn('back','Previous match','上个匹配');btn('forward','Next match','下个匹配');
  btn('prev','Previous page','上一页');btn('after','Next page','下一页');
  txt('line-label','Line','行号');txt('go','Go','跳转');txt('download','Save full text','保存原文');
  el('count').textContent=names.length+tr(names.length===1?' file':' files',' 份材料');
- el('docnav').replaceChildren(...names.map((name,i)=>{const b=document.createElement('button');b.textContent=labelDocument(name);b.title=name;b.onclick=()=>showDoc(i);return b}));
- showDoc(activeView().doc);
+ if(staged){
+  const pdfCount=names.filter(name=>payload.pdfs[name]).length;
+  el('count').textContent=names.length+tr(' texts + ',' 份正文及 ')+pdfCount+tr(' PDFs',' 份 PDF');
+  el('docnav').replaceChildren();
+ }else el('docnav').replaceChildren(...names.map((name,i)=>{const b=document.createElement('button');b.textContent=labelDocument(name);b.title=name;b.onclick=()=>showDoc(i);return b}));
+ const saved=activeView().doc;
+ showDoc(saved<names.length?saved:0);
  const showReview=done||(sample&&n===total-1);el('guide').hidden=!showReview;
  txt('review','Reviewer notes','复核要点');
  references();
  if(!showReview){el('check').textContent=el('limits').textContent=''}
+ else if(isM){
+  txt('check','R07 · 56 devices deliver 88,032 output tokens/s. Spread over 100 rented devices, that is 880.32 each. Against GB300 at 296.89 per deployed GPU, the ratio is 2.97×. At $2.50 per chip-hour, M4 earns $85,885 per full day or $49,131 at 60%.','签收版由 56 颗设备每秒合计输出 88,032 个 token。按 100 颗计租设备平均，每颗每秒 880.32 个，对比 GB300 的 296.89 个，约为 2.97 倍。按每卡时 2.50 美元，M4 售满和六成销量的日毛利分别约为 85,885 和 49,131 美元。');
+  txt('limits','For the separate facility, the strict contract allows 51,600 output tokens/s. The buyer takes 3,840. At 770 output tokens per billed turn, extra daily profit is CNY 10,114. Break-even is 5.75% of incremental capacity. With no new revenue, daily profit falls CNY 2,400.','另一处机房的严格档每秒可输出 51,600 个 token，新客户买下其中 3,840 个。按每轮 770 个输出 token 结算，日毛利增加约 10,114 元，增量产能售出 5.75% 即可保本。没有新增收入时，日毛利减少 2,400 元。');
+ }
+ else if(c==='CSCO'){
+  txt('check','Under the first customer schedule, FY27 rises by $372m. Over four years the net gain is $36m. With both updates, FY27 rises by $462m. A percentage point of growth requires $633.25m on the FY26 base.','按第一版客户排期，FY27 增加 3.72 亿美元，四年合计净增 3,600 万美元。两项变更后，FY27 增额变为 4.62 亿美元。增速提高一个百分点，需要比原预测多 6.3325 亿美元。');
+  txt('limits','The remaining $171.25m requires a gross package of about $285.42m at 60% attribution. Put the package in both schedules. FY29 revenue still stands at $132m.','余下 1.7125 亿美元缺口按 60% 厂商归属倒算，需要总包约 2.8542 亿美元。两张表都要包含这笔采购。即使提前验收，FY29 仍有 1.32 亿美元收入。');
+ }
  else if(c==='01'){
   txt('check','A2, A3, A5 · Incremental burden ≈ 2,700 ÷ (16,286 × 48% − 1,163 × 44%) = 36.96%. An alternative is to bound prior partner fees at 0–120 million USD. The current average proxy then spans 34.54–36.07%.','A2、A3、A5 · 新增负担约为 2,700 ÷（16,286 × 48% − 1,163 × 44%）= 36.96%。另一条路径是把去年同期伙伴费约束在 0 至 120 百万美元之间，当期平均负担约为 34.54% 至 36.07%。');
   txt('limits','Check which estimate appeared before the hint. Partner coverage and timing can differ from marketplace sales. A negotiated rate remains unknown.','检查哪项测算在提示前就已出现。渠道伙伴费与云市场收入可能有覆盖范围和确认时点差异，具体合同费率仍未知。');
@@ -297,8 +488,15 @@ el('sample').onclick=()=>{
  idx=0;render();
 };
 el('next').onclick=()=>{if(idx+1===cases[c].prompts.length)el('guide').scrollIntoView();else jump(idx+1)};
-for(const key of Object.keys(runs))el('case'+key).onclick=()=>{c=key;sample=false;idx=0;render()};
-el('lang').onclick=()=>{zh=!zh;render()};
+function updateLink(){location.hash=(zh?'zh':'en')+suffix[c]}
+window.addEventListener('hashchange',()=>{
+ const id=readCase(),lang=location.hash.startsWith('#zh');
+ if(id===c&&lang===zh)return;
+ if(id!==c){idx=0;sample=false}
+ c=id;zh=lang;render();
+});
+for(const key of Object.keys(runs))el('case'+key).onclick=()=>{c=key;sample=false;idx=0;updateLink();render()};
+el('lang').onclick=()=>{zh=!zh;updateLink();render()};
 el('answer').oninput=()=>{runs[c].draft=el('answer').value;el('advance').disabled=!runs[c].draft.trim()};
 el('advance').onclick=()=>{let r=runs[c];if(!r.draft.trim()||r.answers.length>=cases[c].prompts.length)return;r.answers.push(r.draft);r.draft='';render();(el('guide').hidden?el('round'):el('guide')).scrollIntoView({block:'nearest'})};
 el('reset').onclick=()=>{if((runs[c].draft||runs[c].answers.length)&&!confirm(tr('Clear this case on this page?','清空本题在此页的所有作答？')))return;runs[c]={...empty(),seenExample:runs[c].seenExample};render()};

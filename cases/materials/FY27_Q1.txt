@@ -1,0 +1,707 @@
+Cisco · Q1 FY27 earnings slides
+2026-11-12  ·  公司原件
+原始出处  https://s21.q4cdn.com/812015656/files/doc_earnings/2027/q1/presentation/Q1-27-Earnings-Slides.pdf
+
+━━  PDF  ·  1 / 30  ━━
+Q1 Fiscal Year 2027
+Conference Call
+
+
+
+
+November 12, 2026
+
+━━  PDF  ·  2 / 30  ━━
+Forward-Looking Statements
+This presentation contains projections and other forward-looking statements regarding future events or the future
+financial performance of Cisco, including future operating results. These projections and statements are only predictions.
+Actual events or results may differ materially from those in the projections or other forward-looking statements. Please
+see Cisco’s filings with the SEC, including its most recent filing on Form 10-K, for a discussion of important risk factors
+that could cause actual events or results to differ materially from those in the projections or other forward-looking
+statements.
+
+
+
+
+GAAP Reconciliation
+During this presentation references to financial measures of Cisco will include references to non-GAAP financial
+measures. Cisco provides a reconciliation between GAAP and non-GAAP financial information on the Cisco Investor
+Relations website: https://investor.cisco.com/financial-information/financial-results/default.aspx
+
+
+
+
+© 2026 Cisco and/or its affiliates. All rights reserved.
+
+Cisco Public
+
+━━  PDF  ·  3 / 30  ━━
+Business Momentum & Key Trends
+
+━━  PDF  ·  4 / 30  ━━
+Q1 FY 2027 Key Takeaways
+
+
+Strong Financial
+Performance
+Significant AI  Robust
+Record revenue and Non-GAAP
+Momentum  EPS, up 24% and 40% y/y  Campus and DC
+Expecting $9B of AI revenue
+respectively: the strongest growth  Switching Growth
+rates in over 15 years
+from hyperscalers in FY27, more  Campus networking technology
+than double the total for FY26  FY27 revenue and EPS guide  orders grew 14% y/y, with our
+increased to 19% y/y and 27% y/y  next gen portfolio ramping faster
+Three new AI Infrastructure  growth at the midpoint  than prior product launches
+design wins in Q1; now 18 in  respectively
+the last 5 quarters  DC switching orders grew double-
+Acceleration of growth balanced  digits y/y, seeing double-digit
+Delivering a full stack  with financial discipline driving an  growth in 9 of the last 11 quarters
+architecture for neocloud,  expected increase in FY27 Non-
+sovereign, and enterprise  Early in addressing a $100B+
+GAAP Op. Margin to 36%
+customers  network refresh opportunity
+
+
+
+
+© 2026 Cisco and/or its affiliates. All rights reserved.
+
+Cisco Public
+
+━━  PDF  ·  5 / 30  ━━
+Q1 FY 2027 Summary
+• Double-digit top and bottom-line growth, with record revenue and EPS exceeding the high end of guidance ranges
+• $18.5B in revenue, up 24% y/y, non-GAAP EPS of $1.40, up 40% y/y
+• Record non-GAAP operating income of $7.0B; record non-GAAP operating margin of 37.8%
+• Broad-based demand for Cisco’s technologies with a networking supercycle underway
+• Product orders up 21% y/y with double-digit growth across all geographies and customer markets; up 14% y/y excluding hyperscale
+• Networking product orders up 28% y/y, marking the ninth consecutive quarter of double-digit growth
+• Double-digit data center switching orders growth, now growing double-digits in nine of the last eleven quarters
+• Security ex-Splunk orders up in the mid-teens, with growth in firewall orders of over 30% for the third consecutive quarter
+• Significant momentum in AI infrastructure and raised revenue expectations
+• Now expecting $9B of AI revenue from hyperscalers in FY27, more than double the total for FY26
+• Three new AI design wins: two for P200 silicon systems (DCI and scale-across use cases) and one for optics for scale out networking,
+bringing the total to 18 in the last 5 quarters, with revenue pipeline building for FY28 and beyond
+• Major multi-year, multi-billion-dollar campus networking refresh cycle underway
+• Campus networking (switching, wireless, routing) orders up 14% y/y, with next-gen portfolio ramping faster than prior product launches
+• Orders for Industrial IoT portfolio up ~50% y/y; double-digit growth for ten consecutive quarters
+• Leading-edge innovation and participation in industry-wide initiatives to advance capabilities for customers
+• Expansion of Secure AI Factory with NVIDIA through partnership with SuperMicro, delivering NCP-compliant full stack architecture
+• Plan to develop USFP optical module with NVIDIA to deliver greater bandwidth density and power efficiency
+• Integration of Mythos for adaptive AI red teaming within Cisco AI Defense, empowering defenders with frontier adversary reasoning
+• Commitment to returning capital to shareholders: returned $3.7B in Q1, representing 95% of free cash flow
+© 2026 Cisco and/or its affiliates. All rights reserved.
+
+Cisco Public
+
+━━  PDF  ·  6 / 30  ━━
+AI Unlocking a Cisco Networking Supercycle
+As customers assess their most economical AI consumption model (open or closed/frontier LLMs) and where they chose to deploy their applications
+– whether in the public cloud, a neocloud, in an enterprise private AI cloud, or at the campus edge, we believe Cisco stands to benefit because of
+the depth and breadth of our portfolio, providing low-latency, high-bandwidth networking, and built-in security, observability and automation, in a
+co-designed, vertically integrated stack. This supports our view that we are in a networking supercycle accelerated by AI.
+
+
+Data Center Infrastructure  Campus-Edge Infrastructure
+
+Hyperscalers  Neo/Sovereign Clouds & Enterprises  Campus/Workplace
+Orders: Hyperscaler AI infrastructure orders  Orders: DC networking orders grew  Orders: Campus networking orders grew
+grew meaningfully with balanced growth  double-digits y/y in Q1, driven by AI -  14% y/y in Q1, with our next gen portfolio
+across top hyperscalers. Now awarded 18 AI  tagged Nexus projects with Neo/ Sovereign  ramping faster than prior product launches
+design wins in the last 5 quarters  cloud and Enterprise AI orders.
+Platforms: Campus Switching (Catalyst and
+Platforms: Series 8K, Silicon One, and Optics  Platforms: Nexus DC Switching, Security,  Smart Switch), Enterprise Routing, Wireless,
+& Optical (including Acacia)  Splunk, and other high-performance  IoT, and Security (including Splunk)
+networking systems
+Outlook: AI Revenue of $9B in FY27. Multiple  Outlook: Still in early stages of multi-year,
+AI design opportunities in the pipeline across  Outlook: Multi-billion dollar pipeline with  multi-billion-dollar refresh cycle, with new
+Silicon One systems (G300, G200, P200, and  demand ramping across the three customer  products accounting for <10% of campus
+others) and optics in FY27, and revenue  cohorts partly addressing a $100B+ total  switching orders; partly addressing a
+pipeline building for FY28 and beyond  network refresh opportunity  $100B+ total network refresh opportunity
+
+
+
+Secure networking powered by
+Networking  Security  Observability  Silicon  Optics  Services
+Cisco's vertically integrated platform
+
+© 2026 Cisco and/or its affiliates. All rights reserved.
+
+Cisco Public
+
+━━  PDF  ·  7 / 30  ━━
+A New Level of Secure Networking Demand
+As Agentic AI workloads rapidly expand, with AI agents being deployed in data centers, deployed across application environments, and engaging continuously
+with end-users, network traffic will not only exceed today's chatbot levels, but agents will keep it persistently high through their ongoing interactions,
+resulting in an increase in traffic of up to 450% versus humans. Because AI agents must process data and respond at machine speed, ultra low latency
+connectivity is mission critical from the edge to the data center core. This fundamental shift will require networks to be upgraded, with multiple layers of
+security embedded deeply into the fabric of the network to safeguard every interaction. Cisco is uniquely positioned, with technology solutions spanning
+smart switches, advanced security, silicon, and software, to provide the critical infrastructure needed for the AI era.
+
+Agentic Inference Traffic Increase
+High
+
+
+
+
++450%
+
+
+Low  Chatbots  Agentic AI Interactions
+This graphic is for illustrative purposes only. It is not based on customer network data but depicts how Cisco believes network traffic levels will increase as inference demand further increases
+and proliferates within enterprise and end-user networking environments. The 450% increase in network traffic can be referenced in Cisco Report 2026: AI Impact on Wide Area Networks.
+
+© 2026 Cisco and/or its affiliates. All rights reserved.
+
+Cisco Public
+
+━━  PDF  ·  8 / 30  ━━
+Cisco Campus Networking Refresh Ramping
+
+
+
+Catalyst  C9350 & C9610  Wi-Fi 7 Access Points  Industrial IoT portfolio
+9000 Family  Smart Switches
+
+
+Campus, Wireless, and Edge Devices - Highlights
+• Campus networking orders up 14% y/y in Q1 FY27
+• Next-gen campus networking portfolio ramping faster than prior product launches, driving accelerated order growth for
+campus networking solutions
+• New products accounting for less than 10% of campus switching orders
+• Wireless orders up >20% y/y with Wi-Fi 7 representing >60% of orders for Wi-Fi access points. Wi-Fi 7 brings bandwidth
+well above 1Gbps driving the requirement for multi-gigabit ethernet (mGig). As customers upgrade to Wi-Fi 7, we are
+seeing increased attach to our mGig campus switches to enable the latest performance benefits
+• Industrial IoT portfolio orders up ~50% y/y in Q1 FY27, and orders have now grown in double-digits for 10 consecutive
+quarters, driven by the manufacturing and utilities industries with ramping activity with data center powered shell
+(infrastructure) customers
+• Still in early stages of multi-year, multi-billion-dollar refresh cycle, partly addressing a $100B+ network refresh opportunity
+
+© 2026 Cisco and/or its affiliates. All rights reserved.
+
+Cisco Public
+
+━━  PDF  ·  9 / 30  ━━
+Cisco Silicon One – Unlocking New Opportunities
+
+
+
+Integrated Access  Services Router  Enterprise Switch  Scale across DC  Scale within DC
+Campus & Provider Access  Provider Edge & Enterprise Core  Campus & Data Center  WAN & AI Inter-Data Center  AI Cluster & Cloud
+
+
+Bandwidth
+
+
+Silicon One Highlights and Outlook
+
+•  Two new Silicon One P200-powered system design wins for data center
+interconnect and scale across use cases in Q1FY27
+
+•  Momentum ramping with line-of-sight to multiple design wins expected over the next  Silicon One G300  Silicon One P200
+six months across our G300, G200, P200, and A100 designs  102.4T chip  51.2Tb chip
+
+
+Comprehensive Cisco-wide adoption of Silicon One architecture for high-
+performance networking systems for Hyperscale and Enterprise expected by FY29.
+102.4T Liquid  102.4T Air
+Cooled System  Cooled System
+
+
+© 2026 Cisco and/or its affiliates. All rights reserved.
+
+Cisco Public
+
+━━  PDF  ·  10 / 30  ━━
+Cisco Accelerating AI Scale-Across Deployments
+Cisco is one of few networking technology providers that can deliver AI Scale-across Systems, Silicon, Coherent Pluggables, and Optical Open Line
+Systems enabling hyperscalers and other service providers to deploy coherent AI networks across multiple data center locations. AI scale-across
+connects GPU back-end fabrics across various data center locations, driving a ~14x Data Center Interconnect bandwidth increase and requiring
+12,000–32,000 coherent ports (compared to 1,000–2,000 at ~1x bandwidth in traditional cloud infrastructures).
+
+
+Silicon One P200-powered systems  Optical Systems  Acacia (Coherent Pluggables)
+Silicon One P200 powers the Cisco 8223 and  Cisco offers a complete portfolio of open line  Cisco is the market leader and pioneer in
+Cisco N9000 systems  systems and transponders for metro, long-haul,  coherent pluggables leading with Acacia's
+subsea, AI scale-across. Applications  technology
+Two new Silicon One P200-powered system
+design wins for a leading technology company in  The Cisco NCS Series supports the full range of  Acacia generated the highest Q1 orders on
+Q1 FY27  SP and hyperscaler applications for carrying  record for AI Infrastructure
+multiple wavelengths and transponder-based
+Several design wins with multiple hyperscalers  systems  800G-ZR revenues now exceed 400G-ZR
+in FY26  optics revenues as of Q1 FY27. We expect
+Coming soon, the OT3000 Series OLS offers a  revenues for 800G-ZR to continue to exceed
+Continue to take AI infrastructure orders against  multi-rail architecture that allows multiple fiber  400G-ZR revenues going forward
+already won P200 Design wins from FY26,  pairs to operate in parallel so it can handle
+displacing competitors  multi-petabit traffic over long distance
+
+
+
+
+Silicon One P200 powers the Cisco  Open Transport 3000  NCS 1010/1014 open  100ZR  400G  800G
+8223 and Cisco N9000 systems  Series open line system  line system/transponders  QSFP28  ZR/ZR+  ZR/ZR+
+
+
+
+© 2026 Cisco and/or its affiliates. All rights reserved.  Cisco Blog: Unlock the power of scale-across with Cisco converged silicon, systems, and optics – May 28, 2026
+Cisco Public
+
+━━  PDF  ·  11 / 30  ━━
+AI Scale Across – Bandwidth Growth Multiplying
+The Bandwidth Hierarchy
+• Data center interconnect (DCI) baseline: Traditional DCI connects two facilities for cloud, enterprise, or other service provider traffic
+at 1x bandwidth, typically requiring 1,000–2,000 coherent ports.
+• Scale across step-change: AI scale-across connects GPU back-end fabrics across data centers, driving ~14x DCI bandwidth and
+requiring 12,000–32,000 coherent ports.
+• Order-of-magnitude port expansion: Scale across shifts interconnect requirements from thousands of ports to tens of thousands,
+underscoring the need for purpose-built silicon, deep buffering, proactive congestion control, and coherent optics in AI infrastructure.
+
+
+Scale-Across Bandwidth Multiplier
+Scale across for distributed
+Data Center 1  Data Center 2
+AI data centers
+WAN/DCI
+Front End  →  1x Bandwidth  →  Front End
+(CPUs)  →
+→  →  Connecting CPUs  →
+→  →  (CPUs)
+to users
+
+
+
+Scale-Across
+Back End  →  14x Bandwidth  →  Back End
+(GPUs)  →
+→  →  Connecting GPUs  →
+→  →  (GPUs)
+across multiple  Cisco Blog: Unlock the power of scale-across with Cisco
+data centers  converged silicon, systems, and optics – May 28, 2026
+
+
+
+
+© 2026 Cisco and/or its affiliates. All rights reserved.
+
+Cisco Public
+
+━━  PDF  ·  12 / 30  ━━
+Cisco AI Infrastructure Revenue (FY24 to FY27E)
+$10
+$9B
+$8
+
+
+
+
+$6
+
+
+
+$ billions
+$4
+
+
+
+
+$2
+
+
+
+
+$0
+FY24  FY25  FY26  FY27E*
+
+* FY27E reflects our raised expectation of approximately $9B of AI infrastructure revenue from hyperscalers, up from approximately $7.5B estimated in Q4 FY26.
+The AI revenue shown above does not include AI revenue recognized from neocloud, sovereign, or enterprise customers.
+© 2026 Cisco and/or its affiliates. All rights reserved.
+
+Cisco Public
+
+━━  PDF  ·  13 / 30  ━━
+Financial Overview
+
+━━  PDF  ·  14 / 30  ━━
+Q1 FY 2027 Revenue and Total Gross Margin
+
+
+Revenue  Total Gross Margin %
+
+$M (except
+percentages)  Q1 FY26  Q4 FY26  Q1 FY27  Q1 FY26  Q4 FY26  Q1 FY27
+
+Americas  $8,989  $10,396  $11,506  66.8%  64.5%  64.1%
+
+EMEA  3,784  4,350  4,456  71.9%  70.1%  68.9%
+
+APJC  2,111  2,506  2,556  66.9%  67.3%  66.5%
+
+Geographic Total  $14,883  $17,252  $18,517  68.1%  66.3%  65.6%
+
+
+Amounts may not sum and percentages may not recalculate due to rounding.
+
+
+
+
+© 2026 Cisco and/or its affiliates. All rights reserved.
+
+Cisco Public
+
+━━  PDF  ·  15 / 30  ━━
+Q1 FY 2027 Revenue Highlights
+
+
+Category  $M  Y/Y
+
+Networking  $11,132  43%
+
+Security  2,120  7%
+
+Collaboration  1,136  8%
+
+Observability  279  2%
+
+Services  3,850  1%
+
+Total Cisco  $18,517  24%
+
+
+Amounts may not sum and percentages may not recalculate due to rounding.
+
+
+
+
+© 2026 Cisco and/or its affiliates. All rights reserved.
+
+Cisco Public
+
+━━  PDF  ·  16 / 30  ━━
+Q1 FY 2027 RPO and ARR
+$B (except percentages)  Q1 FY2026  Q4 FY 2026  Q1 FY 2027
+Remaining Performance Obligations (RPO):  $42.9  $46.7  $46.2
+Year/Year Change  7%  7%  8%
+Product RPO  $21.9  $23.4  $23.4
+Year/Year Change  10%  9%  7%
+Services RPO  $21.0  $23.3  $22.8
+Year/Year Change  4%  6%  9%
+Annualized Recurring Revenue (ARR) (1):  $31.4  $32.1  $32.7
+Year/Year Change  5%  3%  4%
+Product ARR  $17.3  $17.9  $18.0
+Year/Year Change  7%  5%  4%
+Services ARR  $14.1  $14.3  $14.7
+Year/Year Change  2%  2%  4%
+
+Amounts may not sum and percentages may not recalculate due to rounding.
+
+(1) Annualized Recurring Revenue (“ARR”) represents the annualized revenue run-rate of active subscriptions, term licenses, operating leases and maintenance contracts at the end of a
+reporting period, net of rebates to customers and partners as well as certain other revenue adjustments. Includes both revenue recognized ratably as well as upfront on an annualized basis.
+ARR should be viewed independently of revenue, deferred revenue and remaining performance obligation as ARR is a management operational performance metric and is not intended as a
+substitute for any of these items.
+
+
+
+
+© 2026 Cisco and/or its affiliates. All rights reserved.
+
+Cisco Public
+
+━━  PDF  ·  17 / 30  ━━
+Q1 FY 2027 Product Orders
+
+
+
+Total Product Orders: 21% Y/Y
+
+
+Geographic Segment  Y/Y  Customer Market  Y/Y
+
+Americas  18%  Enterprise  15%
+
+EMEA  12%  Public Sector  13%
+
+APJC  57%  Service Provider & Cloud  47%
+
+
+
+
+© 2026 Cisco and/or its affiliates. All rights reserved.
+
+Cisco Public
+
+━━  PDF  ·  18 / 30  ━━
+Q1 FY 2027 GAAP Income Statement Highlights
+$M (except per-share amounts and percentages)  Q1 FY 2026  Q4 FY 2026  Q1 FY 2027
+Revenue  $14,883  $17,252  $18,517
+Year/Year Change  8%  18%  24%
+Product  $11,077  $13,459  $14,667
+Services  $3,806  $3,793  $3,850
+Gross Margin  65.5%  64.1%  63.7%
+Product Gross Margin  64.5%  62.6%  61.8%
+Services Gross Margin  68.4%  69.4%  70.9%
+Operating Expenses  $6,382  $6,799  $6,190
+OPEX (% of Revenue)  42.9%  39.4%  33.4%
+Operating Income (% of Revenue)  22.6%  24.7%  30.2%
+Net Income  $2,860  $3,859  $4,552
+Year/Year Change  5%  51%  59%
+Earnings per Share (diluted)  $0.72  $0.97  $1.14
+Year/Year Change  6%  52%  58%
+
+
+
+
+© 2026 Cisco and/or its affiliates. All rights reserved.
+
+Cisco Public
+
+━━  PDF  ·  19 / 30  ━━
+Q1 FY 2027 Non-GAAP Income Statement Highlights
+$M (except per-share amounts and percentages)  Q1 FY 2026  Q4 FY 2026  Q1 FY 2027
+Revenue  $14,883  $17,252  $18,517
+Year/Year Change  8%  18%  24%
+Product  $11,077  $13,459  $14,667
+Services  $3,806  $3,793  $3,850
+Gross Margin  68.1%  66.3%  65.6%
+Product Gross Margin  67.2%  64.8%  63.7%
+Services Gross Margin  70.7%  71.6%  72.9%
+Operating Expenses  $5,017  $5,243  $5,140
+OPEX (% of Revenue)  33.7%  30.4%  27.8%
+Operating Income (% of Revenue)  34.4%  35.9%  37.8%
+Net Income  $4,011  $4,868  $5,567
+Year/Year Change  9%  23%  39%
+Earnings per Share (diluted)  $1.00  $1.22  $1.40
+Year/Year Change  10%  23%  40%
+
+
+
+
+© 2026 Cisco and/or its affiliates. All rights reserved.
+
+Cisco Public
+
+━━  PDF  ·  20 / 30  ━━
+Q1 FY 2027 Key Financial Measures
+
+$M  Q1 FY 2026  Q4 FY 2026  Q1 FY 2027
+
+Cash, Cash Equivalents and Investments  $15,736  $15,918  $15,845
+
+Operating Cash Flow  $3,212  $5,386  $4,357
+
+Inventory  $3,395  $5,694  $6,384
+
+Inventory Purchase Commitments  $8,321  $17,165  $21,883
+
+
+Deferred Revenue:  $27,969  $29,781  $30,058
+
+
+Product Deferred Revenue  $13,252  $13,817  $14,012
+
+
+Services Deferred Revenue  $14,717  $15,964  $16,046
+
+
+Software Revenue  $5,670  $6,183  $6,132
+
+
+
+© 2026 Cisco and/or its affiliates. All rights reserved.
+
+Cisco Public
+
+━━  PDF  ·  21 / 30  ━━
+Q1 FY 2027 Capital Allocation
+
+Total Capital Allocation  Q1 FY 2027
+
+Share Repurchases ($M)  $2,002
+
+Dividends Paid ($M)  1,654
+
+Total ($M)  $3,656
+
+Dividend per Share  $0.42
+
+
+Share Repurchases  Q1 FY 2027
+Amount Purchased ($M)  $2,002
+
+Number of Shares (M)  18
+
+Avg. Price per Share  $112.38
+
+Approximately $6.1B remaining authorized funds in repurchase program as of the end of Q1 FY 2027.
+
+
+
+
+© 2026 Cisco and/or its affiliates. All rights reserved.
+
+Cisco Public
+
+━━  PDF  ·  22 / 30  ━━
+Guidance
+
+━━  PDF  ·  23 / 30  ━━
+Guidance for Q2 FY 2027
+
+Cisco expects to achieve the following results:
+
+Q2 FY 2027  Guidance
+
+Revenue  $18.0B – $18.2B
+Non-GAAP Gross Margin  65% – 66%
+Non-GAAP Operating Margin  36% – 37%
+Non-GAAP EPS  $1.34 – $1.36
+
+
+•  Cisco estimates that GAAP EPS will be $1.07 to $1.09 for the second quarter of fiscal 2027.
+•  Q2 FY 2027 guidance assumes an effective tax provision rate of approximately 14.5% for GAAP and
+approximately 18.5% for non-GAAP results.
+•  A reconciliation between the Guidance for Q2 FY 2027 on a GAAP and non-GAAP basis is provided in
+the slide entitled "GAAP to Non-GAAP Guidance for Q2 FY 2027" under the Supplemental Materials.
+
+
+© 2026 Cisco and/or its affiliates. All rights reserved.
+
+Cisco Public
+
+━━  PDF  ·  24 / 30  ━━
+Guidance for FY 2027
+
+Cisco expects to achieve the following results:
+
+FY 2027  Guidance
+
+Revenue  $74.8B – $75.8B
+Non-GAAP EPS  $5.47 – $5.53
+
+
+
+•  Cisco estimates that GAAP EPS will be $4.38 to $4.44 for fiscal 2027.
+•  FY 2027 guidance assumes an effective tax provision rate of approximately 16.0% for GAAP and
+approximately 18.5% for non-GAAP results.
+•  A reconciliation between the Guidance for FY 2027 on a GAAP and non-GAAP basis is provided in the
+slide entitled "GAAP to Non-GAAP Guidance for FY 2027" under the Supplemental Materials.
+
+
+
+
+© 2026 Cisco and/or its affiliates. All rights reserved.
+
+Cisco Public
+
+━━  PDF  ·  25 / 30  ━━
+Q&A
+
+━━  PDF  ·  26 / 30  ━━
+Forward-Looking Statements
+These presentation slides and the related conference call contain forward-looking statements, which are subject to the safe harbor provisions of the Private
+Securities Litigation Reform Act of 1995. These forward-looking statements include, among other things, statements regarding future events (such as our
+expertise helping organizations scale, secure and optimize their environments for the agentic AI era, the raised expectation of AI infrastructure revenue from
+hyperscalers, the opportunity as a multi-year networking supercycle gets underway, the broad-based high demand for Cisco technology, and our continued
+focus on delivering durable growth and driving continued capital returns) that involve risks and uncertainties, such as the actual impact of tariffs on our guidance
+for Q2 FY 2027 and full year FY 2027. Readers are cautioned that these forward-looking statements are only predictions and may differ materially from actual
+future events or results due to a variety of factors, including: business and economic conditions and growth trends in the networking industry, our customer
+markets and various geographic regions; global economic conditions and uncertainties in the geopolitical environment; our development and use of artificial
+intelligence; overall information technology spending; the growth and evolution of the Internet and levels of capital spending on Internet-based systems;
+variations in customer demand for products and services, including sales to the service provider market and other customer markets; the return on our
+investments in certain key priority areas, and in certain geographical locations, as well as maintaining leadership in Networking and services; the timing of orders
+and manufacturing and customer lead times; supply constraints; changes in customer order patterns or customer mix; insufficient, excess or obsolete inventory;
+variability of component costs; variations in sales channels, product costs or mix of products sold; our ability to successfully acquire businesses and
+technologies and to successfully integrate and operate these acquired businesses and technologies; our ability to achieve expected benefits of our
+partnerships; increased competition in our product and service markets, including the data center market; dependence on the introduction and market
+acceptance of new product offerings and standards; rapid technological and market change; manufacturing and sourcing risks; product defects and returns;
+litigation involving patents, other intellectual property, antitrust, stockholder and other matters, and governmental investigations; our ability to achieve the
+benefits of restructurings and possible changes in the size and timing of related charges; cyber-attacks, data breaches or other incidents; vulnerabilities and
+critical security defects; our ability to protect personal data; evolving regulatory uncertainty; terrorism; natural catastrophic events (including as a result of global
+climate change); any pandemic or epidemic; our ability to achieve the benefits anticipated from our investments in sales, engineering, service, marketing and
+manufacturing activities; our ability to recruit and retain key personnel; our ability to manage financial risk, and to manage expenses during economic downturns;
+risks related to the global nature of our operations, including our operations in emerging markets; currency fluctuations and other international factors; changes
+in provision for income taxes, including changes in tax laws and regulations or adverse outcomes resulting from examinations of our income tax returns;
+potential volatility in operating results; and other factors listed in Cisco’s most recent report on Form 10-K filed on September 2, 2026. The financial information
+contained in these presentation slides and the related conference call should be read in conjunction with the consolidated financial statements and notes
+thereto included in Cisco’s most recent report on Form 10-K as it may be amended from time to time. Cisco’s results of operations for the three months ended
+October 24, 2026 are not necessarily indicative of Cisco’s operating results for any future periods. Any projections in these presentation slides and the related
+conference call are based on limited information currently available to Cisco, which is subject to change. Although any such projections and the factors
+influencing them will likely change, Cisco will not necessarily update the information, since Cisco will only provide guidance at certain points during the year.
+Such information speaks only as of the date of these presentation slides and the related conference call.
+
+
+© 2026 Cisco and/or its affiliates. All rights reserved.
+
+Cisco Public
+
+━━  PDF  ·  27 / 30  ━━
+〔图像页，查同名 PDF〕
+
+━━  PDF  ·  28 / 30  ━━
+Supplemental Materials
+
+━━  PDF  ·  29 / 30  ━━
+GAAP to Non-GAAP Guidance for Q2 FY 2027
+Gross  Operating  Earnings
+Q2 FY 2027  margin  margin  per share(1)
+
+GAAP  63% - 64%  27% - 28%  $1.07 - $1.09
+
+Estimated adjustments for:
+
+Share-based compensation expense  1.0%  5.0%  $0.14
+
+Amortization of acquisition-related intangible assets
+1.0%  2.5%  $0.08
+and other acquisition/divestiture-related costs
+
+Restructuring and other charges (2)  ―  1.5%  $0.05
+
+Non-GAAP  65% - 66%  36% - 37%  $1.34 - $1.36
+
+(1) Estimated adjustments to GAAP earnings per share are shown after income tax effects.
+(2) Reflects charges related to a restructuring plan announced on May 13, 2026. We expect this plan to be substantially completed by the end of fiscal
+
+2027.
+
+Except as noted above, this guidance does not include the effects of any future acquisitions/divestitures, significant asset impairments and
+restructurings, significant litigation settlements and other contingencies, gains and losses on investments, significant tax matters, or other items, which
+may or may not be significant.
+
+© 2026 Cisco and/or its affiliates. All rights reserved.
+
+Cisco Public
+
+━━  PDF  ·  30 / 30  ━━
+GAAP to Non-GAAP Guidance for FY 2027
+Operating  Earnings
+FY 2027  margin  per share(1)
+
+GAAP  28%  $4.38 - $4.44
+
+Estimated adjustments for:
+
+Share-based compensation expense  5.0%  $0.63
+
+Amortization of acquisition-related intangible assets and other
+2.0%  $0.34
+acquisition/divestiture-related costs
+
+Restructuring and other charges (2)  1.0%  $0.11
+
+(Gains) and losses on investments  ―  ($0.01)
+
+Significant tax matters  ―  $0.02
+
+Non-GAAP  36%  $5.47 - $5.53
+(1) Estimated adjustments to GAAP earnings per share are shown after income tax effects.
+(2) Reflects charges related to a restructuring plan announced on May 13, 2026. We expect this plan to be substantially completed by the end of fiscal 2027.
+
+
+
+Except as noted above, this guidance does not include the effects of any future acquisitions/divestitures, significant asset impairments and restructurings, significant litigation
+settlements and other contingencies, gains and losses on investments, significant tax matters, or other items, which may or may not be significant.
+© 2026 Cisco and/or its affiliates. All rights reserved.
+
+Cisco Public

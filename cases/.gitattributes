@@ -1,1 +1,3 @@
 *.txt -text
+*.csv -text
+*.pdf binary

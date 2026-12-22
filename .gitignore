@@ -20,3 +20,13 @@ results/
 ANT_roadshow_note.txt
 !/cases/materials/ANT_roadshow_note.txt
 *.private.html
+
+# The eight case PDFs are explicitly listed by the frozen manifest.
+!/cases/materials/CBP.pdf
+!/cases/materials/FY26_AR.pdf
+!/cases/materials/FY26_Q4.pdf
+!/cases/materials/FY26_remarks.pdf
+!/cases/materials/FY27_Q1.pdf
+!/cases/materials/FY27_remarks.pdf
+!/cases/materials/MFlashKV.pdf
+!/cases/materials/MSA2.pdf

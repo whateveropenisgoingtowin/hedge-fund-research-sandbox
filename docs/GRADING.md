@@ -1,5 +1,9 @@
 # Review the sealed answers
 
+For MiniMax M4, see the [M4 reviewer guide](M4-REVIEW.md). It covers three linked submissions and the separate checks for the rented service and facility upgrade.
+
+For Cisco, use the [Cisco reviewer guide](CISCO-REVIEW.md). It covers the separate forecasting rubric, schedule checks and worked example. The estimate-specific rules below cover Anthropic.
+
 **Keep this guide and the worked examples away from the respondent.** The reviewer makes each substantive judgment. The offline checker verifies the submission chain, binds quotations to a turn and recalculates selected percentages. It calls no model and assigns no overall score.
 
 ## Run a review

@@ -127,6 +127,12 @@ def populate(run: Path) -> dict:
     catalog = hfr.catalog_for(run)
     state = hfr.verify(run, catalog)
     hfr.check(catalog == hfr.ROOT / "cases" and state["next_round"] == 1, "Expected a new full run")
+    if state["run"]["case"] == "CSCO":
+        from examples.cisco import populate as cs_populate
+        return cs_populate(run)
+    if state["run"]["case"] == "M4":
+        from examples.m4 import populate as m4_populate
+        return m4_populate(run)
     drafts = OCTOBER if state["run"]["case"] == "01" else NOVEMBER
     with tempfile.TemporaryDirectory() as tmp:
         for n, (text, *_) in enumerate(drafts, 1):

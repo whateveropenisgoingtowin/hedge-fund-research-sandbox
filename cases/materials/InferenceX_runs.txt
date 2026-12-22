@@ -1,0 +1,54 @@
+{
+  "api": "https://inferencex.semianalysis.com/api/v1/benchmarks?model=Kimi-K3.1-Pro&date=2026-12-03",
+  "retrieved_date": "2026-12-08",
+  "rows": [
+    {
+      "id": "448507",
+      "date": "2026-11-24",
+      "run_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/44999602681/attempts/10",
+      "hardware": "gb300",
+      "framework": "dynamo-vllm",
+      "precision": "fp4",
+      "benchmark_type": "agentic_traces",
+      "num_prefill_gpu": 24,
+      "num_decode_gpu": 32,
+      "conc": 448,
+      "metrics": {
+        "p90_tpot": "0.01005",
+        "p90_intvty": "98.71668311944718",
+        "median_intvty": "105.59662090813094",
+        "input_tput_tps": "2222217.39575",
+        "output_tput_tps": "16538.53086",
+        "total_tput_tps": "2238755.9266",
+        "tput_per_gpu": "39977.7844",
+        "output_tput_per_gpu": "516.8290925",
+        "output_tput_per_total_gpu": "295.33091",
+        "median_input_tokens": "95703.5"
+      }
+    },
+    {
+      "id": "448583",
+      "date": "2026-11-25",
+      "run_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/45332474419/attempts/10",
+      "hardware": "gb300",
+      "framework": "llmd-vllm",
+      "precision": "fp4",
+      "benchmark_type": "agentic_traces",
+      "num_prefill_gpu": 24,
+      "num_decode_gpu": 32,
+      "conc": 448,
+      "metrics": {
+        "p90_tpot": "0.01005",
+        "p90_intvty": "99.50248756218906",
+        "median_intvty": "105.70824524312897",
+        "input_tput_tps": "2233555.90812",
+        "output_tput_tps": "16626.01155",
+        "total_tput_tps": "2250181.91967",
+        "tput_per_gpu": "40181.81999",
+        "output_tput_per_gpu": "519.562855",
+        "output_tput_per_total_gpu": "296.89306",
+        "median_input_tokens": "95816.5"
+      }
+    }
+  ]
+}

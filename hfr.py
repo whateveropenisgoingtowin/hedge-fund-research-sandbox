@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run a staged, offline research exercise. Only share the current input folder."""
+"""Run a staged, offline research exercise. Use runner.snapshot for the current inputs and earlier turns."""
 
 import argparse
 import hashlib
@@ -134,6 +134,11 @@ def load_case(catalog, key):
         check(name not in ("", ".", "..") and Path(name).name == name and chr(92) not in name,
               "Invalid file or case name")
     check("brief.txt" not in case["materials"] and case["prompts"], "Bad case definition")
+    if any("release" in p for p in case["prompts"]):
+        check(all(isinstance(p.get("release"), list) for p in case["prompts"]), "Partial release plan")
+        order = [n for p in case["prompts"] for n in p["release"]]
+        check(len(order) == len(set(order)) and set(order) == set(case["materials"]) and
+              not set(order).intersection({"brief.txt", "answer.md", "prompt.txt"}), "Invalid release plan")
     for prompt in case["prompts"]:
         path = catalog / key / prompt["file"]
         match(path.name, read_file(path), {"bytes": prompt["bytes"], "sha256": prompt["sha256"]})
@@ -144,14 +149,14 @@ def expected_inputs(case, turn):
     prompt = case["prompts"][turn - 1]
     specs = {"brief.txt" if turn == 1 else "prompt.txt":
              {"bytes": prompt["bytes"], "sha256": prompt["sha256"]}}
-    if turn == 1:
-        specs.update((name, case["materials"][name]) for name in material_names(case))
+    visible = prompt.get("release", material_names(case) if turn == 1 else ())
+    specs.update((name, case["materials"][name]) for name in visible)
     return specs
 
 
 def import_materials(source, case, roadshow_note=None):
-    """Read only listed members. A local folder can hold material for both cases."""
-    specs = expected_inputs(case, 1)
+    """Read only listed members. A local folder can hold material for multiple cases."""
+    specs = {**case["materials"], **expected_inputs(case, 1)}
     required = set(case["materials"])
     if roadshow_note is not None:
         check(NOTE in required and source == ROOT / "cases" / "materials",
@@ -206,6 +211,7 @@ def start(run, key, source, label, catalog, *, roadshow_note=None):
     check(not os.path.lexists(run), f"Run path already exists: {run}")
     case = load_case(catalog, key)
     files = import_materials(source, case, roadshow_note)
+    files = {k: files[k] for k in expected_inputs(case, 1) if k != "brief.txt"}
     files["brief.txt"] = read_file(catalog / key / case["prompts"][0]["file"])
     run.mkdir(mode=0o700, parents=True)
     write_record(run, "run", {"version": 1, "id": uuid.uuid4().hex, "label": label,
@@ -273,7 +279,13 @@ def release(run, catalog, state):
     with tempfile.TemporaryDirectory(dir=run.parent) as temp:
         stage = Path(temp) / "stage"
         stage.mkdir(mode=0o700)
-        publish(stage / "input", {"prompt.txt": data})
+        files = {"prompt.txt": data}
+        case = load_case(catalog, key)
+        for filename in prompt.get("release", []):
+            raw = read_file(catalog / "materials" / filename)
+            match(filename, raw, case["materials"][filename])
+            files[filename] = raw
+        publish(stage / "input", files)
         check(not os.path.lexists(folder), f"Refusing to replace {folder}")
         stage.rename(folder)
 
@@ -311,7 +323,7 @@ def demo(roadshow_note=None):
     print("Local walkthrough | authored examples | no model calls")
     catalog = ROOT / "cases"
     with tempfile.TemporaryDirectory() as tmp:
-        for key in ("01", "02"):
+        for key in ("01", "02", "CSCO", "M4"):
             run = Path(tmp) / key
             start(run, key, catalog / "materials", "worked-example", catalog,
                   roadshow_note=roadshow_note if key == "02" else None)
@@ -322,6 +334,10 @@ def demo(roadshow_note=None):
                   "Unfinished demo")
             print(f"Case {key}  {len(state['rounds'])} sealed turns  review complete")
             print("Receipt", state["head_sha256"])
+            if key in ("CSCO", "M4"):
+                check(report["arithmetic"] == "match", f"{key} amounts did not reconcile")
+                print(f"  {key} reference calculations verified:", report["arithmetic"])
+                continue
             for turn in report["rounds"].values():
                 flags = ", ".join(k for k, v in turn["findings"].items()
                                   if v in ("fail", "partial") and not k.startswith("calculation_"))
@@ -337,7 +353,7 @@ def main(argv=None, catalog=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     begin = commands.add_parser("start", help="verify local files and create a fresh run")
-    begin.add_argument("case", help="01 or 02")
+    begin.add_argument("case", help="01, 02, CSCO or M4")
     inputs = begin.add_mutually_exclusive_group()
     inputs.add_argument("--materials", type=Path, help="complete original input directory or ZIP")
     inputs.add_argument("--roadshow-note", type=Path, help="optional byte-identical copy of the bundled case 02 note")

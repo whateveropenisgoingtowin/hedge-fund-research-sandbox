@@ -1,0 +1,14 @@
+{
+  "inputPrice": {
+    "url": "https://inferencex.semianalysis.com/api/v1/views/profit-estimator?model=Kimi-K3.1-Pro&engine=vllm&date=2026-12-03&target=100&cacheHitMode=actual&labCut=0&priceSource=custom&utilization=60&gpus=gb300&inputPrice=1&cachedInputPrice=0&outputPrice=0",
+    "per_benchmark_card_hour_million_tokens": 3.2072347184891323
+  },
+  "cachedInputPrice": {
+    "url": "https://inferencex.semianalysis.com/api/v1/views/profit-estimator?model=Kimi-K3.1-Pro&engine=vllm&date=2026-12-03&target=100&cacheHitMode=actual&labCut=0&priceSource=custom&utilization=60&gpus=gb300&inputPrice=0&cachedInputPrice=1&outputPrice=0",
+    "per_benchmark_card_hour_million_tokens": 139.59154678084263
+  },
+  "outputPrice": {
+    "url": "https://inferencex.semianalysis.com/api/v1/views/profit-estimator?model=Kimi-K3.1-Pro&engine=vllm&date=2026-12-03&target=100&cacheHitMode=actual&labCut=0&priceSource=custom&utilization=60&gpus=gb300&inputPrice=0&cachedInputPrice=0&outputPrice=1",
+    "per_benchmark_card_hour_million_tokens": 1.062887508659441
+  }
+}

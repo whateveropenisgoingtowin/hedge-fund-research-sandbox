@@ -26,14 +26,17 @@ def run_case(case, output, respond, *, materials=None, roadshow_note=None, label
     answers.mkdir(mode=0o700)
     hfr.start(run, case, source, label, catalog, roadshow_note=roadshow_note)
 
-    history = []
+    history, attachments = [], {}
     for turn in range(1, len(spec["prompts"]) + 1):
         state = hfr.verify(run, catalog)
         hfr.check(state["status"] == "awaiting_answer" and state["next_round"] == turn,
                   f"Expected an open turn {turn}")
         folder = run / "rounds" / f"{turn:02d}" / "input"
-        if turn == 1:
-            attachments = {name: hfr.read_file(folder / name) for name in hfr.material_names(spec)}
+        for name in hfr.expected_inputs(spec, turn):
+            if name in spec["materials"]:
+                b = hfr.read_file(folder / name)
+                hfr.match(name, b, spec["materials"][name])
+                attachments[name] = b
         prompt = hfr.read_file(folder / ("brief.txt" if turn == 1 else "prompt.txt")).decode("utf-8")
         reply = respond(prompt=prompt, attachments=attachments.copy(),
                         history=[message.copy() for message in history])
@@ -52,7 +55,7 @@ def run_case(case, output, respond, *, materials=None, roadshow_note=None, label
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("case", choices=("01", "02"))
+    parser.add_argument("case", choices=("01", "02", "CSCO", "M4"))
     parser.add_argument("--output", type=Path, required=True, help="new directory outside the repository")
     parser.add_argument("--roadshow-note", type=Path, help="optional byte-identical copy of the bundled case 02 note")
     args = parser.parse_args(argv)
@@ -60,6 +63,10 @@ def main(argv=None):
     # Only the local CLI demo needs the worked examples. Extract answer text alone.
     from examples.worked import NOVEMBER, OCTOBER
     rows = OCTOBER if args.case == "01" else NOVEMBER
+    if args.case == "CSCO":
+        from examples.cisco import EXAMPLES as rows
+    if args.case == "M4":
+        from examples.m4 import EXAMPLES as rows
     replies = tuple(row[0] + "\n" for row in rows)
 
     def scripted(*, prompt, attachments, history):

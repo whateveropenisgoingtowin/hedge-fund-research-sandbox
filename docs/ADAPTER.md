@@ -13,6 +13,10 @@ python3 hfr.py status ../adapter-demo/run --json
 
 For Case 02 use `python3 examples/adapter.py 02 --output ../adapter-demo02`. The CLI uses authored replies. It starts no subprocesses, calls no model service and gives the callback no reviewer annotations. Its results demonstrate file handling and turn order only.
 
+Use `python3 examples/adapter.py CSCO --output ../example-cisco` to exercise all three Cisco turns, or call `run_case("CSCO", ...)`.
+
+Use `python3 examples/adapter.py M4 --output ../example-m4` for the M4 service contract, or call `run_case("M4", ...)`. Your controller receives 14 files first and 17 after the first submission.
+
 ## Connect your controller
 
 Import `run_case` from a Python process with the repository root on its import path. In this example, the caller supplies its own trusted `generate` function. It accepts chat messages plus a mapping of filenames to bytes and returns the final answer as a string.
@@ -33,10 +37,10 @@ The callback should mount the complete, searchable files and let the agent choos
 | Callback argument | Contents |
 | --- | --- |
 | `prompt` | Current prompt decoded as UTF-8 with line endings preserved. |
-| `attachments` | Fresh dictionary of the first turn's filenames and exact file bytes, available every turn. |
+| `attachments` | Fresh dictionary of all files released through the current turn. Values are bytes. Cisco receives 17, 27 and 27 attachments in succession, including PDFs. |
 | `history` | Earlier user prompts and assistant replies in chronological order as dictionaries with `role` and `content`. Empty on turn one. |
 
-Return a nonblank `str` encodable as UTF-8, at most 10 MiB, with no NUL character. The adapter preserves line endings and adds no newline. Both cases use the bundled attachments by default. Alternatively, provide `materials=...` with a matching complete directory or ZIP as described in [the replay guide](RUN.md). Keep labels free of personal or confidential details.
+Return a nonblank `str` encodable as UTF-8, at most 10 MiB, with no NUL character. The adapter preserves line endings and adds no newline. All cases use the bundled attachments by default. Alternatively, provide `materials=...` with a matching complete directory or ZIP as described in [the replay guide](RUN.md). Keep labels free of personal or confidential details.
 
 ## Inspect a run or a failure
 

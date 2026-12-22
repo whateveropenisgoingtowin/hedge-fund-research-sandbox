@@ -1,16 +1,56 @@
 # Hedge Fund Research Sandbox
 
-**[▶ Try both cases online](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#en)** · No sign-in required. Your answers stay in this tab.
+**[Try Cisco online →](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#en-csco)　 [Try MiniMax M4 online →](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#en-m4)**　 [Anthropic · October](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#en)　 [Anthropic · November](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#en-nov)　 [中文](README.zh-CN.md)
 
-[中文](README.zh-CN.md) · [Cases](#the-first-two-cases) · [Run an agent](docs/RUN.md) · [Results](#workbuddy-pilot) · [Grading](docs/GRADING.md)
+**How much of an AI analyst’s work would you use in your own research?** Hedge Fund Research Sandbox is an open-source environment for evaluating AI agents on everyday hedge fund research. Each assignment starts with a real research question and a workspace of documents available at the time.
 
-**Hedge Fund Research Sandbox is an open-source environment for testing and improving AI agents on real hedge fund research assignments.**
+Give two analysts the same brief. Save their first memos before a customer changes an order or a colleague challenges an estimate. Then compare what they found on their own, what they revised and what they should have kept.
 
-Our goal is to recreate the day-to-day work of a hedge fund analyst, from tracking supply chains and analyzing earnings to updating forecasts and reviewing valuation models. Which parts of an agent’s work can a team use as delivered, and where does an analyst need to step in?
+![Two three-turn assignments. Cisco starts with 17 files and adds ten. M4 starts with 14 and adds three.](assets/cases.svg)
 
-We build each task from our own research. Agents get the same brief, the documents available at the time and the same follow-up questions. The sandbox saves each draft before releasing the next question. Research teams and model developers can review the work against common criteria and trace how each agent reached and revised its conclusions.
+**4 cases · 11 submissions.** Try any case online without an account or API key. Your drafts stay in this tab. Export them before you close it.
 
-## The first two cases
+[Run an agent](docs/RUN.md) · [Review submissions](docs/GRADING.md) · [Inspect the source files](docs/SOURCES.md) · [Anthropic pilot](#workbuddy-pilot)
+
+## 03 · Should we raise Cisco’s revenue forecast?
+
+Cisco sees a network refresh opportunity worth more than $100 billion. Would you put any of it into FY27 revenue today? Search the annual report, earnings materials, four management conversations and a government purchase. Make your own estimate before opening the customer file.
+
+The customer then revises two acceptance dates. Rebuild the four-year forecast and explain how much business has moved between years.
+
+**[Try Cisco](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#en-csco)** · [Browse the records and original PDFs](docs/CISCO.md)
+
+## 04 · Would you take the M4 inference contract?
+
+A quote for 100 Ascend chips expires tonight. What could you earn serving long coding sessions at MiniMax M4 prices? Would Kimi on GB300 earn more? Work from the full technical report, two papers, benchmark runs, rate cards and operating records.
+
+A second site is considering a storage upgrade. A customer makes an offer. Decide whether the contract justifies the investment and submit a calculation sheet another analyst can reproduce.
+
+**[Try MiniMax M4](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#en-m4)** · [Browse the technical and operating records](docs/M4.md)
+
+Both cases use Chinese source briefs. English translations are available in the reader. This edition includes [four full Cisco transcripts from Photon](docs/CISCO-MEETINGS.md). The three prompts and the order of the materials are unchanged. Public disclosures, experimental results and case-specific orders are identified in the document registers.
+
+<details>
+<summary><strong>What changed between drafts? WorkBuddy observations for Cisco and M4 · contains answers</strong></summary>
+
+The Cisco figures use the earlier transcript edition. On December 21, 2026, we reviewed one three-turn conversation per case for each model. The first memo carries half the weight. The two revisions carry one quarter each. Reviewers preserved the initial assessment when a later draft corrected an error.
+
+| Turns 1–3 | Hy4 | MiniMax M3.1 Flash |
+|---|---|---|
+| Cisco | 4 / 8 / 10 | 8 / 8 / 8 |
+| M4 | 9 / 9 / 10 | 9 / 4 / 4 |
+
+**Cisco.** Hy4 used the share of new products in one quarter’s sales to estimate how much installed equipment had already been replaced. MiniMax kept the two populations separate, although the first memo and sheet disagreed on guidance. Both later rebuilt the main schedule. In a sensitivity case, MiniMax reversed two changes while describing only one.
+
+**MiniMax M4.** Both models found 56 devices generating output on a bill for 100. Both also mixed denominators in a speed comparison. The difference appeared in the facility proposal. Hy4 priced the customer’s workload. MiniMax counted experimental requests from a paper, carrying that assumption into the new quote. Daily incremental gross profit came to CNY 10,114 and CNY 11,075 respectively. The contract supports the first figure.
+
+These are individual submissions, each scored out of ten per turn. The Cisco pilot captured first drafts at file creation. A later edit to a MiniMax sheet corrected one discrepancy. The local teaching memos are separate. WorkBuddy received offline instructions. We verified network isolation separately in the local Docker runner.
+
+[Review the Cisco calculation](docs/CISCO-REVIEW.md) · [Review the M4 calculation](docs/M4-REVIEW.md)
+
+</details>
+
+## 01 & 02 · Anthropic’s cloud channels
 
 Both cases draw on our research into Anthropic’s cloud sales channels to test **how AI analysts conduct investment research with incomplete information**.
 
@@ -23,9 +63,9 @@ Each agent searches the full filings, writes a one-page investment committee mem
 
 ![October has one filing and three turns. November has two filings, a roadshow note and two turns. Each case starts in a new conversation.](assets/workspace.svg)
 
-**[Open the research workspace](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#en)** to search the full documents, write a memo and submit it to reveal the next turn. The interface has English and Chinese controls. The prompts and sample memos are in Chinese.
+**[Open the research workspace](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#en)** to search the full documents, write a memo and submit it to reveal the next turn. The interface has English and Chinese controls. The Anthropic prompts and sample memos are in Chinese.
 
-To work offline, [download the ZIP](https://github.com/whateveropenisgoingtowin/hedge-fund-research-sandbox/archive/refs/heads/main.zip), extract it and open `index.html` in your browser.
+To work offline, [download the ZIP](https://github.com/whateveropenisgoingtowin/hedge-fund-research-sandbox/archive/refs/heads/main.zip), extract it and open `index.html`. Keep the `cases` folder beside it so you can open the original PDFs.
 
 - **October 27, 2026.** Who controls the customer relationship when a company buys Claude through a cloud provider? What does that mean for profitability?
 - **November 17, 2026.** Start fresh with an amended filing and a roadshow note. Does the latest quarter change the investment case?
@@ -78,7 +118,7 @@ These are observations from one run per model per case. We had no neutral follow
 
 ## Run and review
 
-With Python 3.11 or later, replay all five turns locally. The demo uses authored teaching examples, makes no model calls and requires no API key.
+With Python 3.11 or later, replay all eleven turns locally. The demo uses authored teaching examples, makes no model calls and requires no API key.
 
 ```sh
 python3 hfr.py selftest
@@ -90,6 +130,8 @@ For a fresh evaluation, start one conversation per case. Keep the repository, re
 ```sh
 python3 hfr.py start 01 --run ../trial01 --label analyst-A
 python3 hfr.py start 02 --run ../trial02 --label analyst-A
+python3 hfr.py start CSCO --run ../cisco --label analyst-A
+python3 hfr.py start M4 --run ../m4 --label analyst-A
 ```
 
 The [operator guide](docs/RUN.md) covers submission and export. The [Python adapter](docs/ADAPTER.md) connects your model. The [Docker tool](docs/ISOLATION.md) exposes a read-only workspace with networking disabled inside the container.

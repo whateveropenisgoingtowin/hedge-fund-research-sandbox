@@ -1,0 +1,9 @@
+project,rev,cluster,pool,sku,units,unit_kind,duty
+LZ-41,R06,west-01,S8,950DT,4,8-chip node,online
+LZ-41,R06,west-02,E9,950DT,8,8-chip node,online
+LZ-41,R06,west-03,F2,950DT,4,chip,reserve
+LZ-41,R07,west-01,S8,950DT,3,8-chip node,online
+LZ-41,R07,west-04,E9,950DT,4,8-chip node,online
+LZ-41,R07,west-02,E9,950DT,3,8-chip node,online
+LZ-41,R07,west-05,S8,950DT,2,8-chip node,online
+LZ-41,R07,west-03,F2,950DT,4,chip,reserve

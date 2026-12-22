@@ -65,12 +65,18 @@ def verified(run):
     state = hfr.verify(run, hfr.catalog_for(run), include_answers=True)
     key = state["run"]["case"]
     check(state["status"] == "complete", "Finish all submissions before review")
-    check(key in ("01", "02") and len(state["rounds"]) == (3 if key == "01" else 2),
+    check(key in ("01", "02", "CSCO", "M4") and len(state["rounds"]) == (2 if key == "02" else 3),
           "Unrecognized exercise")
     return state
 
 
 def sheet(state):
+    if state["run"]["case"] == "CSCO":
+        from cisco_review import blank
+        return blank(state)
+    if state["run"]["case"] == "M4":
+        from m4_review import blank
+        return blank(state)
     key = state["run"]["case"]
     form = {"version": 1, "case": key, "run_sha256": state["run_sha256"], "rounds": {}}
     blank = {"verdict": "pending", "quote": "", "reason": ""}
@@ -141,6 +147,12 @@ def audit_number(item, answer, label, case, primary):
 
 def evaluate(run, form):
     state = verified(run)
+    if state["run"]["case"] == "CSCO":
+        from cisco_review import evaluate_sheet
+        return evaluate_sheet(state, form, fields, assess)
+    if state["run"]["case"] == "M4":
+        from m4_review import evaluate_sheet
+        return evaluate_sheet(state, form, fields, assess)
     reference = sheet(state)
     fields(form, reference, "review")
     for field in ("version", "case", "run_sha256"):

@@ -1,0 +1,207 @@
+Cisco Systems  ·  Wells Fargo TMT Summit
+2026-12-08  ·  Photon transcript  ·  English
+Event  https://investor.cisco.com/events-and-presentations/event-details/2026/Wells-Fargo-10th-Annual-TMT-Summit--2026-9idtFbTUPK/default.aspx
+
+Speaker numbers follow the transcript. A segment may contain more than one voice.
+
+[001]  Speaker 1
+All right, great. We'll go ahead and get started. I'm Joe Quattrocchi, the IT hardware and semiconductor analyst here at Wells Fargo. Excited to have Mark Patterson, the CFO of Cisco. Joining us. Thanks for joining us. Thanks, Joe. Appreciate it.
+I mean, maybe to start, you know, open up, can we start, you know, revisit, you know, some of the key items for Cisco in 2026? Which has been networking supercycle kind of starting. And so I guess like, where do you think we are at in that supercycle? What are some of the key data points that you think we should be looking at?
+And where do you think that can go as we enter '27?
+
+[002]  Speaker 2
+Yeah, so on our last earnings call, we outlined 5 key areas that we think are all individually multi-year growth drivers. Multibillion-dollar opportunities for Cisco. And in each one of those, we think we're very early on actually. In terms of the opportunity itself.
+So the first one's really around the hyperscale AI buildout that we're seeing. Clearly we've seen revenues move from about $1 billion to $4 billion a year ago.
+Our updated guide is now $9 billion for the year, now 12% of our revenue that's expected for this year, and just a lot of momentum across multiple hyperscalers and multiple roles in that business. Second is really around the sovereign buildouts, and that's really just beginning and started in the Middle East and Saudi and both UAE.
+And we've also announced a number of different solutions for the Canada market. EU's looking at it. I think everybody wants to, sort of build and manage that aspect of it as well. The third is really around the enterprise buildouts that are happening.
+And in that space, we're really seeing kind of a hybrid buildout in terms of both leveraging cloud, but also on-prem AI data centers. And so as you look at it, Over the last 9 quarters, we've grown our enterprise data networking business double digits, 9 out of the last 11 quarters. And so we're seeing a lot of momentum there.
+Then you've got the campus refresh that we've talked a lot about. We've got $100 billion plus of infrastructure that's coming end of life, end of sale, and is a huge opportunity for us.
+The new products that we've introduced in the campus, for instance, in terms of campus switching, are only just slightly less than 10% of our total orders in that space. Again, very early multi-year cycle. And then the last one is really, we sort of called it the post-Mithos effect. And this is that realization. It's amazing.
+I think it's been now, what, 8 months or something like that since Mithos was first announced. But I think the ramifications of that are still underway. Companies are assessing their infrastructure, their security posture, their networking posture. What do they need to do to upgrade and harden their infrastructure?
+And along with that, I'd put the more recent news around the need for quantum compliance and PQC. And we've got a great suite of products in that space as well. And I think that also is very early on and I think going to happen
+
+[003]  Speaker 1
+in a much faster way than people had expected. Perfect. We're going to jump into more of that, but let's maybe start with the fiscal '27 guide. You raised it by $2.5 billion. And I think Chuck attributed it to AI pieces, to 90 days more visibility.
+Can you just kind of help us outline how much of the rest of fiscal '27 is now covered by backlog versus orders you still need to book and just kind of how do we think about that?
+
+[004]  Speaker 2
+trajectory. Yeah, so just as a quick look back, Joe, so if you just look at last year, we had a record year. Revenue grew 12%, EPS grew 14%. We're now talking about, you know, with our raised guide for the year, stacking revenue from 12% all the way up to 19%, and the bottom line going from 14% growth to 27% growth.
+So significant acceleration there. Certainly the backlog is elevated for us. I think the hyperscale business and the momentum that we're seeing there, they plan way in advance. And so part of that is due to that. Part of it's just due to the momentum that we're seeing in our core business as well.
+And when you step back and you take a look at it, you've also got aside from hardware, which we talk a lot about hardware right now, just in software and services, because that's all we report into our remaining performance obligations or RPO, you got about $46 billion now in RPO.
+Just under half of that is actually short-term as well. So good visibility, a lot of momentum, significant. Momentum not only across products, but across markets, across geographies. And so we felt comfortable in raising our guide for the year.
+
+[005]  Speaker 1
+That's helpful. I mean, obviously significant strength from hyperscalers, but I think you're starting to see the AI adoption accelerate in enterprise and sovereigns. We talked a little bit about that, but
+
+[006]  Speaker 2
+But can you talk about just how does that mix start to shift as we get into fiscal '27 and you think about that growth? Yeah, I think that you're going to continue to see a lot of spend on the training side. The agentic and inferencing side of this is really moving the needle in a big way. Relative to our core business.
+And it means that you've gotta significantly increase your security posture. Zero trust for agents. You need to be able to observe the agents, set up guardrails, manage token spend.
+But then also on the networking side, the kind of requirements that that AI is going to put on the network in terms of bandwidth and low latency and the kind of traffic that agents are going to drive versus humans.
+
+[007]  Speaker 1
+is exponentially higher. Right. Yeah. Maybe just to round out kind of the discussion on the fiscal '27 guide, talk about gross margin dynamics, right? Like how do we think about the progression of that and just kind of contextualize what's embedded in that?
+
+[008]  Speaker 2
+I think one of the key things to really understand is when you see companies face headwinds on the gross margin line, oftentimes it's because they've got fierce competition and they're not able to demand the price that they need in the marketplace. In fact, the opposite's happening with us relative to our core business.
+You're actually seeing market share gains across pretty much all of the networking categories, extremely competitive. I'd say the portfolio is in the best shape it's been in. And we're able to demand that price in the market like we need to. It's really the fact that there's a mix shift here.
+Hardware is growing significantly faster. than software. And a part of that is certainly the hyperscale business that we've seen. But again, this is not something that's happening to us. We realize that those are massive opportunities.
+There's significant growth as we're demonstrating in terms of that business, and it's very profitable. So we don't add the same level of expense around the business. And it doesn't take the same go-to-market expenses, et cetera, as you move up the rack in terms of volumes there.
+It's highly profitable, and that's why you've seen last year we had, we exited the year 34.8% op margin as a percentage of revenue, which was a record for us. And we're gonna do 36% this year despite hyperscale moving from about 6% of our business to about 12% of our business next year. And what about like on the pricing?
+
+[009]  Speaker 1
+Pricing, component costs, there's a lot of inflation out there just across the kind of entire semiconductor supply chain, right? Yeah, so
+
+[010]  Speaker 2
+I would say that we're doing what we can around supply. We're trying to make sure that we raise prices only as a last resort. Certainly we've had to do that, and when needed, we'll continue to do that. But customers have shown that they see the criticality of our technology and they're willing to pay the higher prices.
+
+[011]  Speaker 1
+Price overall for us, best estimate for the year is about 5 points of growth. 5 points of growth. Okay. That's helpful. Maybe shift gears a little bit. I want to talk about Silicon One. You know, I think you guys have seen a lot of wins across hyperscaler ecosystem and expanding some of that breadth and depth.
+Can you just talk about the strategy and just the differentiation of the silicon, maybe what you've started to see that success? I think we're on multiple generations now.
+
+[012]  Speaker 2
+Yeah, this is one of those most strategic assets, I think, of Cisco and probably becoming better known, but still not quite as known as it should be.
+You've got, first off, in the hyperscale space, it's a massive reason why we're even in that game to begin with in terms of silicon diversity that the hyperscalers are looking for and the kind of performance and programmability and scalability that our silicon has.
+Beyond that though, you've got the fact that we're rolling it out to our entire enterprise portfolio. And so what it really means is in this supply-constrained environment that we're in, we're actually dealing with TSMC directly. So there's no middleman. Those that are relying on merchant silicon, are relying on an allocation.
+And right now, there are so many different opportunities that if you take a Broadcom, for instance, they have a lot of different places that they can allocate their silicon. And we're not waiting on that. We deal directly with TSMC.
+We actually manage our own allocation across various parts of the enterprise portfolio, whether it's scale across, it's scale out, And so that tight relationship that we have is proving to be really strategic for the company. And I think you've talked about
+
+[013]  Speaker 1
+you said moving that to your entire portfolio, how does the demand environment that you're seeing or the strong demand you're seeing and then tight wafer supply, does that change the way that you kind of approach that or that roadmap?
+
+[014]  Speaker 2
+You know, I don't think so. I think that one of the appealing things about Cisco to TSMC is to really be a player there, you got to be able to bring substantial volume.
+And given the size of our enterprise networking business, as well as the AI business that we're building, we're a very attractive customer for them in terms of building the diversity that they need, but also having the kind of scale that we bring to the table.
+Being able to roll out our own silicon in our core portfolio and our enterprise portfolio is a huge advantage. It's going to help us. Really control our own destiny in terms of supply, but also just the whole innovation pipeline that we're driving.
+I think that more and more, and you're seeing this with PQC, more and more it's going to be important what you do, not only at the software layer, but at the silicon layer. And it really starts there. And so having our own silicon is going to be a huge benefit there.
+I think that Ultimately, it will also be a positive for us in terms of not having to stack margins with a merchant silicon provider and paying their margins and then having to stack on top of that for our own customers too.
+
+[015]  Speaker 1
+That's helpful. Maybe just on the security side and just, you know, it's obviously it's early in terms of just some of the announcements that happened last week, but how do you think about
+
+[016]  Speaker 2
+PQC? What have the conversations, early conversations with customers been like? Yeah, I think that this is kind of that realization that at the highest level, the encryption of the past is just not going to be good enough. And while I think we all knew that, most thought it was pretty far out still.
+And I think some of the advancements in the NSA's announcement last week have demonstrated that in actuality, companies need to move very quickly.
+And, uh, So if you look at just like the end of life, end of support stuff that we have and this $100 billion that we've been talking about, none of that's going to be PQC compliant, you're not going to be able to upgrade that or put a patch to it or deliver software upgrades. You're going to have to replace.
+So I think that naturally, it will probably be an accelerant to just the pace of that refresh cycle. Once you get out beyond that, we'll work with our customers in terms of what we can do for newer hardware to make sure that they're compliant.
+But I think that's the work that's got to happen is to, you know, what can you actually accomplish with still older platforms? They're at least supported and they're not end of life, but what can you do with these older platforms?
+
+[017]  Speaker 1
+To really bring them to a safe space for our customers as we move forward. That's cool. Maybe on the broader kind of security portfolio, I think you guys are talking to seeing a recovery in that business in fiscal '27. Can you talk about just the puts and takes there? What's driving that?
+Obviously, we just talked about like there's an increasing, ever-increasing risks
+
+[018]  Speaker 2
+Yeah, I think what's interesting is in the security space, while none of us are happy with the 7% revenue growth that we posted in Q1, And we have talked about that we expect that to improve as we move through the year. And to be more than, you know, in the double digits before the end of the year.
+And by the end of the year, it would be for the full year, at least high single digits, if not double digits. 7% is actually ahead of schedule. So while we're not happy with that, we said it was going to be low single digits in Q1 and begin to improve from there. We had a really solid quarter.
+Orders though, most of this business is ratable. So it takes time to really convert from orders to revenue. And most of this business is ratable. And so if you look at the orders, we had for the 3rd quarter in a row more than 30% order growth in our firewall business.
+The kind of ex- Splunk core security portfolio for Cisco grew 15% year over year. As you get into the parts of that portfolio that are new and refreshed, it actually grew closer to 20%. So there's a lot of positive signs.
+I think that what we're seeing related to post-Methos, what we're seeing related to PQC and the news that have come out here recently, I think should also help that business certainly. It'd be logical to assume that that it will. There's going to be more and more attention on that.
+We have PQC-compliant firewalls that are out there as well. And so I think I think over time, we also had this transition between going from largely on-prem business to now largely ratable cloud-based business for Splunk. Where the accounting recognition is different. You sell it on-prem, you recognize the revenue upfront.
+You sell the cloud version, it's ratable over time. And so we're starting to lap that impact as well. And so Splunk will also improve as we move forward too.
+
+[019]  Speaker 1
+That's helpful. Maybe shift gears a little bit. Can you talk just how to think about just the mix of the networking business in terms of scale across DCI, scale out, scale up, just maybe kind of level set us first in discussion and then we can kind of dive in a little bit. Yeah, so if you look at the AI hyperscale spend,
+
+[020]  Speaker 2
+I think the first thing that's important to look at is, you know, is this success with one hyperscaler or is it really concentrated or are you actually having broad-based success?
+And if you look at the last several quarters, we've been growing that that space triple digits, but it's been multiple hyperscalers in there that have also grown triple digits. So we've had a lot of success across the hyperscalers. The other thing that I think that's important to look at is the design wins.
+They will evaluate different vendor technologies for a particular design or a particular role in the network. And then based on those wins, start to place orders ultimately. And that may be a few quarters, it may be a few years in terms of how long those orders go.
+So you want to make sure that you're not sort of living off of past design wins and there's momentum there still. And if you look at our design wins, we've had 18 in the last 5 quarters. So if you just kind of go back a couple of years, you'd actually see that we've seen the design wins really pick up in terms of momentum.
+And then beyond that, we're having a lot of success in scale-out to your question. A lot of success in the scale-across business too, multiple hyperscalers. And both of those, we were probably, I think, the first one to announce a win in the scale-across space. With our newly introduced, not so new now, but our introduced P200 chip.
+And we've got now the G300 chip that's just been introduced. A lot of things going on in both scale-out, scale-across. On the scale-across side, you're going to see more announcements from us as we move into next year too. So we know we've got the P200, so you've got the silicon, you've got the software, and you have the system.
+You also have the ZR optics with Acacia. And then we've got optical systems that go along with it. There's some multi-rail optical systems that will start to ship in the first half of calendar '27 too. Okay, that's helpful.
+
+[021]  Speaker 1
+Maybe go back to like the 18 design wins you just mentioned. What was the key factor of getting those wins? And I guess like how do you replicate that?
+
+[022]  Speaker 2
+To further— Yeah, I think so. It's different with each design win. Some of the things though that I think that are common to them is starts with silicon. They like the performance, the programmability, the scalability, throughput, everything around the chip itself.
+I think there's also a bit of, we were really not doing much at all with the hyperscalers not too long ago. And as we've been let in, we've performed. That we've executed and you start to gain momentum. Success breeds success. And so we've been handed more and more wins as we've really proved ourselves in that space.
+And really starting to make a broader footprint, if you will, in that space. So I think those are a couple of things. I think that the fact that we bring everything and not just the, the silicon, but the system as well. And not just the system and the software, but the silicon has also helped.
+
+[023]  Speaker 1
+Maybe thinking about the campus refresh, I think you've talked about only being, call it 10% through that transition. So still very early, great opportunity ahead. How do we think about like the pace of that refresh relative to like the prior cycle that was a pretty long tail cycle? Probably 7-year cycle is what we've kind of
+
+[024]  Speaker 2
+Typically talked about. I think that's the key question, right? I think up until a week ago anyway, we were really, hammering through that this is not a one-quarter, it's not a multi-quarter phenomenon. This is going to be multi-year and probably a 7-year kind of cycle that we've seen in the past, 5 to 7 anyway. We are early.
+We're seeing a lot of success, which is good. So if you look at the 3 key technologies across campus switching, enterprise routing, and wireless, Each of those 3 growing double digits has been now for several quarters. And so it's broad-based success and momentum that we're seeing there.
+But having said that, the new products that we've introduced are just shy of 10% of our total campus switching bookings, if you will. We feel we're very early on. We got a lot of data still on what's still end of life, end of service. There's a lot yet to come at the end of this calendar year and the next calendar year that will go.
+End of life, end of service. So I think there's no question we're very early. The pace is one that probably people will start to debate a little bit, but it's gonna be multi-year. Maybe it's not 7, it's 5 years. I don't know the extent, but it's gonna be multi-year, multi-billion dollar opportunity for us. PQC accelerate that maybe?
+I think it definitely could. Yeah. I think you're gonna see the initial focus in government agencies and regulated entities. But it's like buckle your seatbelt as to what's going on. There's new news all the time on the capabilities of the Frontier models.
+I think the bottom line is that you cannot survive on the old equipment that companies sweat for more than a decade. How fast you actually need to start to upgrade in those cycles, I think, is yet to be seen in terms of what that total compression is, but there's no question it's compressing.
+
+[025]  Speaker 1
+That's helpful. Maybe shift gears a little bit to the supply side of things. Can you talk about just, I think you guys were last earnings very confident in terms of just managing the supply side. I think you've talked about optics as being a big area of focus. Can you talk about just the progress you're making there?
+You've got obviously a massive balance sheet. How do you go and leverage that?
+
+[026]  Speaker 2
+In terms of some of these securing supply? Yeah, I think what we've wanted to do really is leverage our balance sheet, our financial strength in a smart way. And So you've seen us really lean into, we have an investment in this company called Nanya that's a DRAM company. supplier for us.
+Just last quarter, we also signed another multi-year memory supply agreement. We've entered into various strategic supply agreements, whether it's in PCBs, it's in the optics side of the equation.
+Obviously, we talked already a little bit about the advantages that we see in silicon and really leaning in there to make sure that we've got the supply that we need. All told, you're seeing our purchase commitments go way up.
+But the thing I want to talk about, like, we're really leaning in and being aggressive, but doing it in a smart way. If you look at those purchase commitments, I mean, the vast majority of that is fungible and it's also long-lived in terms of the, the products that we can actually apply it to.
+If it's DRAM, for instance, PCBs, things like that. And so that's helped us to really secure the supply, not only to meet our raised guide that we put forward at our last earnings, but we've said we can, we could do well above that.
+And what it's done, I think, is we've tried to lean into some of these core areas that we know, you know, we're seeing a lot of tailwinds now.
+The pace of that we can't predict necessarily over the next year, but if it's fungible and it's really low-risk stuff, then leaning in is going to help you as you do have things that maybe happen around PQC and does that spike demand?
+I think we'll have a better ability than probably some others that we compete with to meet some of that demand.
+
+[027]  Speaker 1
+Obviously this different situation than like in COVID, but do you feel like you took learnings from that situation in terms of managing the supply chain? Yeah, absolutely.
+
+[028]  Speaker 2
+It's interesting, people will try to sort of draw analogies, but the biggest thing is they're totally different. And the reason why is back then it was all supply driven. And there just wasn't supply. And so then, oh, well, shoot, there's not supply. I'm not going to get anything for— I better get in line. I better put in orders.
+I don't necessarily need this. When I get it, I'm probably going to stuff it in a warehouse. I'm not actually going to deploy it. I got to figure out my plan. This is all demand-driven. And I think that things like PQC will just accelerate that as well. But it's There's demand there. We believe all the GPUs are going into service.
+If you look at, we actually track software activations with our products, and this started back in the COVID. time period. And so we can see of the products that we've shipped, what is it that's not going into service? And that's actually at an all-time low in terms of what's not going into service.
+So pretty much everything's just going in. And every time I say, okay, well, that's the all-time low there, it gets lower the next quarter in terms of what's not going into service.
+
+[029]  Speaker 1
+Demand's really high. There are some supply constraints, but I think we're managing it well. Okay, that's helpful. Maybe shift gears a little bit. You know, agentic AI, obviously this new kind of phenomenon that started earlier this year. What does that mean for Cisco?
+Like, how do we think about just the conversations you've had with customers around campus? Yep, yep.
+
+[030]  Speaker 2
+Yeah, I think that the 2 big things that people prior to 10 days ago— I have to preface everything now. Sure. Yeah, sure. But I think the 2 big things that you would hear most about were around AI, agentic AI, the kind of traffic that, and the load that it's putting on their networks. The fact that they need to upgrade their networks.
+And then also the security aspect and the fact that the capabilities of these new frontier models are understanding where the vulnerabilities are, things that haven't been discovered in years, and they can exploit them very, very fast. So you need to upgrade, you need to improve your security posture.
+And so There was a lot of that that was happening. I think that AI is touching everything, whether it's clear, most clear maybe in the AI hyperscale space.
+But as you work down those opportunities, whether it's in sovereign, it's in the enterprise, hybrid data center buildouts, it's in the campus networking refresh, it's in the post-Methos opportunity that we've talked about as well.
+
+[031]  Speaker 1
+AI is touching everything and influencing all that in a way for us. That's helpful.
+I think one of the things that we continue to think is interesting or unique to the Cisco story has been your relationship with NVIDIA and working on initially Silicon One Spectrum-X partnership, you're now kind of moving into more like optics, expanding like secure AI factory stuff.
+Can you talk about just like the sizing of some of these opportunities and like what that relationship means to you and just how do we think about that? Yeah, it's been a very good relationship.
+
+[032]  Speaker 2
+I would say one of the most recent announcements that we made was around USFP. And that's really a forward-looking effort that's between us and NVIDIA. And it's all around throughput and electrical savings and power savings in the optical layer.
+One of the things that we're doing now is really getting in on the buildouts that are happening in the enterprise space and we're leveraging a partnership that we just recently introduced. The name's escaping me, but with the partnership that we introduced in the AI space. Supermicro, with Supermicro.
+And so that's a, for the compute piece, it's net accounting for us. That's really not the strategic piece that we're focused on, but what we are focused on, and we think this gives us a lot of leverage with, is selling the networking, the security, the observability, and everything that kind of goes around it.
+And so that's been, I think, a real positive and just recently announced in the last quarter. Perfect. Maybe in the few minutes we have left, can we touch on
+
+[033]  Speaker 1
+capital return versus M&A? Talk about just kind of the areas you focused on building out in the portfolio.
+
+[034]  Speaker 2
+Quickly on our capital return and our strategy there. First is really just to support the needs of the business in terms of growth. Would include the organic and inorganic investments that we need to make, and I'll come back to that. Secondly would really be to support the dividend.
+And then third would be to offset any dilution with buybacks. And above and beyond that, just be opportunistic on any sort of buybacks beyond that.
+I think on the inorganic versus organic, We're at an interesting time right now, and I've talked a lot about the fact that I'm in my 27th year with Cisco, and I've never seen us have more opportunity than we have in front of us today.
+And so in the past, you've seen us, I think, make a lot of acquisitions that were oftentimes we fell behind in a particular area and we looked to acquire a company to catch up. Or it was trying to find more growth opportunities and buying into an adjacent market, if you will.
+And sometimes they were very loose adjacencies and really weren't. Weren't that connected to our business. But what you're finding right now is, you know, going back to these 5 different multi-year, multi-billion-dollar opportunities for us, they're all in our wheelhouse. They're all in the core of really what Cisco does.
+And so as you've got much more opportunity and growth potential in that core business, I think the first thing is, is you're not going to see us really stray for a lot of adjacencies. But then the other thing is Jeetu's done a really good job, I think, of driving a different culture, wanting to be the largest startup on the planet.
+Getting people to think big, move fast, that we can actually develop disruptive innovation at Cisco and that we don't need to go outside and we catch up, et cetera. So you're seeing a lot of the acquisitions that we have made recently be much more about tech and talent.
+Much more about adding a feature to an existing platform, something that gets us to market faster, those kinds of things, and not these sort of large,
+
+[035]  Speaker 1
+adjacent acquisitions, if you will. Does AI help you in terms of like kind of maybe changing a little bit of that, like, you know, that development process faster than maybe you would have
+
+[036]  Speaker 2
+previously gone out and just bought something similar? Yeah, absolutely. And so, you know, Jeetu's talked publicly a lot about the fact that 70% of our code that will be written in 2027 will be written by AI.
+And so I think the level of throughput and the volume and the pace of innovation is at a completely different level than you've seen in the past. And AI's
+
+[037]  Speaker 1
+been a huge part of unlocking that for us, for sure. I'm so for. Maybe in the last minute we have here, I think as we take a step back and think about Cisco, Where do you think that we need to spend more time or where do you think that investors just don't appreciate some of the key things about Cisco that we need to spend more time
+
+[038]  Speaker 2
+thinking about? I think it's a great question. I think that there's probably a couple that I would mention. I think one is just around the the unprecedented scale and profitability that you're seeing from this company.
+If you go back 2 years ago to today, we'll add roughly $20 billion in revenue, and it's with several thousand fewer employees. And you're seeing not only the top line growth, but also just at a massive level of efficiency, profitability, and EPS and gross margin.
+I mean, gross profit as a percentage of revenue, of our top line at a pace that we've never seen before. And so that's the first thing I think is just understanding the scale and the volume of what we're really building here.
+I think the second is just around the networking supercycle itself and really understanding that it's not just one area, it's multiple areas. It's not one year.
+It's multiple years and it's not something that we're at the tail end of or you're gonna see, oh, it just hit its peak and now we're gonna start to— These are multi-year, multi-billion-dollar opportunities, and they're all very early on, I think, in what we're gonna see.
+Going forward then, maybe just as a last one, I still think it's maybe less understood that we have a lot of networking competitors, a lot of security competitors, but not a lot of secure networking competitors.
+And as you get into this new agentic AI era and the sophistication of these models that we're seeing, it's never been more important that the network works with your whole security posture. enforcement point, and the network sees everything. And so I think that's gonna be a real differentiator for us going forward.
+That's a great place to end it. Awesome. Thanks, Joe. Appreciate it.

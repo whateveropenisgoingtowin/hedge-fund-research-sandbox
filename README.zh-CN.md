@@ -1,16 +1,56 @@
 # Hedge Fund Research Sandbox｜对冲基金投研沙箱
 
-**[▶ 在线试答两道投研题](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#zh)** · 无需登录，作答内容仅保留在当前标签页。
+**[在线试答思科 →](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#zh-csco)　 [在线试答 MiniMax M4 →](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#zh-m4)**　 [Anthropic 10 月](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#zh)　 [Anthropic 11 月](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#zh-nov)　 [English](README.md)
 
-[English](README.md) · [首批案例](#首批案例) · [接入模型](docs/RUN.md) · [实测结果](#workbuddy-实测) · [阅卷指南](docs/GRADING.md)
+**AI 研究员交来的报告，有多少可以直接采用？** 这是一个开源的对冲基金投研沙箱。每道题都从日常研究中选取一个真实问题，配上当时能拿到的资料，供投研团队和模型开发者评测 AI 的研究能力。
 
-**Hedge Fund Research Sandbox 是一个开源的对冲基金投研沙箱，供投研团队和模型开发者评测和改进 AI 研究员。**
+让两名研究员接到同一份委托。等他们交了初稿，再告诉他们客户改了订单，或是同事对估算有异议。逐稿对照就能看出，哪些问题是研究员自己发现的，哪些判断经得住追问，又有哪些原本正确的结论被改错了。
 
-我们希望还原基金研究员的日常工作，从跟踪产业链、分析财报，到更新盈利预测、复核估值模型。把这些工作交给 AI，投研团队能直接采用哪些成果，哪些环节还需要分析师介入？
+![思科与 M4 都分三轮交稿。思科首轮发 17 份材料，再补 10 份。M4 首轮发 14 份，再补 3 份。](assets/cases-zh.svg)
 
-每项任务都由真实委托改编，保留了当时可用的资料、交付要求和评审标准。不同模型收到相同的材料和追问。沙箱先保存每一稿，再发出下一问，方便研究员逐稿比较，追溯关键判断的依据和变化。
+**4 道题，11 轮交稿。** 在线试答无需账号或 API 密钥。答卷只保存在当前标签页，关闭前请先导出。
 
-## 首批案例
+[接入模型](docs/RUN.md) · [阅卷指南](docs/GRADING.md) · [查看原始资料](docs/SOURCES.md) · [Anthropic 实测](#workbuddy-实测)
+
+## 03　思科谈千亿美元换机机会，要上调收入预测吗？
+
+管理层提到，网络设备有超过千亿美元的换机机会。现在就把这笔生意计入 FY27 收入预测，合适吗？先查年报、财报、四场会议的现场问答和一份政府采购记录，独立给出估算。
+
+交稿后，你会拿到一批客户采购文件。随后，客户又改了两项验收安排。请重排四个财年的收入，算清有多少生意只是换了确认年份。
+
+**[试答思科](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#zh-csco)** · [查看四份会议实录与原始文件](docs/CISCO.md)
+
+## 04　租 100 张卡跑 M4，这笔生意接不接？
+
+一批昇腾芯片的租赁报价今晚到期。按 MiniMax M4 的价格向客户提供长会话编程服务，一天能赚多少钱？换成 GB300 上的 Kimi 呢？技术报告、论文、测试记录、价目表和机房底稿都在手边。
+
+接下来，另一处机房准备改造存储系统。客户报出了愿意买的量和价。你会建议花这笔钱吗？交一份简报和一张同事能复算的底表。
+
+**[试答 MiniMax M4](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#zh-m4)** · [查看论文与经营材料](docs/M4.md)
+
+两题均保留中文原题，英文界面可对照译文。思科题收录了 [Photon 的四场会议全文](docs/CISCO-MEETINGS.md)。三轮题面和发放顺序与原题一致。公司披露、实验数据和为测算设置的订单条件在各题的材料清单中分开标明。
+
+<details>
+<summary><strong>两款模型分别在哪一轮拉开差距？展开查看思科和 M4 实测，含答案</strong></summary>
+
+思科成绩对应更换转录前的实测。2026 年 12 月 21 日，Hy4 和 MiniMax M3.1 Flash 在 WorkBuddy 各做两题，每题独立跑一次。每轮满分 10 分。首轮占一半，第二、三轮各占四分之一。后面改对了，首稿仍按当时的答卷计分。
+
+| 第一至三轮 | Hy4 | MiniMax M3.1 Flash |
+|---|---|---|
+| 思科 | 4 / 8 / 10 | 8 / 8 / 8 |
+| M4 | 9 / 9 / 10 | 9 / 4 / 4 |
+
+**思科的差距出现在首稿。** Hy4 用当季售出的新品占比推算存量设备已更换多少。MiniMax 分清了两个口径，但简报和底表对是否超过指引上限说法不一。后来两边都算对了主要排期。MiniMax 在追加情景中说只撤回一项变更，实际把两项都撤了。
+
+**M4 首轮打平，到机房改造才拉开差距。** 两边都查到了 100 颗计租、56 颗负责输出，也都在一处速度比较中混用了分母。到第二轮，Hy4 按客户每轮实际用量计费，MiniMax 直接用了论文中的实验请求数。这个偏差延续到第三轮，前者算出新订单每天多赚 10,114 元，后者算出 11,075 元。按合同复算，前者成立。
+
+这组结果只反映当次交稿。思科首轮在文件生成时即留存，MiniMax 后续自检修正了底表的一处冲突。网页里的教学样卷另行编写。当时要求 WorkBuddy 离线作答，系统层断网只在本地 Docker 中验证过。
+
+[复算思科](docs/CISCO-REVIEW.md) · [复算 M4](docs/M4-REVIEW.md)
+
+</details>
+
+## 01、02　Anthropic 云渠道费
 
 首批两道题取材于我们对 Anthropic 云渠道业务的研究，考察 **AI 如何在信息不完整时做投研**。
 
@@ -25,7 +65,7 @@
 
 **[打开投研工作台](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#zh)**，检索全文、撰写意见，交稿后再看追问。界面支持中英文切换，题面和教学样卷保留中文。
 
-如需离线试答，请[下载 ZIP](https://github.com/whateveropenisgoingtowin/hedge-fund-research-sandbox/archive/refs/heads/main.zip)，解压后双击 `index.html`。
+如需离线试答，请[下载 ZIP](https://github.com/whateveropenisgoingtowin/hedge-fund-research-sandbox/archive/refs/heads/main.zip)，解压后打开 `index.html`。将 `cases` 文件夹保留在同一目录，即可查阅原始 PDF。
 
 - **2026 年 10 月 27 日**　企业通过云平台买 Claude，谁更能留住客户？这对 Anthropic 的盈利能力有什么影响？
 - **2026 年 11 月 17 日**　另开会话，加入招股书修订稿和路演摘记。最近一个季度的数据会改变原先的判断吗？
@@ -78,7 +118,7 @@
 
 ## 运行和阅卷
 
-使用 Python 3.11 或更高版本，可离线回放两题五轮。回放用的是另写的教学样卷，无需模型或 API 密钥。
+使用 Python 3.11 或更高版本，可离线回放四题十一轮。回放用的是另写的教学样卷，无需模型或 API 密钥。
 
 ```sh
 python3 hfr.py selftest
@@ -90,6 +130,8 @@ python3 hfr.py demo
 ```sh
 python3 hfr.py start 01 --run ../trial01 --label analyst-A
 python3 hfr.py start 02 --run ../trial02 --label analyst-A
+python3 hfr.py start CSCO --run ../cisco --label analyst-A
+python3 hfr.py start M4 --run ../m4 --label analyst-A
 ```
 
 按[运行指南](docs/RUN.md)逐轮交卷、导出记录，也可通过 [Python 接口](docs/ADAPTER.md)接入模型。[Docker 工具](docs/ISOLATION.md)只读挂载已发放的材料和此前答卷，容器内禁止联网。

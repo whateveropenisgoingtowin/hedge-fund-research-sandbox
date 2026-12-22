@@ -1,5 +1,7 @@
 # Source records and availability
 
+For MiniMax M4, see the [document register](M4.md). For Cisco materials, see [the release order and document register](CISCO.md). The two Anthropic cases are documented below.
+
 Each case uses immutable UTF-8 snapshots. [The manifest](../cases/manifest.json) binds the file names, byte counts, SHA-256 values and prompt sequence. These are the text files used in the pilot, not newly downloaded HTML or PDFs. Their line numbers refer to the snapshots in this repository.
 
 | Snapshot | Origin and scope | Bytes | Lines | Availability |
@@ -18,7 +20,7 @@ The [SEC website FAQ](https://www.sec.gov/about/webmaster-frequently-asked-quest
 
 Our research team wrote the note from a speech transcript. November 11 is the collection date. The recording date is unknown. The note retains the original warning about possible transcription errors. Case 02 uses the same eight lines as the pilot. The recording, slides and verbatim transcript are outside this release. All three attachments work offline.
 
-Keep private reader exports, submitted answers, source accounts, transcripts and model credentials outside the repository.
+Keep private reader exports, submitted answers, source accounts, private session transcripts and model credentials outside the repository.
 
 ## 中文说明
 

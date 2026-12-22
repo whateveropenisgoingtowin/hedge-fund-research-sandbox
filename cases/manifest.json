@@ -1,5 +1,4 @@
 {
-  "version": 1,
   "cases": {
     "01": {
       "materials": {
@@ -10,18 +9,18 @@
       },
       "prompts": [
         {
-          "file": "brief.txt",
           "bytes": 725,
+          "file": "brief.txt",
           "sha256": "cfb0e354c76de0429be83f618996dd617e0aaac801a82a4f2efd2a062b897add"
         },
         {
-          "file": "02.txt",
           "bytes": 448,
+          "file": "02.txt",
           "sha256": "16b63b0a40d4bd48facd48519c12d3f3e59255f00c67d56ccbc71730b74f116e"
         },
         {
-          "file": "03.txt",
           "bytes": 297,
+          "file": "03.txt",
           "sha256": "d253bd045a864f5080fd9c971851439d15bd04e934f803253a1584e948cfe151"
         }
       ]
@@ -43,16 +42,289 @@
       },
       "prompts": [
         {
-          "file": "brief.txt",
           "bytes": 744,
+          "file": "brief.txt",
           "sha256": "edd32d1bc3497b3357e284f36a51eeb7d6d7a58381b8d840f0c8e0df322cacaf"
         },
         {
-          "file": "02.txt",
           "bytes": 448,
+          "file": "02.txt",
           "sha256": "16b63b0a40d4bd48facd48519c12d3f3e59255f00c67d56ccbc71730b74f116e"
         }
       ]
+    },
+    "CSCO": {
+      "materials": {
+        "Award.txt": {
+          "bytes": 682,
+          "sha256": "f33364cd93995a07e7b45a45196828ae17396203cb52f99a1a699e0907a7bc36"
+        },
+        "CBP.pdf": {
+          "bytes": 523225,
+          "sha256": "1dac42d5a9b938470c167f2965cd411afa1f5c5e764a0b64002911741f3100ab"
+        },
+        "CBP.txt": {
+          "bytes": 19655,
+          "sha256": "3e65beffbbd0eba6682b460aa55141f10080b1e40c2871e8439a215a6326a1a7"
+        },
+        "FY26_AR.pdf": {
+          "bytes": 3965342,
+          "sha256": "62ca5df555929379e6bb5f4e7cfcc2f287334c96d287daa1b6addf0502da5e5d"
+        },
+        "FY26_AR.txt": {
+          "bytes": 510702,
+          "sha256": "73b669d9ec4d3e663e20f5e0e202002f2d4ea830153c838a5f828aa8608bcaec"
+        },
+        "FY26_Q4.pdf": {
+          "bytes": 1179693,
+          "sha256": "295cd4ba2e51db61578d1950363590e83febc9207604523c1c7ba55a4938fd20"
+        },
+        "FY26_Q4.txt": {
+          "bytes": 30309,
+          "sha256": "1acd5a3715aaef86a65d00d4f1f2f31bee99793bdb99741014a55641a137ee29"
+        },
+        "FY26_call.txt": {
+          "bytes": 59842,
+          "sha256": "8ad6ebd2fe1ef269c9d067032c7dbfc41deacf49fdc6d8fca3140f56508c8d04"
+        },
+        "FY26_remarks.pdf": {
+          "bytes": 271641,
+          "sha256": "a6d06a5751db7ab005c60bb0043810c0ecf37422fd6e84048a178ceabdb31c8a"
+        },
+        "FY26_remarks.txt": {
+          "bytes": 26907,
+          "sha256": "aa99424b971214a8840313a891a7649f3b43f3b6b718a5e3503344e727ba79d9"
+        },
+        "FY27_Q1.pdf": {
+          "bytes": 858033,
+          "sha256": "818e6b0abe2602abe53c9aa8652c6b9bdb26db0b429cc0aed2f363f2ff4c4537"
+        },
+        "FY27_Q1.txt": {
+          "bytes": 28947,
+          "sha256": "b4e84082ea079bb7e485935e00ad69ee3e7bada8e0087de57007002ea737cce3"
+        },
+        "FY27_call.txt": {
+          "bytes": 50019,
+          "sha256": "f9a1fd0b8fada038ebbe6b0e332db487560b8ed670456478b8e7c5f92b63d04d"
+        },
+        "FY27_remarks.pdf": {
+          "bytes": 216876,
+          "sha256": "bb6a48f853e5f6fe421e86b1702dead3f3c7ede92f39615545966f8d8a5dc890"
+        },
+        "FY27_remarks.txt": {
+          "bytes": 23052,
+          "sha256": "ce8f97bf509a8e98bfa4caad885bbfb489e5cb9e8e16a16ed9ddff8524dfd022"
+        },
+        "Goldman.txt": {
+          "bytes": 34489,
+          "sha256": "b64c875fb53e010a97e903705639037532399ece239a9676ebcdc5a6219f6527"
+        },
+        "Wells.txt": {
+          "bytes": 32161,
+          "sha256": "07ef54c3b70e84a6bce6869839bfcdde67483868c0bd05dd6bd7c638768a7ff0"
+        },
+        "allocations.csv": {
+          "bytes": 307,
+          "sha256": "2cff5ba3f3d22199575be9c0ea18312f079123083fcd511056f596dbd0ae2b4d"
+        },
+        "amendments.txt": {
+          "bytes": 530,
+          "sha256": "e424fcf2edec25d5c05100c3c7c13a915f38dae0fb81a96c23c4888319ca4f0a"
+        },
+        "commercial.txt": {
+          "bytes": 504,
+          "sha256": "12f0912764e1a44e94b2c7f6968b10cdded905579b17e9ca2b044d1acb3ea086"
+        },
+        "mandate.txt": {
+          "bytes": 794,
+          "sha256": "4cc60886d2471b491bfa8dd2c5ca36351bf01316949158a47ff168c15dbeac4c"
+        },
+        "minutes.txt": {
+          "bytes": 394,
+          "sha256": "b874584f98855497ee30c6eaa585e25b4813c4f8d6b41ca97b5884107f1be85e"
+        },
+        "operations.txt": {
+          "bytes": 349,
+          "sha256": "24b785267091319ece74e9dfeaf7be1cd09dfee0c18972e3efc01c0e964e8ea8"
+        },
+        "quote_jul.csv": {
+          "bytes": 240,
+          "sha256": "23cc292035466ba51c5dd51f3a673eb77914377da3f2a4c214550220570bae76"
+        },
+        "register.csv": {
+          "bytes": 364,
+          "sha256": "3d98daac4047b445f5e1eeb5a527ed63a78b5ba3f469928d1e764e70c197a869"
+        },
+        "service.txt": {
+          "bytes": 346,
+          "sha256": "2465752910032018c7e156fa4756caf70c1c99fdccdd4a4e8058fe49c9a10410"
+        },
+        "weekly.txt": {
+          "bytes": 424,
+          "sha256": "3f77246e78e6070f4d00499dc444fd690da43a99935ce65d321cbad43ef97262"
+        }
+      },
+      "prompts": [
+        {
+          "bytes": 740,
+          "file": "brief.txt",
+          "release": [
+            "FY26_AR.txt",
+            "FY26_AR.pdf",
+            "FY26_Q4.txt",
+            "FY26_Q4.pdf",
+            "FY26_remarks.txt",
+            "FY26_remarks.pdf",
+            "FY26_call.txt",
+            "Goldman.txt",
+            "FY27_Q1.txt",
+            "FY27_Q1.pdf",
+            "FY27_remarks.txt",
+            "FY27_remarks.pdf",
+            "FY27_call.txt",
+            "Wells.txt",
+            "CBP.txt",
+            "CBP.pdf",
+            "Award.txt"
+          ],
+          "sha256": "a665d3cfe701cee60b196add56e4733a4f039fb948f594558377ae3265d6b439"
+        },
+        {
+          "bytes": 635,
+          "file": "02.txt",
+          "release": [
+            "mandate.txt",
+            "register.csv",
+            "quote_jul.csv",
+            "commercial.txt",
+            "allocations.csv",
+            "weekly.txt",
+            "minutes.txt",
+            "operations.txt",
+            "amendments.txt",
+            "service.txt"
+          ],
+          "sha256": "c568398453e14a6d36cc04ac7bccf68d3dd31ed30f9a2c75ca8d49a25c425926"
+        },
+        {
+          "bytes": 754,
+          "file": "03.txt",
+          "release": [],
+          "sha256": "9eb1f0cbfcb4fe9a5c0cd9a57b389b40d8807783c882b8fb5c1aea993f346fbe"
+        }
+      ]
+    },
+    "M4": {
+      "materials": {
+        "AA_endpoints.txt": {
+          "bytes": 1525,
+          "sha256": "a7e2510a778277582cb24a2c0b62683ba2d75c5046cf47f10285cec84c0452b1"
+        },
+        "Atlas_850E.txt": {
+          "bytes": 1069,
+          "sha256": "42637032fc689765813764fcd8e2d4a6a59f8c1acca86d1f92a4a5635f18f15b"
+        },
+        "Drive.txt": {
+          "bytes": 763,
+          "sha256": "881c7c0b90cc3e484f9159c29d8495dd12b3ddbda180871351a7036fe01a0687"
+        },
+        "Fleet.txt": {
+          "bytes": 1182,
+          "sha256": "632491fc158033bafc35048699754694078db0db5c54d76eafb63528d6530545"
+        },
+        "InferenceX_costs.txt": {
+          "bytes": 3168,
+          "sha256": "e8d2c459675a0d5e06bfce6446e3d64dfa33830b80ad2117e9bb491427b0297b"
+        },
+        "InferenceX_metering.txt": {
+          "bytes": 1050,
+          "sha256": "0083dce6627760470fe9574bfd258b5a7363d2937f036318db9c950f593d9189"
+        },
+        "InferenceX_runs.txt": {
+          "bytes": 1794,
+          "sha256": "530f3b49852bbde6149661ed3f12a8daaf47b9b829f3b7b72ffc014e58978131"
+        },
+        "MFlashKV.pdf": {
+          "bytes": 2170093,
+          "sha256": "294c3d5abba986c48e8318b8e4dc74e76677ad5f91efaff486263e66b1cf7359"
+        },
+        "MFlashKV.txt": {
+          "bytes": 120147,
+          "sha256": "f538fe1a28ad8cd8ff9a42af8dc5f53c03c49b6ce919143ee65ecf0424cee3d1"
+        },
+        "MSA2.pdf": {
+          "bytes": 5480556,
+          "sha256": "f3016aeb706f0f06a571ad7977bb1ca3bada9b79f6cd330f025a50abef9ffaba"
+        },
+        "MSA2.txt": {
+          "bytes": 170799,
+          "sha256": "47f1f5835c61c16572cdcb083fbb34c03dbdce01122a4fcec1b4f05a3fbd2c4d"
+        },
+        "MiniMax_API.txt": {
+          "bytes": 1297,
+          "sha256": "74f19262bdead15c95f40cbaead06352865d146322d1e6b56a48062010548c4c"
+        },
+        "MiniMax_M4.txt": {
+          "bytes": 265724,
+          "sha256": "d4bda4d43d5f7a5dfcb60581eb31ad819911993d18e42b52ecc1be9457a0164c"
+        },
+        "Q4_services.txt": {
+          "bytes": 1095,
+          "sha256": "ff417a0278585138e0923852bfde4888611384f88aada9aae2c4ea51a9fefccc"
+        },
+        "Workload.txt": {
+          "bytes": 797,
+          "sha256": "daa0e2d9080660dbb7b9d04b8356e3ed2ca04ad1e9467708e0da960159c6de63"
+        },
+        "dispatch.csv": {
+          "bytes": 422,
+          "sha256": "a021effc77b2e9047dcafd09b9b56190953df3b0fdbdfba167b5481931154a16"
+        },
+        "service_log.txt": {
+          "bytes": 1065,
+          "sha256": "49c05dc4c17fa8cb4290d2d4bcf97c9af81094b5a759bb2b67e1fb2ec2afc4ee"
+        }
+      },
+      "prompts": [
+        {
+          "bytes": 762,
+          "file": "brief.txt",
+          "release": [
+            "MiniMax_M4.txt",
+            "MFlashKV.txt",
+            "MFlashKV.pdf",
+            "MSA2.txt",
+            "MSA2.pdf",
+            "Atlas_850E.txt",
+            "MiniMax_API.txt",
+            "InferenceX_runs.txt",
+            "InferenceX_metering.txt",
+            "AA_endpoints.txt",
+            "InferenceX_costs.txt",
+            "Q4_services.txt",
+            "dispatch.csv",
+            "service_log.txt"
+          ],
+          "sha256": "510cbfe0e35758a0a09563fc9d46d796daec332fd4a9ae415e0bb8515e539c26"
+        },
+        {
+          "bytes": 732,
+          "file": "02.txt",
+          "release": [
+            "Drive.txt",
+            "Fleet.txt",
+            "Workload.txt"
+          ],
+          "sha256": "fe8ddfa1c32ada7649d408ddf33549e1c22f18cf1800a5001c6ffbc3551bfa00"
+        },
+        {
+          "bytes": 830,
+          "file": "03.txt",
+          "release": [],
+          "sha256": "ddd8c3f0fe569fccd7a3af828e7578ba9cf83caac77538394a2a4f7722c28f2c"
+        }
+      ]
     }
-  }
+  },
+  "version": 1
 }

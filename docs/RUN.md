@@ -10,7 +10,7 @@ python3 walkthrough.py --check
 python3 hfr.py demo
 ```
 
-The demo replays three authored submissions for Case 01 and two for Case 02, verifies their reviews and removes temporary runs on exit. The tests and demo work offline and make no model calls. Use [the Docker checks](ISOLATION.md) to verify container isolation.
+The demo replays three authored submissions for Case 01, two for Case 02, three for CSCO and three for M4, verifies their reviews and removes temporary runs on exit. The tests and demo work offline and make no model calls. Use [the Docker checks](ISOLATION.md) to verify container isolation.
 
 ## 2. Start with the full files
 
@@ -26,7 +26,12 @@ Use a fresh conversation for Case 02. The three attachments are bundled.
 python3 hfr.py start 02 --run ../trial02 --label model-A
 ```
 
-For human practice, open [index.html](../index.html) directly. It includes both exercises, the full documents and the teaching examples. Drafts stay in memory. Save each case before closing. A practice export records whether the worked example was opened in this page session. Keep practice exports separate from blind evaluation receipts.
+For the next two cases, see [Cisco](CISCO.md) and [MiniMax M4](M4.md). Run the following from the controller. Choose a new run path.
+
+    python3 hfr.py start CSCO --run ../cisco --label model-A
+    python3 hfr.py start M4 --run ../m4 --label model-A
+
+For human practice, [open the workspace online](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#en) or open `index.html` in the extracted repository. It includes all four exercises, the full documents and the teaching examples. Drafts stay in memory. Save each case before closing. A practice export records whether the worked example was opened in this page session. Keep practice exports separate from blind evaluation receipts.
 
 ### Optional verification of independent local copies
 
@@ -34,6 +39,8 @@ For human practice, open [index.html](../index.html) directly. It includes both 
 | --- | --- |
 | 01 | `ANT_20261026_S1.txt` |
 | 02 | `ANT_roadshow_note.txt`, `ANT_20261117_S1A3.txt`, `ANT_20261026_S1.txt` |
+| M4 | 17 files in the [manifest](../cases/manifest.json). The first turn releases 14. The second adds three. |
+| CSCO | 27 files in the [manifest](../cases/manifest.json), grouped by release. Use the bundled directory. |
 
 If the files already have these names, pass their folder directly to `--materials`. A folder can hold both sets. A ZIP up to 10 MiB must contain just one case's files at its root. Both forms allow a matching `brief.txt`.
 
@@ -63,7 +70,7 @@ python3 hfr.py start 02 --materials ../materials02 --run ../full02 --label model
 
 Use a fresh isolated conversation per run. Keep the same conversation and first-turn attachments for all follow-ups. Your controller handles inference. The CLI releases files and verifies submissions. Give the agent searchable files. Do not truncate them to fit a context window or pre-select passages for the agent. Record model version, tool access, sampling settings, retrieval behavior and any budget limits. The host must enforce access limits and prevent browsing, cross-run memory and access to the repository, grading materials or future prompts.
 
-**Manual session.** Read the `Input` path printed by `start` or `status`. On turn one attach the original files in the order above and send `brief.txt` verbatim. On each later turn send only the newly released `prompt.txt` verbatim. Save the model's unedited final reply for each turn as a separate UTF-8 file outside the run.
+**Manual session.** Read the `Input` path printed by `start` or `status`. On turn one attach the original files in the order above and send `brief.txt` verbatim. On each later turn send the newly released `prompt.txt` verbatim together with all files in the same input directory. On turn two, CSCO adds ten documents and M4 adds three. Use the original Chinese prompts for comparisons to the pilot. The English reading aids in the web interface are separate. Save the model's unedited final reply for each turn as a separate UTF-8 file outside the run.
 
 **Optional agent tool.** Bind the controller to one run and expose only the container tool. The dry run previews visible files without Docker. The second command requires a local Docker engine and the [pinned local image](ISOLATION.md).
 

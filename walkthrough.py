@@ -33,7 +33,29 @@ def payload(roadshow_note=None):
         cases[key] = dict(samples=samples, case_sha256=hfr.sha(hfr.encode(spec)),
                           names=list(hfr.material_names(spec)), signatures=spec["materials"],
                           prompts=prompts)
-    return dict(cases=cases, files=files, note=hfr.NOTE, refs=REFERENCES)
+    from examples import cisco, m4
+    pdfs = {}
+    for key, examples in (("CSCO", cisco.EXAMPLES), ("M4", m4.EXAMPLES)):
+        spec = hfr.load_case(catalog,key)
+        raw = hfr.import_materials(source,spec)
+        released, prompts, shown = [], [], []
+        for p in spec["prompts"]:
+            prompt = hfr.read_file(catalog/key/p["file"])
+            hfr.match(p["file"], prompt, {k: p[k] for k in ("bytes","sha256")})
+            prompts.append(prompt.decode("utf8"))
+            for name in p["release"]:
+                if name.endswith(".pdf"):
+                    text = name[:-4] + ".txt"
+                    hfr.check(text in p["release"], "PDF needs a text companion")
+                    pdfs[text] = name
+                else:
+                    files[name] = raw[name].decode("utf8")
+                    shown.append(name)
+            released.append(list(shown))
+        samples = [dict(answer=text,comments=comments) for text,comments in examples]
+        cases[key]=dict(samples=samples,case_sha256=hfr.sha(hfr.encode(spec)), names=shown,
+                        signatures=spec["materials"],prompts=prompts,released=released)
+    return dict(cases=cases, files=files, note=hfr.NOTE, refs=REFERENCES, pdfs=pdfs)
 
 
 def build(roadshow_note=None):

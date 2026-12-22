@@ -1,0 +1,56 @@
+{
+  "MiniMax": {
+    "source": "https://artificialanalysis.ai/models/minimax-m4/providers",
+    "headline": {
+      "outputSpeed": 131.885013596725,
+      "timeToFirstToken": 1.28201153220941,
+      "timeToFirstAnswerToken": 69.4513312554881,
+      "endpointErrorRate": 0.00909090909090909
+    },
+    "workloads": {
+      "1k": {
+        "outputSpeed": 120.660248379085,
+        "timeToFirstToken": 1.21192703839284
+      },
+      "10k": {
+        "outputSpeed": 122.419700552465,
+        "timeToFirstToken": 1.34640450342854
+      },
+      "100k": {
+        "outputSpeed": 118.999026324228,
+        "timeToFirstToken": 2.07905848000009
+      }
+    },
+    "multiTurn": {
+      "outputSpeed": 143.077035441525,
+      "timeToFirstToken": 1.01822639047832
+    }
+  },
+  "Kimi": {
+    "source": "https://artificialanalysis.ai/models/kimi-k3-1-pro/providers",
+    "headline": {
+      "outputSpeed": 33.7501537322027,
+      "timeToFirstToken": 5.3060742120118,
+      "timeToFirstAnswerToken": 158.817683494231,
+      "endpointErrorRate": 0.031578947368421054
+    },
+    "workloads": {
+      "1k": {
+        "outputSpeed": 31.5804797322987,
+        "timeToFirstToken": 3.66143585367641
+      },
+      "10k": {
+        "outputSpeed": 32.8893571299426,
+        "timeToFirstToken": 4.09948099700002
+      },
+      "100k": {
+        "outputSpeed": 29.1444111996638,
+        "timeToFirstToken": 11.72998552425
+      }
+    },
+    "multiTurn": {
+      "outputSpeed": 36.2955581104371,
+      "timeToFirstToken": 4.11518096571477
+    }
+  }
+}

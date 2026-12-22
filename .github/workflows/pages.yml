@@ -19,6 +19,8 @@ jobs:
           python3 hfr.py selftest
           mkdir site
           cp index.html site/
+          mkdir -p site/cases/materials
+          cp cases/materials/CBP.pdf cases/materials/FY26_AR.pdf cases/materials/FY26_Q4.pdf cases/materials/FY26_remarks.pdf cases/materials/FY27_Q1.pdf cases/materials/FY27_remarks.pdf cases/materials/MFlashKV.pdf cases/materials/MSA2.pdf site/cases/materials/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site

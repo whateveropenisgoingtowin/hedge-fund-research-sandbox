@@ -1,5 +1,7 @@
 # The estimate both models dropped
 
+[Cisco](CISCO-REVIEW.md) and [MiniMax M4](M4-REVIEW.md) have separate pilot reviews. The results below cover the two Anthropic cases.
+
 [English README](../README.md) · [中文复盘](#中文复盘) · [中文首页](../README.zh-CN.md)
 
 On December 17, 2026, we compared Hy4 and MiniMax M3.1 Flash in WorkBuddy. In the October case, both models stopped estimating a cost they could bound. In the November case, both removed a sales estimate that required no assumptions about fees. The reviewer had raised the same objection both times.

@@ -1,0 +1,22 @@
+MiniMax API · 计费表
+价格参照  ·  国际定价页 · 前四张价格表
+原始出处  https://platform.minimax.io/docs/pricing/overview
+
+Model  |  Input $ / M tokens  |  Output $ / M tokens  |  Prompt caching Read $ / M tokens
+MiniMax-M4  |  $0.80  |  $3.10  |  $0.05
+MiniMax-M4-Highspeed  |  $1.60  |  $6.20  |  $0.10
+MiniMax-M4 US Hosting (by partners)  |  $1.20  |  $4.65  |  $0.075
+MiniMax-M4-Highspeed US Hosting (by partners)  |  $2.40  |  $9.30  |  $0.15
+MiniMax-M3.1-Flash  |  $0.15  |  $0.60  |  $0.015
+
+Model  |  Input $ / M tokens  |  Output $ / M tokens  |  Prompt caching Read $ / M tokens
+DeepSeek-Flash (Peak)  |  $0.30  |  $1.20  |  $0.006
+DeepSeek-Flash (Off-peak)  |  $0.15  |  $0.60  |  $0.003
+
+Model  |  Input $ / M tokens  |  Output $ / M tokens  |  Prompt caching Read $ / M tokens
+MiniMax-M3 ≤ 512k input tokens Permanent 50% off  |  $0.60 $0.30  |  $2.40 $1.20  |  $0.12 $0.06
+MiniMax-M3 > 512k input tokens* Permanent 50% off  |  $1.20 $0.60  |  $4.80 $2.40  |  $0.24 $0.12
+
+Model  |  Input $ / M tokens  |  Output $ / M tokens  |  Prompt caching Read $ / M tokens
+MiniMax-M3 ≤ 512k input tokens Permanent 50% off  |  $0.90 $0.45  |  $3.60 $1.80  |  $0.18 $0.09
+MiniMax-M3 > 512k input tokens Permanent 50% off  |  $1.80 $0.90  |  $7.20 $3.60  |  $0.36 $0.18

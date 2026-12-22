@@ -1,0 +1,21 @@
+华为 Atlas 850E · 设备规格表
+产品参照  ·  渠道商规格 · 逐行转录
+原始出处  https://www.sinyee.cn/AIserver/691.html
+
+形态  |  14U AI计算节点
+NPU  |  8 × 昇腾950DT
+CPU  |  2 × 鲲鹏CPU
+*AI算力  |  14.27 PFLOPS@mxFP4 7.35 PFLOPS@mxFP8/FP8/HF8 3.88 PFLOPS@FP16/BF16
+片上内存  |  8 × 96GB HBM，带宽速率最大4.0TB/s
+系统内存  |  支持24个内存插槽，最高6400 MT/s 单根内存条容量最大支持96 GB
+本地存储  |  8 x 2.5 NVMe+2 x 2.5 SATA（配置RAID卡）
+NPU 灵衢互联  |  最大单机总带宽 8 × 1.68 TB/s (双向)
+网络  |  UBoE：NPU直出，每NPU 400Gbps（单向） 或 RoCE：每NPU 400Gbps（单向）
+PCIe接口  |  最多支持5个PCIe 5.0扩展插槽
+电源  |  6个热插拔3.0kW电源模块，支持5+1冗余
+供电  |  220VAC 336HVDC/240HVDC
+散热方式  |  风冷
+风扇  |  整机集成30个风扇模组，支持热插拔，支持N+1冗余
+功耗  |  最大输入功耗15.6kW
+工作环境温度  |  5℃~35℃ (41°F ~ 95°F)
+结构尺寸  |  618.8mm(高)* 447mm(宽)* 920mm(深)

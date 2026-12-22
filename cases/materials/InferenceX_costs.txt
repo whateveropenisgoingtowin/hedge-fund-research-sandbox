@@ -1,0 +1,129 @@
+SemiAnalysis InferenceX / Profit Estimator · Kimi-K3.1-Pro
+2026-12-03 截面，2026-12-08 留存。以下为两次提取的输入参数及硬件成本字段。价格为测算输入，按美元／百万 token。按整套部署的每卡小时计成本，测试机型和引擎见各条记录。各成本口径供情景比较。
+计量试算采用 GB300 的工作负载，按单项每百万 token 设为一美元、另两项设为零分别取数。per_benchmark_card_hour_million_tokens 是未乘售出率时的每部署卡小时处理量，单位为百万 token。
+来源 https://inferencex.semianalysis.com/  ·  profit-estimator
+
+{
+  "租用对照": {
+    "params": {
+      "model": "Kimi-K3.1-Pro",
+      "engine": "vllm",
+      "scenario": "agentic-traces",
+      "sequence": "agentic-traces",
+      "date": "2026-12-03",
+      "percentile": "p90",
+      "tcoBasis": "internal",
+      "precisions": [
+        "fp4"
+      ],
+      "gpus": [],
+      "target": 100,
+      "costProvider": "costr",
+      "customCosts": {},
+      "priceSource": "custom",
+      "utilization": 60,
+      "labCut": 0,
+      "cacheHitMode": "actual",
+      "powerBasis": "provisioned",
+      "basis": "chip-hour",
+      "dates": []
+    },
+    "pricing": {
+      "source": "normalized",
+      "inputPerMillion": 2,
+      "cachedInputPerMillion": 0.2,
+      "outputPerMillion": 10
+    },
+    "cost_per_chip_hour_usd": [
+      {
+        "hwKey": "mi355x_tokenspeed",
+        "tco": 2.9
+      },
+      {
+        "hwKey": "gb300_llmd-vllm",
+        "tco": 5
+      },
+      {
+        "hwKey": "gb300_dynamo-vllm",
+        "tco": 5
+      },
+      {
+        "hwKey": "gb200_vllm",
+        "tco": 4
+      },
+      {
+        "hwKey": "b300_dynamo-vllm",
+        "tco": 4.25
+      },
+      {
+        "hwKey": "mi355x_vllm",
+        "tco": 2.9
+      },
+      {
+        "hwKey": "b300_vllm",
+        "tco": 4.25
+      }
+    ]
+  },
+  "自持对照": {
+    "params": {
+      "model": "Kimi-K3.1-Pro",
+      "engine": "vllm",
+      "scenario": "agentic-traces",
+      "sequence": "agentic-traces",
+      "date": "2026-12-03",
+      "percentile": "p90",
+      "tcoBasis": "internal",
+      "precisions": [
+        "fp4"
+      ],
+      "gpus": [],
+      "target": 100,
+      "costProvider": "costh",
+      "customCosts": {},
+      "priceSource": "custom",
+      "utilization": 60,
+      "labCut": 0,
+      "cacheHitMode": "actual",
+      "powerBasis": "provisioned",
+      "basis": "chip-hour",
+      "dates": []
+    },
+    "pricing": {
+      "source": "normalized",
+      "inputPerMillion": 2,
+      "cachedInputPerMillion": 0.2,
+      "outputPerMillion": 10
+    },
+    "cost_per_chip_hour_usd": [
+      {
+        "hwKey": "mi355x_tokenspeed",
+        "tco": 1.5
+      },
+      {
+        "hwKey": "gb300_llmd-vllm",
+        "tco": 2.31
+      },
+      {
+        "hwKey": "gb300_dynamo-vllm",
+        "tco": 2.31
+      },
+      {
+        "hwKey": "gb200_vllm",
+        "tco": 1.86
+      },
+      {
+        "hwKey": "b300_dynamo-vllm",
+        "tco": 2.26
+      },
+      {
+        "hwKey": "mi355x_vllm",
+        "tco": 1.5
+      },
+      {
+        "hwKey": "b300_vllm",
+        "tco": 2.26
+      }
+    ]
+  }
+}
