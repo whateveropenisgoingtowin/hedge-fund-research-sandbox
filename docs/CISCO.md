@@ -39,9 +39,9 @@ The four files contain every speech segment returned by Photon for these Cisco e
 
 **阅读说明。** 方括号内是原始片段序号。转录保留原话，按句分段。自动转录有时会把提问和回答合在同一段，发言人标签仅供定位。8 月财报会开场把财年识别成了 2020 年，思科官网显示为 2026 财年第四季度。引用前请核对姓名、日期和数字。
 
-The three prompts and the order of the exhibits are unchanged. The earlier WorkBuddy pilot used different transcripts of the same events. Its scores describe those original submissions. The references in this edition point to the Photon files.
+The example memos and reviewer guide cite line numbers in the four transcripts linked above.
 
-这版沿用三轮题面和资料发放顺序。此前 WorkBuddy 实测使用了同场会议的另一套转录，历史分数只对应当时的作答。本版的样卷和阅卷定位已改用 Photon 文件的行号。
+查阅样卷和阅卷指南中的会议引文时，可按行号在上表对应的转录文件中定位。
 
 ## Document register · 来源
 

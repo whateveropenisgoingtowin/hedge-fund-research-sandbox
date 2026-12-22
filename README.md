@@ -33,7 +33,7 @@ Both cases use Chinese source briefs. English translations are available in the 
 <details>
 <summary><strong>What changed between drafts? WorkBuddy observations for Cisco and M4 · contains answers</strong></summary>
 
-The Cisco figures use the earlier transcript edition. On December 21, 2026, we reviewed one three-turn conversation per case for each model. The first memo carries half the weight. The two revisions carry one quarter each. Reviewers preserved the initial assessment when a later draft corrected an error.
+On December 21, 2026, Hy4 and MiniMax M3.1 Flash each completed one three-turn run per case in WorkBuddy. We scored each submission out of 10. The initial memo counted for half the score and each revision for a quarter. Later corrections left the original score intact.
 
 | Turns 1–3 | Hy4 | MiniMax M3.1 Flash |
 |---|---|---|

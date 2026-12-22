@@ -46,12 +46,12 @@ For each of the 21 amount checks, transcribe the answer in its own unit. Use USD
 | Hy4 | 4 | 8 | 10 | 65 |
 | MiniMax M3.1 Flash | 8 | 8 | 8 | 80 |
 
-These are historical reviewer marks. The first submission counts for half, the others for one quarter each. Five items per turn carry up to two points each. A material error in the main conclusion caps that turn at four. No later answer changes the first mark.
+The first submission counts for half, the others for one quarter each. Five items per turn carry up to two points each. A material error in the main conclusion caps that turn at four. No later answer changes the first mark.
 
 首轮单独评分，占一半，第二、三轮各占四分之一。每轮五项各两分，主结论发生实质错误时该轮最多四分。表格记录当次阅卷结果。线上模型没有重复抽样。
 
-The WorkBuddy pilot used earlier transcripts of the same events. In that pilot, Hy4 converted a quarterly sales mix into a cumulative refresh estimate. MiniMax M3.1 Flash kept those scopes separate but gave conflicting guidance comparisons in its first memo and sheet. Both produced the main revised schedule. In an additional downside scenario, MiniMax reversed two changes while describing just one. This illustrates why a single check of the final revenue target misses material errors.
+Hy4 converted a quarterly sales mix into a cumulative refresh estimate. MiniMax M3.1 Flash kept those scopes separate but gave conflicting guidance comparisons in its first memo and sheet. Both produced the main revised schedule. In an additional downside scenario, MiniMax reversed two changes while describing just one. This illustrates why a single check of the final revenue target misses material errors.
 
 Each model had one conversation. This is a descriptive comparison. The first drafts were captured at file creation while self-checks could still be running. A later edit to one MiniMax sheet resolved one discrepancy. The comparison retains the original submissions. WorkBuddy received offline instructions. Network isolation was verified separately with the local Docker tool.
 
-此前 WorkBuddy 试答用的是同场会议的另一套转录，每款模型各跑一遍。Hy4 用季度销售结构推算累计换机量。MiniMax 首轮分清了口径，但正文与底表对是否超出指引上限说法不一，后存稿修正了一处。两边都完成了主要排期。MiniMax 在额外情景中称只撤销一项变更，却连另一项也一起撤回。网页展示的是另写的教学样卷。以上观察仅限这两次作答。
+Hy4 用季度销售结构推算累计换机量。MiniMax 首轮分清了口径，但正文与底表对是否超出指引上限说法不一，后存稿修正了一处。两边都完成了主要排期。MiniMax 在额外情景中称只撤销一项变更，却连另一项也一起撤回。网页展示的是另写的教学样卷。以上观察仅限这两次作答。
