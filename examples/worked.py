@@ -127,6 +127,9 @@ def populate(run: Path) -> dict:
     catalog = hfr.catalog_for(run)
     state = hfr.verify(run, catalog)
     hfr.check(catalog == hfr.ROOT / "cases" and state["next_round"] == 1, "Expected a new full run")
+    if state["run"]["case"] in ("FROG", "AGLT"):
+        from examples.field import populate as field_populate
+        return field_populate(run, state["run"]["case"])
     if state["run"]["case"] == "CSCO":
         from examples.cisco import populate as cs_populate
         return cs_populate(run)

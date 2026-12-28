@@ -120,7 +120,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--roadshow-note", type=Path, help="optional byte-identical copy of the bundled case 02 note")
     args = parser.parse_args()
-    keys = ("01", "02", "CSCO", "M4")
+    keys = ("01", "02", "CSCO", "M4", "FROG", "AGLT")
     catalog = hfr.ROOT / "cases"
     for key in keys:
         hfr.import_materials(catalog / "materials", hfr.load_case(catalog, key),

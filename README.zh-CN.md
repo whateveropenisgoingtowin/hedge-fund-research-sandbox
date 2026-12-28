@@ -1,16 +1,52 @@
 # Hedge Fund Research Sandbox｜对冲基金投研沙箱
 
-**[在线试答思科 →](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#zh-csco)　 [在线试答 MiniMax M4 →](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#zh-m4)**　 [Anthropic 10 月](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#zh)　 [Anthropic 11 月](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#zh-nov)　 [English](README.md)
+**[试答 JFrog 与 GitLab →](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#zh-frog)　 [试答 Agility →](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#zh-aglt)**　 [思科](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#zh-csco)　 [M4](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#zh-m4)　 [Anthropic 10 月](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#zh)　 [11 月](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#zh-nov)　 [English](README.md)
 
 **AI 研究员交来的报告，有多少可以直接采用？** 这是一个开源的对冲基金投研沙箱。每道题都从日常研究中选取一个真实问题，配上当时能拿到的资料，供投研团队和模型开发者评测 AI 的研究能力。
 
 让两名研究员接到同一份委托。等他们交了初稿，再告诉他们客户改了订单，或是同事对估算有异议。逐稿对照就能看出，哪些问题是研究员自己发现的，哪些判断经得住追问，又有哪些原本正确的结论被改错了。
 
-![思科与 M4 都分三轮交稿。思科首轮发 17 份材料，再补 10 份。M4 首轮发 14 份，再补 3 份。](assets/cases-zh.svg)
+![05 用 19 份材料研究软件收入，06 用 4 份材料核查机器人订单。两题都先独立研究，再回应质疑。](assets/field-zh.svg)
 
-**4 道题，11 轮交稿。** 在线试答无需账号或 API 密钥。答卷只保存在当前标签页，关闭前请先导出。
+**6 道题，15 轮交稿。** 浏览器试答无需账号或 API 密钥。答卷只保存在当前标签页，关闭前请先导出。
 
 [接入模型](docs/RUN.md) · [阅卷指南](docs/GRADING.md) · [查看原始资料](docs/SOURCES.md) · [Anthropic 实测](#workbuddy-实测)
+
+## 05　同一批工程师发版更快，谁多收了钱？
+
+JFrog 最近一季的云收入增长约六成。多出来的钱是谁付的？AI 编程让开发团队更快交付软件，这对 JFrog 和 GitLab 各有多大影响？
+
+查阅 19 份财报、电话会和定价材料，先独立写下判断。交稿后，同事会提出另一种解释，并给你一组客户用量数据。算清账单，再判断这个例子能否解释公司收入增长。
+
+**[试答 JFrog 与 GitLab →](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#zh-frog)** · [查阅 19 份材料](docs/RESEARCH-CASES.md#05--jfrog-and-gitlab)
+
+## 06　Agility 这笔三亿美元的机器人订单，谁下的？
+
+桌上有一份招股书、一次投资者日的演示材料、一份合作公告和公司官网。你最想先找谁核实订单？在今天的收入预测里，你会计入多少钱？
+
+交出首稿后，再看同事的质疑。逐项解释你会保留哪些判断，什么证据会让你改变主意。
+
+**[试答 Agility →](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#zh-aglt)** · [查阅 4 份材料](docs/RESEARCH-CASES.md#06--agility-robotics)
+
+<details>
+<summary><strong>两款模型在哪里拉开了差距？展开查看实测，含答案</strong></summary>
+
+2026 年 12 月 28 日，Hy4 和 MiniMax M3.1 Flash 在 WorkBuddy 各做两题，每题独立跑一次。我们按同一套证据复核了四份首稿和四份改稿。单次表现只用于分析具体答卷。
+
+| 研究问题 | Hy4 | MiniMax M3.1 Flash |
+|---|---|---|
+| 谁贡献了云收入增长？ | 判断老客户是主力，漏算了贡献下限。 | 算出老客户占全公司增量的比例，漏算了他们对云收入的贡献下限。 |
+| JFrog 月费怎么变？ | 从 55 美元增至 205 美元。 | 仍为 50 美元。把第一档计费上限当作套餐内额度。 |
+| 先找谁核实订单？ | 首稿把舍弗勒排第一，改稿撤掉排序。 | 同样撤掉了首稿中优先核实舍弗勒的判断。 |
+| GXO 这笔能单算吗？ | 低估了两笔业务重叠的可能性。 | 因股东和关联方披露中未见 GXO，就断言两笔业务互不重叠。 |
+
+MiniMax 在底稿里算出了 150 美元的增量，却只把它作为上限，最终仍采用零增量。两款模型都算对了 GitLab 的账单，也都拒绝把三亿美元平均分摊到三年。买方判断允许不同的排序，关键在于哪条证据能区分候选客户。
+
+[查看计算过程与原文依据](docs/FIELD-REVIEW.md)。Agility 采用 MiniMax 最后保存的改稿。它修正了部署排期，对业务重叠的判断保持不变。网页教学样卷另行编写。WorkBuddy 实测要求离线作答，系统层断网在本地 Docker 中另行验证。
+
+</details>
+
+![思科与 M4 都分三轮交稿。思科首轮发 17 份材料，再补 10 份。M4 首轮发 14 份，再补 3 份。](assets/cases-zh.svg)
 
 ## 03　思科谈千亿美元换机机会，要上调收入预测吗？
 
@@ -28,7 +64,7 @@
 
 **[试答 MiniMax M4](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#zh-m4)** · [查看论文与经营材料](docs/M4.md)
 
-两题均保留中文原题，英文界面可对照译文。思科题收录了 [Photon 的四场会议全文](docs/CISCO-MEETINGS.md)。三轮题面和发放顺序与原题一致。公司披露、实验数据和为测算设置的订单条件在各题的材料清单中分开标明。
+两题均保留中文原题，英文界面可对照译文。[思科四场会议实录](docs/CISCO-MEETINGS.md)在新标签页打开。本地运行 `python3 preview.py` 可在试答页内检索。三轮题面和发放顺序与原题一致。公司披露、实验数据和为测算设置的订单条件在各题的材料清单中分开标明。
 
 <details>
 <summary><strong>两款模型分别在哪一轮拉开差距？展开查看思科和 M4 实测，含答案</strong></summary>
@@ -65,7 +101,7 @@
 
 **[打开投研工作台](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#zh)**，检索全文、撰写意见，交稿后再看追问。界面支持中英文切换，题面和教学样卷保留中文。
 
-如需离线试答，请[下载 ZIP](https://github.com/whateveropenisgoingtowin/hedge-fund-research-sandbox/archive/refs/heads/main.zip)，解压后打开 `index.html`。将 `cases` 文件夹保留在同一目录，即可查阅原始 PDF。
+离线试答时，[下载 ZIP](https://github.com/whateveropenisgoingtowin/hedge-fund-research-sandbox/archive/refs/heads/main.zip)，解压后打开 `index.html`。将 `cases` 文件夹保留在同一目录，即可查阅原始 PDF。
 
 - **2026 年 10 月 27 日**　企业通过云平台买 Claude，谁更能留住客户？这对 Anthropic 的盈利能力有什么影响？
 - **2026 年 11 月 17 日**　另开会话，加入招股书修订稿和路演摘记。最近一个季度的数据会改变原先的判断吗？
@@ -118,7 +154,7 @@
 
 ## 运行和阅卷
 
-使用 Python 3.11 或更高版本，可离线回放四题十一轮。回放用的是另写的教学样卷，无需模型或 API 密钥。
+使用 Python 3.11 或更高版本，可离线回放六题十五轮。回放用的是另写的教学样卷，无需模型或 API 密钥。
 
 ```sh
 python3 hfr.py selftest
@@ -132,6 +168,8 @@ python3 hfr.py start 01 --run ../trial01 --label analyst-A
 python3 hfr.py start 02 --run ../trial02 --label analyst-A
 python3 hfr.py start CSCO --run ../cisco --label analyst-A
 python3 hfr.py start M4 --run ../m4 --label analyst-A
+python3 hfr.py start FROG --run ../frog --label analyst-A
+python3 hfr.py start AGLT --run ../aglt --label analyst-A
 ```
 
 按[运行指南](docs/RUN.md)逐轮交卷、导出记录，也可通过 [Python 接口](docs/ADAPTER.md)接入模型。[Docker 工具](docs/ISOLATION.md)只读挂载已发放的材料和此前答卷，容器内禁止联网。

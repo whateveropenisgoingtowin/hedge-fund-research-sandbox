@@ -30,7 +30,8 @@ class OriginalTests(unittest.TestCase):
         self.base = Path(folder.name).resolve()
 
     def test_entire_archived_filings_and_unedited_prompts(self):
-        self.assertEqual(hfr.members(BUNDLED), {S1, S1A3, NOTE} | set(hfr.load_case(CATALOG, "CSCO")["materials"]) | set(hfr.load_case(CATALOG, "M4")["materials"]))
+        self.assertEqual(hfr.members(BUNDLED), {S1, S1A3, NOTE} | set(hfr.load_case(CATALOG, "CSCO")["materials"]) | set(hfr.load_case(CATALOG, "M4")["materials"])\
+                         | set(hfr.load_case(CATALOG, "FROG")["materials"]) | set(hfr.load_case(CATALOG, "AGLT")["materials"]))
         for key, digest in CASES.items():
             spec = hfr.load_case(CATALOG, key)
             self.assertEqual(hfr.sha(hfr.encode(spec)), digest)

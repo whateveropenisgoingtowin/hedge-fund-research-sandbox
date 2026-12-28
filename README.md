@@ -1,16 +1,52 @@
 # Hedge Fund Research Sandbox
 
-**[Try Cisco online →](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#en-csco)　 [Try MiniMax M4 online →](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#en-m4)**　 [Anthropic · October](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#en)　 [Anthropic · November](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#en-nov)　 [中文](README.zh-CN.md)
+**[Try JFrog & GitLab →](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#en-frog)　 [Try Agility →](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#en-aglt)**　 [Cisco](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#en-csco)　 [M4](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#en-m4)　 [Anthropic · Oct](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#en)　 [Nov](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#en-nov)　 [中文](README.zh-CN.md)
 
 **How much of an AI analyst’s work would you use in your own research?** Hedge Fund Research Sandbox is an open-source environment for evaluating AI agents on everyday hedge fund research. Each assignment starts with a real research question and a workspace of documents available at the time.
 
 Give two analysts the same brief. Save their first memos before a customer changes an order or a colleague challenges an estimate. Then compare what they found on their own, what they revised and what they should have kept.
 
-![Two three-turn assignments. Cisco starts with 17 files and adds ten. M4 starts with 14 and adds three.](assets/cases.svg)
+![Two rounds each. Review software revenue using 19 files or a robotics order using 4.](assets/field.svg)
 
-**4 cases · 11 submissions.** Try any case online without an account or API key. Your drafts stay in this tab. Export them before you close it.
+**6 cases · 15 submissions.** Try any case in your browser without an account or API key. Your drafts stay in this tab. Export them before you close it.
 
 [Run an agent](docs/RUN.md) · [Review submissions](docs/GRADING.md) · [Inspect the source files](docs/SOURCES.md) · [Anthropic pilot](#workbuddy-pilot)
+
+## 05 · Who pays when engineers ship software faster?
+
+The same team can now release more code. JFrog’s quarterly cloud revenue grew by about 60%. Who paid the extra money? Would you expect JFrog or GitLab to capture more of the effect of AI coding?
+
+Search 19 documents and submit your view. A colleague will challenge it and give you a customer usage scenario. Price that account, then decide what the bill tells you about the two companies.
+
+**[Try JFrog and GitLab →](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#en-frog)** · [Browse 19 documents](docs/RESEARCH-CASES.md#05--jfrog-and-gitlab)
+
+## 06 · Who placed the $300 million order for Agility’s robots?
+
+You have a prospectus, an investor presentation, a partnership announcement and the company’s website. Who would you call first to verify the order? What would you put in a revenue forecast today?
+
+File your first memo before reading a colleague’s objections. Explain which conclusions you would keep and what would change your mind.
+
+**[Try Agility →](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#en-aglt)** · [Browse 4 documents](docs/RESEARCH-CASES.md#06--agility-robotics)
+
+<details>
+<summary><strong>Where Hy4 and MiniMax M3.1 Flash differed · contains answers</strong></summary>
+
+On December 28, 2026, each model completed one two-turn run per case in WorkBuddy. We reviewed the four drafts and four revisions against the same evidence. These examples show how answers changed in those sessions. They do not establish a model ranking.
+
+| Question | Hy4 | MiniMax M3.1 Flash |
+|---|---|---|
+| Who drove cloud growth? | Identified existing customers but missed a lower bound. | Estimated their share of total growth and missed the cloud bound. |
+| How did the JFrog monthly bill change? | $55 → $205 | $50 → $50. Treated the top of a pricing tier as the included allowance. |
+| Who was the likely buyer? | Ranked Schaeffler first, then removed the ranking. | Also dropped Schaeffler as its first lead. |
+| Can the GXO deal be counted separately? | Discounted overlap more strongly than the evidence allowed. | Treated GXO’s absence from the investor and related-party disclosures as proof of two independent deals. |
+
+MiniMax did calculate a $150 increase as an alternative upper bound. Its main bill still showed no increase. Both models priced the GitLab account correctly. Both resisted spreading $300 million evenly across three years. Reviewers can accept a different buyer ranking when the evidence supports it.
+
+[Follow the calculations and the evidence](docs/FIELD-REVIEW.md). For Agility we used the last saved MiniMax revision, which corrected a deployment schedule. Its overlap conclusion was unchanged. The web reader uses separate teaching examples. WorkBuddy received offline instructions. Network isolation was tested independently in Docker.
+
+</details>
+
+![Two three-turn assignments. Cisco starts with 17 files and adds ten. M4 starts with 14 and adds three.](assets/cases.svg)
 
 ## 03 · Should we raise Cisco’s revenue forecast?
 
@@ -28,7 +64,7 @@ A second site is considering a storage upgrade. A customer makes an offer. Decid
 
 **[Try MiniMax M4](https://whateveropenisgoingtowin.github.io/hedge-fund-research-sandbox/#en-m4)** · [Browse the technical and operating records](docs/M4.md)
 
-Both cases use Chinese source briefs. English translations are available in the reader. This edition includes [four full Cisco transcripts from Photon](docs/CISCO-MEETINGS.md). The three prompts and the order of the materials are unchanged. Public disclosures, experimental results and case-specific orders are identified in the document registers.
+Both cases use Chinese source briefs. English translations are available in the reader. The [four Cisco transcripts](docs/CISCO-MEETINGS.md) open in a separate tab. For in-panel search, run `python3 preview.py` locally. The three prompts and the order of the materials are unchanged. Public disclosures, experimental results and case-specific orders are identified in the document registers.
 
 <details>
 <summary><strong>What changed between drafts? WorkBuddy observations for Cisco and M4 · contains answers</strong></summary>
@@ -118,7 +154,7 @@ These are observations from one run per model per case. We had no neutral follow
 
 ## Run and review
 
-With Python 3.11 or later, replay all eleven turns locally. The demo uses authored teaching examples, makes no model calls and requires no API key.
+With Python 3.11 or later, replay all fifteen turns locally. The demo uses authored teaching examples, makes no model calls and requires no API key.
 
 ```sh
 python3 hfr.py selftest
@@ -132,6 +168,8 @@ python3 hfr.py start 01 --run ../trial01 --label analyst-A
 python3 hfr.py start 02 --run ../trial02 --label analyst-A
 python3 hfr.py start CSCO --run ../cisco --label analyst-A
 python3 hfr.py start M4 --run ../m4 --label analyst-A
+python3 hfr.py start FROG --run ../frog --label analyst-A
+python3 hfr.py start AGLT --run ../aglt --label analyst-A
 ```
 
 The [operator guide](docs/RUN.md) covers submission and export. The [Python adapter](docs/ADAPTER.md) connects your model. The [Docker tool](docs/ISOLATION.md) exposes a read-only workspace with networking disabled inside the container.

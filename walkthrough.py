@@ -10,7 +10,13 @@ from examples.worked import OCTOBER, NOVEMBER, REFERENCES
 import hfr
 
 
-def payload(roadshow_note=None):
+# Four sources already in the archive stay in their own files.
+# The loopback preview can render them locally without an extra public copy.
+COMPANIONS = ("FY26_call.txt", "Goldman.txt", "FY27_call.txt", "Wells.txt")
+ARCHIVE = "https://github.com/whateveropenisgoingtowin/hedge-fund-research-sandbox/blob/9ea90ee0e038fad22d75ab426b97af0908ceeec6/cases/materials/"
+
+
+def payload(roadshow_note=None, *, local=False):
     catalog = hfr.ROOT / "cases"
     source = catalog / "materials"
     cases, files = {}, {}
@@ -33,9 +39,10 @@ def payload(roadshow_note=None):
         cases[key] = dict(samples=samples, case_sha256=hfr.sha(hfr.encode(spec)),
                           names=list(hfr.material_names(spec)), signatures=spec["materials"],
                           prompts=prompts)
-    from examples import cisco, m4
+    from examples import cisco, m4, field
     pdfs = {}
-    for key, examples in (("CSCO", cisco.EXAMPLES), ("M4", m4.EXAMPLES)):
+    for key, examples in (("CSCO", cisco.EXAMPLES), ("M4", m4.EXAMPLES),
+                          ("FROG", field.teaching("FROG")), ("AGLT", field.teaching("AGLT"))):
         spec = hfr.load_case(catalog,key)
         raw = hfr.import_materials(source,spec)
         released, prompts, shown = [], [], []
@@ -53,14 +60,23 @@ def payload(roadshow_note=None):
                     shown.append(name)
             released.append(list(shown))
         samples = [dict(answer=text,comments=comments) for text,comments in examples]
+        if key in field.TEXT:
+            for i, sample in enumerate(samples):
+                sample.update(english=field.english(key,i))
         cases[key]=dict(samples=samples,case_sha256=hfr.sha(hfr.encode(spec)), names=shown,
                         signatures=spec["materials"],prompts=prompts,released=released)
-    return dict(cases=cases, files=files, note=hfr.NOTE, refs=REFERENCES, pdfs=pdfs)
+    companions = {}
+    if not local:
+        for name in COMPANIONS:
+            del files[name]
+            companions[name] = ARCHIVE + name
+    return dict(cases=cases, files=files, note=hfr.NOTE, refs=REFERENCES,
+                pdfs=pdfs, companions=companions)
 
 
-def build(roadshow_note=None):
+def build(roadshow_note=None, *, local=False):
     # Do not parse or transform filing text. The browser displays text nodes only.
-    data = json.dumps(payload(roadshow_note), ensure_ascii=False, separators=(",", ":"))
+    data = json.dumps(payload(roadshow_note, local=local), ensure_ascii=False, separators=(",", ":"))
     data = data.replace("<", r"\u003c").replace("\u2028", r"\u2028").replace("\u2029", r"\u2029")
     template = hfr.read_file(hfr.ROOT / "ui" / "desk.html").decode("utf-8")
     hfr.check(template.count("/*CASE_DATA*/") == 1, "Invalid template marker")
@@ -78,7 +94,7 @@ def main(argv=None):
     if args.out is not None:
         hfr.check_outside_repository(args.out)
     page = args.out if args.out is not None else hfr.ROOT / "index.html"
-    html = build(args.roadshow_note)
+    html = build(args.roadshow_note, local=args.out is not None)
     if args.check:
         hfr.check(hfr.read_file(page) == html, "Page and source inputs differ")
     elif args.out is not None:

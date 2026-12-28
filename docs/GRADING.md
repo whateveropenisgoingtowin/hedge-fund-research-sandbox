@@ -1,5 +1,7 @@
 # Review the sealed answers
 
+For FROG and AGLT, see the [two-turn reviewer guide](FIELD-REVIEW.md). It covers numerical checks, independent judgment and objections to a first memo.
+
 For MiniMax M4, see the [M4 reviewer guide](M4-REVIEW.md). It covers three linked submissions and the separate checks for the rented service and facility upgrade.
 
 For Cisco, use the [Cisco reviewer guide](CISCO-REVIEW.md). It covers the separate forecasting rubric, schedule checks and worked example. The estimate-specific rules below cover Anthropic.
@@ -73,7 +75,7 @@ Both cases use the October text, lines 13831–13841, 13975–13981, 14155–141
 
 For the current range, assume nonnegative expense components, comparable scope and no rounding error. Prior partner fees then lie between zero and all prior sales, marketing and partnership expenses. Add the disclosed approximate increase to each endpoint. In H1 2026 that gives 2,700 to 2,820, or 34.54%–36.07% of current channel sales and 16.58%–17.32% of total revenue. This assumption-based range and the incremental ratio answer different questions. Partner coverage, timing, repricing and rounded inputs limit what either says about contract terms.
 
-The [worked examples](../examples/worked.py) contain authored submissions and annotations for both cases. Run `python3 hfr.py demo` to replay all five submissions. The reference IDs in the worked reviews are line ranges in the exact filings. The reader links to them after the last turn.
+The [worked examples](../examples/worked.py) contain authored submissions and annotations for both cases. Run `python3 hfr.py demo` to replay all six cases including these five Anthropic submissions. The reference IDs in the worked reviews are line ranges in the exact filings. The reader links to them after the last turn.
 
 ## Reviewer line map
 

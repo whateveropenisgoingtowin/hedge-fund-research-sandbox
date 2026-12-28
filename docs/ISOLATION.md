@@ -22,7 +22,7 @@ Every call builds a new copy in chronological order. For Case 01, the second tur
 /input/02/prompt.txt
 ```
 
-The Anthropic cases release all files in the first round. The Cisco and M4 cases also add documents after the first submission. Each previous answer is the exact sealed UTF-8 file from this run. The caller should send the current prompt verbatim. Files keep their original bytes. The host verifies the case and receipts, but the mount excludes the catalog, unreleased turns, receipts, labels, other runs and grading code.
+The Anthropic, JFrog and Agility cases release all files in the first round. The Cisco and M4 cases also add documents after the first submission. Each previous answer is the exact sealed UTF-8 file from this run. The caller should send the current prompt verbatim. Files keep their original bytes. The host verifies the case and receipts, but the mount excludes the catalog, unreleased turns, receipts, labels, other runs and grading code.
 
 ## Use an existing local image
 
@@ -35,7 +35,7 @@ docker pull "$(python3 -c 'import runner; print(runner.IMAGE)')"
 python3 verify_docker.py
 ```
 
-The verifier checks the inputs against the local manifest and starts a fresh container for each turn. Cases 01, 02, CSCO and M4 have three, two, three and three turns. The ten customer documents for CSCO and three facility documents for M4 must first appear in `/input/02/` within their respective runs.
+The verifier checks the inputs against the local manifest and starts a fresh container for each turn. The six cases span 15 turns. Case 01, CSCO and M4 have three turns each. Case 02, FROG and AGLT have two each. The ten customer documents for CSCO and three facility documents for M4 must first appear in `/input/02/` within their respective runs.
 
 It compares every mounted file against the manifest and known test markers. It also checks no later turn is visible, both mounts reject writes, UID/GID are 65534, temporary files disappear, only loopback is present and a connection to a numeric documentation address returns `ENETUNREACH`. It verifies that the tool refuses completed runs. The JSON report records which cases actually ran. No model is called.
 

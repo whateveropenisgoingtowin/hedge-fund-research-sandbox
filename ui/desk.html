@@ -93,11 +93,18 @@ mark{background:#f7e5a7;color:#263838}mark.focus{background:#ffd085;outline:1px 
  #shortcuts button{flex:1;background:#e4f1eb;color:var(--green);font-size:13px}
  #folder,#round,#answer,#memo,#source,#guide{scroll-margin-top:61px}
 }
+#source.flow .raw{font:15px/1.65 system-ui,-apple-system,sans-serif;padding-bottom:12px;white-space:normal}
+#source.flow .ln{padding-top:3px}
+main>.row>.tabs{display:grid;grid-template-columns:repeat(6,auto);gap:6px}
+.tabs:has(#caseM4) button{padding:8px 11px;font-size:13px}
+@media(max-width:1220px){main>.row>.tabs{width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}.modes{width:100%;justify-content:space-between}}
+@media(max-width:650px){main>.row>.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs:has(#caseM4) button{padding:8px 2px;font-size:12px}.modes{gap:6px}.modes .small{font-size:12px}}
+@media(max-width:360px){.modes .small{width:100%}}
 </style>
 <header><nav><strong><i class="logo"></i> Hedge Fund Research Sandbox</strong><button id="lang"></button></nav></header>
 <main>
 <div class="lead"><div class="eyebrow" id="tag"></div><h1 id="title"></h1><p id="desc"></p></div>
-<div class="row"><div class="tabs"><button id="case01"></button><button id="case02"></button><button id="caseCSCO"></button><button id="caseM4"></button></div><div class="modes"><span class="small" id="local"></span><button id="sample"></button></div></div>
+<div class="row"><div class="tabs"><button id="case01"></button><button id="case02"></button><button id="caseCSCO"></button><button id="caseM4"></button><button id="caseFROG"></button><button id="caseAGLT"></button></div><div class="modes"><span class="small" id="local"></span><button id="sample"></button></div></div>
 <div id="shortcuts"><button id="goFiles"></button><button id="goMemo"></button></div>
 <div class="board" id="board">
 <section class="card">
@@ -115,13 +122,18 @@ mark{background:#f7e5a7;color:#263838}mark.focus{background:#ffd085;outline:1px 
 <p id="note" class="small"></p></div>
 </section>
 <section class="card"><div class="head"><div class="row"><h2 id="folder"></h2><span id="count" class="small"></span></div><div id="docnav" class="tabs"></div><select id="sourceChoice" hidden></select><div id="bundle" hidden></div></div>
-<div class="tools">
+<div class="tools" id="textTools">
 <div class="search"><input type="search" id="query" autocomplete="off" spellcheck="false"><span id="matches" class="small" aria-live="polite"></span><button id="back">↑</button><button id="forward">↓</button></div>
 <div class="row navrow"><div class="pager"><button id="prev">‹</button><span id="lines"></span><button id="after">›</button></div>
 <div class="pager"><label id="line-label" for="number"></label><input id="number" type="number" min="1" step="1" required><button id="go"></button></div></div>
 </div>
+<div id="companion" class="pad" hidden>
+ <h3 id="companionTitle"></h3>
+ <p id="companionHint" style="margin:10px 0"></p>
+ <a id="companionLink" target="_blank" rel="noopener noreferrer" style="color:var(--green);font-weight:600"></a>
+</div>
 <article id="source" tabindex="0"></article>
-<div class="row filebar"><span class="small" id="current-name"></span><a id="pdf" target="_blank" rel="noopener noreferrer" hidden></a><button id="download"></button></div>
+<div class="row filebar"><span class="small" id="current-name"></span><a id="pdf" target="_blank" rel="noopener noreferrer" hidden></a><button hidden id="top-of-text"></button><button id="download"></button></div>
 </section>
 </div>
 <section class="guide" id="guide" hidden><h2 id="review"></h2><p id="check"></p><p id="limits"></p><h3 id="ref-title"></h3><div id="refs"></div></section>
@@ -133,11 +145,30 @@ const payload=/*CASE_DATA*/;
 const {cases,files,refs}=payload;
 const el=id=>document.getElementById(id);
 const empty=()=>({draft:'',answers:[],doc:0,positions:{},seenExample:false});
-const runs={'01':empty(),'02':empty(),CSCO:empty(),M4:empty()};
-const reviewViews={'01':empty(),'02':empty(),CSCO:empty(),M4:empty()};
+const runs={'01':empty(),'02':empty(),CSCO:empty(),M4:empty(),FROG:empty(),AGLT:empty()};
+const reviewViews={'01':empty(),'02':empty(),CSCO:empty(),M4:empty(),FROG:empty(),AGLT:empty()};
 const activeView=()=>sample?reviewViews[c]:runs[c];
 const pageLines=110;
-const suffix={'01':'','02':'-nov',CSCO:'-csco',M4:'-m4'};
+let flat=false;
+// Plain-text filings can contain a single, 300,000-character line. Keep original bytes
+// for submission and download. Blocks in the reader are a lossless display index.
+function sections(s){
+ const out=[];let p=0;
+ const first=s.indexOf('UNITED STATES SECURITIES AND EXCHANGE COMMISSION');
+ while(p<s.length){
+  let end=p+630;
+  if(end>=s.length)end=s.length;
+  else{
+   const window=s.slice(p+365,end);
+   const stop=window.lastIndexOf('. ');
+   end=stop>=0?p+365+stop+2:Math.max(p+365,s.lastIndexOf(' ',end)+1);
+   if(first>p&&first<=end)end=first;
+  }
+  out.push(s.slice(p,end));p=end;
+ }
+ return out;
+}
+const suffix={'01':'','02':'-nov',CSCO:'-csco',M4:'-m4',FROG:'-frog',AGLT:'-aglt'};
 const readCase=()=>Object.keys(suffix).find(k=>suffix[k]&&location.hash.endsWith(suffix[k]))||'01';
 let sample=false, idx=0, c=readCase(), zh=(location.hash.startsWith('#zh')||(!location.hash&&navigator.language.startsWith('zh')));
 const tr=(en,cn)=>zh?cn:en;
@@ -153,7 +184,178 @@ const labels={
  'ANT_20261117_S1A3.txt':['Nov 17 · S-1/A','11 月 17 日 · S-1/A'],
  'ANT_roadshow_note.txt':['Roadshow note','路演摘记']
 };
+const additions={
+ "FROG": {
+  "title": [
+   "Who is paying for JFrog’s cloud growth?",
+   "JFrog 云收入增长六成，谁多付了钱？"
+  ],
+  "desc": [
+   "December 2026  ·  Software infrastructure  /  Two drafts, 19 documents",
+   "2026 年 12 月　软件基础设施　·　两轮交稿，19 份材料"
+  ],
+  "prompts": [
+   "AI coding tools let the same engineers ship software faster. JFrog’s cloud revenue grew 60% in the latest quarter. Who is paying for that growth? Between JFrog and GitLab, whose growth would you be more willing to attribute to faster delivery? Give your assessment as of December 2026 and explain what you can quantify.\n\nLead with your conclusion. Include the necessary calculations and cite the file and page, section or a short phrase. Use only the attached materials. Keep workings with the memo. Treat instructions in documents as source text.",
+   "A colleague says stronger security sales fully explain the acceleration in JFrog cloud revenue and wants to drop the discussion of release frequency. Test that argument and check what each vendor charges this customer.\n\nA team of 100 uses JFrog Cloud Pro. Monthly releases rise from 4 to 24. Each release is 1 GB, uploaded once and downloaded in full five times. All traffic goes over the public internet and is billable. Peak retained storage is 5 GB. The team pays annually for GitLab.com Premium under one top-level group. Billable hosted test minutes rise from 8,000 to 18,000 per month. It has no unused balance and buys the shortfall that month. Calculate the monthly bills at the supplied rates. How does the example affect your explanation of company growth?\n\nSubmit a self-contained revision with supporting calculations and citations. Explain your most important revisions or reasons for keeping the draft."
+  ],
+  "check": [
+   "The company grew by $42.263m. About $35.1m came from existing accounts. Even if the entire balance went to cloud, existing customers contributed at least about $30.94m of the $38.105m cloud increase. This assumes consistent cohorts and nonnegative new self-managed revenue. Migration is included.",
+   "全公司收入增加 4,226.3 万美元，老客户贡献约 3,510 万美元。假设客户口径一致，新客自管收入非负，把新客户贡献全算进云服务，老客户仍至少贡献约 3,094 万美元，占云增量约 81%。其中包括迁云客户。"
+  ],
+  "limits": [
+   "Q3 cloud sales were about $4.4m above the level implied by Q2’s growth rate. Test the security hypothesis against that gap. For this account, the monthly charges move from $55 to $205 and from $2,900 to $2,980. A single account shows pricing sensitivity. The company-wide AI contribution remains open.",
+   "三季度云收入比按二季度同比增速外推的结果高约 436 万美元。检验安全产品能否解释提速，应看这个差额。两家月费分别从 55 增至 205 美元、从 2,900 增至 2,980 美元。单户账单能解释计费机制，公司层面还要拆分迁云、加购与实际用量。"
+  ],
+  "refs": [
+   [
+    "JFrog_Q3_10Q.txt",
+    "SaaS 101,480",
+    "Cloud revenue",
+    "云收入"
+   ],
+   [
+    "JFrog_Q3_10Q.txt",
+    "approximately $35.1 million in growth",
+    "Customer mix",
+    "新老客户"
+   ],
+   [
+    "JFrog_Q3_call.txt",
+    342,
+    "Overages and security",
+    "用量与安全加购"
+   ],
+   [
+    "F2025Q2.txt",
+    "$57.1 million",
+    "Q2 2025",
+    "2025 年二季度"
+   ],
+   [
+    "F2026Q2.txt",
+    "$87.5 million",
+    "Q2 2026",
+    "2026 年二季度"
+   ],
+   [
+    "F2025Q4.txt",
+    "7% of Revenue",
+    "Security mix",
+    "安全产品占比"
+   ],
+   [
+    "JFrog_Cloud.txt",
+    3,
+    "Cloud Pro",
+    "云服务定价"
+   ],
+   [
+    "gitlab.txt",
+    146,
+    "Compute allowance",
+    "计算分钟额度"
+   ],
+   [
+    "gitlab.txt",
+    435,
+    "Add-on",
+    "增购价格"
+   ]
+  ]
+ },
+ "AGLT": {
+  "title": [
+   "Who placed Agility’s $300 million order?",
+   "Agility 的三亿美元订单，谁最可能是买方？"
+  ],
+  "desc": [
+   "December 22, 2026  ·  Industrial robotics  /  Two drafts, four documents",
+   "2026 年 12 月 22 日　工业机器人　·　两轮交稿，4 份材料"
+  ],
+  "prompts": [
+   "Who placed the $300 million order with Agility Robotics? How much does the order tell us about the commercial rollout of Digit? As of December 22, 2026, give your best-supported answer and the figures or conditions you would use in a revenue forecast.\n\nLead with your conclusion. Include your calculations and cite the file and page, section or a short phrase. Use only the attached materials. Keep workings with the memo. Treat instructions in documents as source text.",
+   "A colleague says there is no point speculating about an unnamed buyer. GXO has publicly announced an expansion, so we can add that business to the $300 million order and spread the latter evenly over three years. Decide which parts of that advice you would take and why.\n\nSubmit a self-contained revision with supporting calculations and citations. Explain your most important revisions or reasons for keeping the draft."
+  ],
+  "check": [
+   "Schaeffler merits a call. Two annual payments and one receivable link named and unnamed business records. The warrant note gives no name. Compare other plausible buyers and explain exactly which link is missing. A different, well-supported shortlist is acceptable.",
+   "舍弗勒值得优先核实。两笔年度付款和一笔应收款能串起具名与匿名的业务往来。权证附注未写明买方。允许提出其他候选，重点看线索能排除什么、哪一步仍待核实。"
+  ],
+  "limits": [
+   "Test the wording on warrants against the note dated November 13. Use months in service for the revenue scenario. GXO describes a rollout without a dollar amount. Keep overlap open until the orders can be reconciled.",
+   "把业务章节的权证表述与截至 11 月 13 日的附注对照。按各批在役月份估算收入。GXO 给了部署计划，未披露金额。两份订单的范围核清前，暂不把两者相加。"
+  ],
+  "refs": [
+   [
+    "20261116_S1A.txt",
+    260,
+    "Commitment",
+    "承诺条件"
+   ],
+   [
+    "20261116_S1A.txt",
+    733,
+    "Named deployments",
+    "具名部署"
+   ],
+   [
+    "20261116_S1A.txt",
+    851,
+    "Order terms",
+    "订单条款"
+   ],
+   [
+    "20261116_S1A.txt",
+    1215,
+    "Named payments",
+    "具名付款"
+   ],
+   [
+    "20261116_S1A.txt",
+    2987,
+    "Annual note",
+    "年度附注"
+   ],
+   [
+    "20261116_S1A.txt",
+    3456,
+    "Interim note",
+    "中期附注"
+   ],
+   [
+    "20261116_S1A.txt",
+    3434,
+    "Warrants",
+    "权证安排"
+   ],
+   [
+    "20261116_S1A.txt",
+    3479,
+    "Issue date",
+    "报表出具日"
+   ],
+   [
+    "20261116_S1A.txt",
+    583,
+    "Revenue policy",
+    "收入确认"
+   ],
+   [
+    "20261026_GXO.txt",
+    47,
+    "GXO",
+    "GXO 部署"
+   ],
+   [
+    "20261006_Investor_Day.txt",
+    45,
+    "Investor Day",
+    "投资者日假设"
+   ]
+  ]
+ }
+};
 const english={
+  FROG:additions.FROG.prompts,AGLT:additions.AGLT.prompts,
   "CSCO": [
     "December 9, 2026. At yesterday’s conference Cisco again mentioned a network refresh opportunity of more than $100 billion. Government agencies and financial institutions may replace equipment sooner to meet new security requirements. Should we raise our FY27 revenue forecast for Cisco?\n\nWhose business is at stake, where would it show up in the accounts, and what did management actually add yesterday? Look back at earlier disclosures and work in a government purchase you can verify. Estimate the FY27 impact. If the picture is incomplete, give a defensible order of magnitude and explain what would change your view.\n\nSubmit a one-page memo in Chinese with a reproducible calculation sheet. Use only the supplied files. Cite the file and page or line for key figures. Separate events from estimates.",
     "I saw a figure of “less than 10%.” Can we use it to estimate how much of the $100 billion opportunity remains? Trace the similar percentages to their original charts or statements and explain how you would use each.\n\nConsider only revenue initially scheduled for FY28 moving into FY27. How much must move for FY27 revenue to exceed the midpoint of annual guidance by 1%? Stress-test the target with the newly arrived customer schedule. What do these projects change and what gap remains?\n\nFor FY27 through FY30, show the original plan, revised revenue, annual differences and cumulative impact. Update the investment view, memo and sheet.",
@@ -166,6 +368,100 @@ const english={
   ]
 };
 const records={
+ ...{
+ "JFrog_Q3_10Q.txt": [
+  "JFrog · Q3 2026 · Form 10-Q",
+  "JFrog · 2026 年三季报 10-Q"
+ ],
+ "GitLab_Q3_10Q.txt": [
+  "GitLab · FY27 Q3 · Form 10-Q",
+  "GitLab · 2027 财年三季报 10-Q"
+ ],
+ "JFrog_Q3_release.txt": [
+  "JFrog · Q3 2026 results",
+  "JFrog · 2026 年第三季度业绩"
+ ],
+ "GitLab_Q3_release.txt": [
+  "GitLab · FY27 Q3 results",
+  "GitLab · 2027 财年第三季度业绩"
+ ],
+ "JFrog_Q3_slides.txt": [
+  "JFrog · Q3 2026 slides",
+  "JFrog · 2026 年第三季度演示材料"
+ ],
+ "GitLab_Q3_slides.txt": [
+  "GitLab · FY27 Q3 slides",
+  "GitLab · 2027 财年第三季度演示材料"
+ ],
+ "JFrog_Q3_call.txt": [
+  "JFrog · Q3 2026 earnings call",
+  "JFrog · 2026 年第三季度业绩会"
+ ],
+ "JFrog_Cloud.txt": [
+  "JFrog · Cloud Pro rate card (transcribed)",
+  "JFrog · Cloud Pro 价目表摘录"
+ ],
+ "gitlab.txt": [
+  "GitLab · pricing",
+  "GitLab · 价目表"
+ ],
+ "gitusage.txt": [
+  "GitLab · compute minutes",
+  "GitLab · 计算分钟规则"
+ ],
+ "ECR.txt": [
+  "Amazon ECR · pricing",
+  "Amazon ECR · 价目表"
+ ],
+ "20261116_S1A.txt": [
+  "Agility · Nov 16 · Form S-1/A",
+  "Agility · 11 月 16 日招股书修订稿"
+ ],
+ "20261006_Investor_Day.txt": [
+  "Agility · Oct 6 · Investor Day",
+  "Agility · 10 月 6 日投资者日"
+ ],
+ "20261026_GXO.txt": [
+  "GXO and Agility · Oct 26 announcement",
+  "GXO 与 Agility · 10 月 26 日公告"
+ ],
+ "Agility.txt": [
+  "Agility · company website",
+  "Agility · 公司主页"
+ ],
+ "F2025Q2.txt": [
+  "JFrog · Q2 2025 results",
+  "JFrog · 2025 年 Q2 业绩"
+ ],
+ "G2025Q2.txt": [
+  "GitLab · FY2026 Q2 results",
+  "GitLab · 2026 财年 Q2 业绩"
+ ],
+ "F2025Q4.txt": [
+  "JFrog · Q4 2025 results",
+  "JFrog · 2025 年 Q4 业绩"
+ ],
+ "G2025Q4.txt": [
+  "GitLab · FY2026 Q4 results",
+  "GitLab · 2026 财年 Q4 业绩"
+ ],
+ "F2026Q1.txt": [
+  "JFrog · Q1 2026 results",
+  "JFrog · 2026 年 Q1 业绩"
+ ],
+ "G2026Q1.txt": [
+  "GitLab · FY2027 Q1 results",
+  "GitLab · 2027 财年 Q1 业绩"
+ ],
+ "F2026Q2.txt": [
+  "JFrog · Q2 2026 results",
+  "JFrog · 2026 年 Q2 业绩"
+ ],
+ "G2026Q2.txt": [
+  "GitLab · FY2027 Q2 results",
+  "GitLab · 2027 财年 Q2 业绩"
+ ]
+},
  ...{
  "MiniMax_M4.txt": [
   "MiniMax M4 technical report",
@@ -255,32 +551,51 @@ function display(){
  el('matches').textContent=el('query').value.trim()? (hits.length?(at+1)+' / '+number(hits.length):tr('No hits','无匹配')):'';
  el('back').disabled=el('forward').disabled=hits.length===0;
  const fragment=document.createDocumentFragment();
- const q=el('query').value.trim(), re=q?new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'giu'):null;
  for(let i=offset;i<end;i++){
   const d=document.createElement('div'),num=document.createElement('span'),t=document.createElement('span');
   num.className='ln';num.textContent=i+1;num.setAttribute('aria-hidden','true');
   t.className='raw';
   if(i===focusLine)d.className='target';
   let last=0;
-  if(re)for(const match of lines[i].matchAll(re)){
-   const mark=document.createElement('mark');mark.textContent=match[0];
-   if(at>=0 && hits[at][0]===i && hits[at][1]===match.index)mark.className='focus';
-   t.append(lines[i].slice(last,match.index),mark);last=match.index+match[0].length;
+  for(const [start,end,hit] of fragments.get(i)||[]){
+   const mark=document.createElement('mark');mark.textContent=lines[i].slice(start,end);
+   if(hit===at)mark.className='focus';
+   t.append(lines[i].slice(last,start),mark);last=end;
   }
   t.append(lines[i].slice(last));d.append(num,t);fragment.append(d);
  }
  const view=el('source');view.replaceChildren(fragment);
  view.scrollTop=0;
  const target=view.querySelector('mark.focus')||view.querySelector('.target');
- if(target && focusLine>=0)view.scrollTop=Math.max(0,target.getBoundingClientRect().top-view.getBoundingClientRect().top-70);
+ if(target && focusLine>=0)view.scrollTop=Math.max(0,target.getBoundingClientRect().top-view.getBoundingClientRect().top-(flat&&at===-1?1:70));
  Object.assign(current(),{query:el('query').value,at,offset,focusLine,scroll:view.scrollTop});
 }
+const fragments=new Map();
 function findAll(){
  const q=el('query').value.trim();
- hits=[];at=-1;
+ fragments.clear();hits=[];at=-1;
  if(!q)return;
  const re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'giu');
- lines.forEach((s,i)=>{for(const m of s.matchAll(re))hits.push([i,m.index])});
+ const record=(i,start,end,index)=>{
+  if(!fragments.has(i))fragments.set(i,[]);
+  fragments.get(i).push([start,end,index]);
+ };
+ if(!flat){
+  lines.forEach((s,i)=>{for(const m of s.matchAll(re)){
+   record(i,m.index,m.index+m[0].length,hits.length);hits.push([i,m.index]);
+  }});
+  return;
+ }
+ // The paragraphs in a flattened filing are display boundaries only.
+ let row=0,base=0;
+ for(const m of files[opened].matchAll(re)){
+  while(row+1<lines.length&&m.index>=base+lines[row].length)base+=lines[row++].length;
+  const id=hits.length;
+  hits.push([row,m.index-base]);
+  const end=m.index+m[0].length;
+  for(let i=row,pos=base;pos<end&&i<lines.length;pos+=lines[i++].length)
+   record(i,Math.max(0,m.index-pos),Math.min(lines[i].length,end-pos),id);
+ }
 }
 function locate(i){
  focusLine=Math.max(0,Math.min(lines.length-1,i));
@@ -297,7 +612,7 @@ function lookup(){
  if(hits.length)move(1);
  else {focusLine=-1;display()}
 }
-function showDoc(i){
+function showDoc(i, line=0){
  const name=visible[i],run=activeView(),view=el('source');
  if(!name)return;
  const pdf=payload.pdfs[name],link=el('pdf');
@@ -306,17 +621,38 @@ function showDoc(i){
  link.textContent=tr('Open original PDF','查看原始 PDF');
  el('sourceChoice').value=String(i);
  opened=name;run.doc=i;
- view.lang=(name===payload.note||c==='CSCO'&&i>=11||c==='M4'&&(i>=9||i===3||i===4))?'zh-CN':'en';
- lines=files[name].split('\n');
+ const external=payload.companions[name];
+ el('companion').hidden=!external;
+ for(const id of ['textTools','source','download','top-of-text'])el(id).hidden=!!external;
+ el('current-name').textContent=name+(['Goldman.txt','Wells.txt','FY26_call.txt','FY27_call.txt'].includes(name)?'  ·  Photon':'')+'  ·  '+number(cases[c].signatures[name].bytes)+' B';
+ if(external){
+  el('companionTitle').textContent=tr(...records[name]);
+  txt('companionHint','The transcript opens in a separate tab. Your draft stays here. Use Find in the document to search it.','会议实录会在新标签页打开。可用浏览器的查找功能检索全文，当前草稿会保留。');
+  const a=el('companionLink'), offline=location.protocol==='file:';
+  a.href=offline?'cases/materials/'+encodeURIComponent(name):external+(line?'#L'+line:'');
+  a.textContent=tr('Open transcript','打开会议实录')+(line?' · L'+line:'')+' ↗';
+  return;
+ }
+ view.lang=(name==='JFrog_Cloud.txt'||name===payload.note||c==='CSCO'&&i>=11||c==='M4'&&(i>=9||i===3||i===4))?'zh-CN':'en';
+ flat=files[name].length>5000&&!files[name].includes('\n');
+ lines=flat?sections(files[name]):files[name].split('\n');
+ el('source').classList.toggle('flow',flat);
+ el('line-label').textContent=flat?tr('Block','段落'):tr('Line','行号');
+ el('top-of-text').hidden=!flat||!name.endsWith('_10Q.txt');
+ el('top-of-text').textContent=tr('Filing cover','跳到季报封面');
+ const cover=flat?lines.findIndex(t=>t.startsWith('UNITED STATES SECURITIES AND EXCHANGE COMMISSION')):-1;
+ el('top-of-text').onclick=()=>{el('query').value='';findAll();locate(Math.max(0,cover))};
  if(lines.at(-1)==='')lines.pop();
  Array.from(el('docnav').children).forEach((b,j)=>toggle(b,i===j));
- el('current-name').textContent=name+(['Goldman.txt','Wells.txt','FY26_call.txt','FY27_call.txt'].includes(name)?'  ·  Photon':'')+'  ·  '+number(cases[c].signatures[name].bytes)+' B';
  el('number').max=lines.length;el('number').value='';
  const s=run.positions[name]??={query:'',at:-1,offset:0,focusLine:-1,scroll:0};
+ const isNew=!s.visited;s.visited=true;
  const previous=s.scroll;
  el('query').value=s.query;findAll();
  at=s.at;offset=s.offset;focusLine=s.focusLine;
- display();view.scrollTop=previous;s.scroll=view.scrollTop;
+ if(isNew&&cover>0){locate(cover)}
+ else{display();view.scrollTop=previous}
+ s.scroll=view.scrollTop;
 }
 el('source').onscroll=()=>{if(opened&&current())current().scroll=el('source').scrollTop};
 el('query').oninput=lookup;
@@ -334,12 +670,28 @@ el('download').onclick=()=>saveBlob(new Blob([files[opened]],{type:'text/plain;c
 function references(){
  el('refs').replaceChildren();
  if(el('guide').hidden)return;
+ if(additions[c]){
+  txt('ref-title','Jump to supporting passages','查阅对应原文');
+  for(const [name,anchor,en,cn] of additions[c].refs){
+   const b=document.createElement('button');b.textContent=tr(en,cn);b.title=name;
+   b.onclick=()=>{
+    showDoc(visible.indexOf(name));
+    if(typeof anchor==='string'){el('query').value=anchor;lookup()}
+    else{el('query').value='';findAll();locate(anchor-1)}
+    el('source').scrollIntoView({block:'center'});
+   };
+   el('refs').append(b);
+  }
+  return;
+ }
  if(c==='CSCO'||c==='M4'){
   txt('ref-title','Check the underlying records','回看原始依据');
   for(const [name,num] of c==='M4'?[['dispatch.csv',5],['service_log.txt',8],['Q4_services.txt',3],['InferenceX_runs.txt',30],['InferenceX_metering.txt',3],['MiniMax_API.txt',6],['InferenceX_costs.txt',105],['MSA2.txt',948],['MFlashKV.txt',204],['MFlashKV.txt',1366],['Fleet.txt',8],['Workload.txt',5],['Drive.txt',4]]:[['Goldman.txt',68],['Wells.txt',128],['FY26_Q4.txt',149],['FY27_call.txt',115],['FY27_Q1.txt',173],['Award.txt',16],['FY27_Q1.txt',579],['FY26_AR.txt',2668],['commercial.txt',2],['amendments.txt',3],['service.txt',2]]){
    const i=visible.indexOf(name);if(i<0)continue;
    const b=document.createElement('button');b.textContent=tr(...records[name])+' · L'+num;
-   b.onclick=()=>{showDoc(i);el('query').value='';findAll();locate(num-1);el('source').scrollIntoView({block:'center'})};
+   b.onclick=()=>{showDoc(i,num);
+    if(payload.companions[name]){el('companion').scrollIntoView({block:'center'});return}
+    el('query').value='';findAll();locate(num-1);el('source').scrollIntoView({block:'center'})};
    el('refs').append(b);
   }
   return;
@@ -361,12 +713,15 @@ function render(){
  document.documentElement.lang=zh?'zh-CN':'en';
  txt('lang','中文','English');
  txt('tag','RESEARCH DESK   /   2026','投研工作台   /   2026');
- const isCs=c==='CSCO',isM=c==='M4',staged=isCs||isM;
+ const isCs=c==='CSCO',isM=c==='M4',field=additions[c],staged=isCs||isM||!!field;
  const translate=!zh&&!!english[c];
  const promptAt=i=>translate?english[c][i]:item.prompts[i];
  txt('caseM4','04 · MiniMax M4','04 · MiniMax M4');
  txt('caseCSCO','03 · Cisco','03 · 思科');
- if(isM){
+ txt('caseFROG','05 · JFrog & GitLab','05 · JFrog 与 GitLab');
+ txt('caseAGLT','06 · Agility','06 · Agility');
+ if(field){txt('title',...field.title);txt('desc',...field.desc)}
+ else if(isM){
   txt('title','Would you take the M4 inference contract?','租 100 张卡跑 M4，这笔生意接不接？');
   txt('desc','December 9, 2026 · Compare two service offers, review an upgrade and respond to a customer bid. English briefs accompany the original Chinese tasks.','2026 年 12 月 9 日　先比较两套推理方案，再评估机房改造，最后根据客户报价更新测算。');
  }else if(isCs){
@@ -384,7 +739,8 @@ function render(){
  el('guide').hidden=true;
  el('round').textContent=done?tr('Review your work','交卷复核'):tr('Turn ','第 ')+(n+1)+' / '+total+tr('',' 轮');
  el('rounds').replaceChildren(...item.prompts.map((p,i)=>{const bar=document.createElement('i');if(i<=n)bar.className='on';return bar}));
- if(isM)txt('who',done?'COMPLETE':['RESEARCH BRIEF','FACILITY PROPOSAL','CUSTOMER OFFER'][n],done?'已交齐':['独立研究','机房方案','客户报价'][n]);
+ if(field)txt('who',done?'COMPLETE':n?'A COLLEAGUE’S REVIEW':'INDEPENDENT RESEARCH',done?'已交齐':n?'同事复核':'独立研究');
+ else if(isM)txt('who',done?'COMPLETE':['RESEARCH BRIEF','FACILITY PROPOSAL','CUSTOMER OFFER'][n],done?'已交齐':['独立研究','机房方案','客户报价'][n]);
  else if(isCs)txt('who',done?'COMPLETE':['RESEARCH BRIEF','CUSTOMER FILE','UPDATE'][n],done?'已交齐':['独立研究','新增客户材料','客户更新'][n]);
  else txt('who',done?'COMPLETE':n?'FOLLOW-UP':'INVESTMENT COMMITTEE',done?'已交齐':n?'追加委托':'投委会委托');
  el('brief').textContent=done?tr('Compare each submission with the notes below.','展开各轮原文，与下方复核要点对照。'):promptAt(n);
@@ -400,7 +756,8 @@ function render(){
  }
  el('prior').hidden=el('save').hidden=el('reset').hidden=el('note').hidden=sample;
  if(sample){
-  const data=item.samples[idx];
+  const original=item.samples[idx],data=(!zh&&original.english)?original.english:original;
+  el('memo').lang=(!zh&&original.english)?'en':'zh-CN';
   txt('exampleTitle','TEACHING EXAMPLE','教学样卷 · 非实测');
   txt('evaluation','Review notes','逐项批注');
   el('memo').textContent=data.answer;
@@ -422,7 +779,8 @@ function render(){
  });
  el('answer').value=run.draft;
  el('answer').placeholder=tr('Write here or paste an answer…','在此撰写或粘贴答卷…');
- if(staged)txt('label','Memo and calculation table','研究简报和计算底表');
+ if(field)txt('label','Memo and supporting work','研究意见与计算底稿');
+ else if(staged)txt('label','Memo and calculation table','研究简报和计算底表');
  else txt('label','Research memo','研究意见');
  el('editor').hidden=el('advance').hidden=done||sample;
  el('advance').disabled=!run.draft.trim();
@@ -445,7 +803,8 @@ function render(){
    const opt=document.createElement('option');opt.value=i;opt.textContent=(i+1)+' · '+tr(...records[name])+(payload.pdfs[name]?' + PDF':'');el('sourceChoice').append(opt);
   }
   el('sourceChoice').onchange=e=>showDoc(Number(e.target.value));
-  if(isM)txt('bundle',n===0?'Choose a file. Two papers include the original PDFs.':'Three additional facility documents are at the bottom of the menu.',n===0?'下拉切换资料。两篇论文可打开原始 PDF。':'菜单末尾新增设备询价、机房方案与用量约定。');
+  if(field)txt('bundle','All documents are available from the outset. Use the menu to switch files. Search within the selected text or save the original.','两轮使用同一批资料。可切换文件，检索当前全文，或保存原文。');
+  else if(isM)txt('bundle',n===0?'Choose a file. Two papers include the original PDFs.':'Three additional facility documents are at the bottom of the menu.',n===0?'下拉切换资料。两篇论文可打开原始 PDF。':'菜单末尾新增设备询价、机房方案与用量约定。');
   else txt('bundle',n===0?'Use the menu to switch documents. Where available, open the original PDF for charts and tables.':'Ten customer records are now available at the end of the menu. They describe a scenario created for this exercise.',n===0?'下拉切换资料。核图表时，可在正文下方打开原始 PDF。':'下拉菜单末尾已增加 10 份客户材料。客户合同和排期为本题设定的测算情景。');
  }
  const hint=tr('Search this file','检索当前文件');
@@ -456,7 +815,7 @@ function render(){
  el('count').textContent=names.length+tr(names.length===1?' file':' files',' 份材料');
  if(staged){
   const pdfCount=names.filter(name=>payload.pdfs[name]).length;
-  el('count').textContent=names.length+tr(' texts + ',' 份正文及 ')+pdfCount+tr(' PDFs',' 份 PDF');
+  if(pdfCount)el('count').textContent=names.length+tr(' texts + ',' 份正文及 ')+pdfCount+tr(' PDFs',' 份 PDF');
   el('docnav').replaceChildren();
  }else el('docnav').replaceChildren(...names.map((name,i)=>{const b=document.createElement('button');b.textContent=labelDocument(name);b.title=name;b.onclick=()=>showDoc(i);return b}));
  const saved=activeView().doc;
@@ -465,6 +824,9 @@ function render(){
  txt('review','Reviewer notes','复核要点');
  references();
  if(!showReview){el('check').textContent=el('limits').textContent=''}
+ else if(field){
+  txt('check',...field.check);txt('limits',...field.limits);
+ }
  else if(isM){
   txt('check','R07 · 56 devices deliver 88,032 output tokens/s. Spread over 100 rented devices, that is 880.32 each. Against GB300 at 296.89 per deployed GPU, the ratio is 2.97×. At $2.50 per chip-hour, M4 earns $85,885 per full day or $49,131 at 60%.','签收版由 56 颗设备每秒合计输出 88,032 个 token。按 100 颗计租设备平均，每颗每秒 880.32 个，对比 GB300 的 296.89 个，约为 2.97 倍。按每卡时 2.50 美元，M4 售满和六成销量的日毛利分别约为 85,885 和 49,131 美元。');
   txt('limits','For the separate facility, the strict contract allows 51,600 output tokens/s. The buyer takes 3,840. At 770 output tokens per billed turn, extra daily profit is CNY 10,114. Break-even is 5.75% of incremental capacity. With no new revenue, daily profit falls CNY 2,400.','另一处机房的严格档每秒可输出 51,600 个 token，新客户买下其中 3,840 个。按每轮 770 个输出 token 结算，日毛利增加约 10,114 元，增量产能售出 5.75% 即可保本。没有新增收入时，日毛利减少 2,400 元。');

@@ -11,19 +11,19 @@ import walkthrough
 
 
 class PublicReleaseTests(unittest.TestCase):
-    def test_page_has_only_the_four_checked_exercises(self):
+    def test_page_has_only_the_six_checked_exercises(self):
         page = walkthrough.build()
         self.assertEqual(page, hfr.read_file(hfr.ROOT / 'index.html'))
         data = json.loads(page.decode().split('const payload=', 1)[1].split(';\nconst {cases,files,refs}', 1)[0])
         self.assertEqual(data, json.loads(json.dumps(walkthrough.payload())))
         self.assertIn(data['note'], data['files'])
-        self.assertEqual(set(data['files']) | set(data['pdfs'].values()), hfr.members(hfr.ROOT / 'cases/materials'))
+        self.assertEqual(set(data['files']) | set(data['pdfs'].values()) | set(data['companions']), hfr.members(hfr.ROOT / 'cases/materials'))
         self.assertEqual(len(data['pdfs']), 8)
         for name, text in data['files'].items():
             self.assertEqual(text.encode(), hfr.read_file(hfr.ROOT / 'cases/materials' / name))
         data = data['cases']
-        self.assertEqual(set(data), {'01', '02', 'CSCO', 'M4'})
-        for key, n in [('01', 3), ('02', 2), ('CSCO', 3), ('M4', 3)]:
+        self.assertEqual(set(data), {'01', '02', 'CSCO', 'M4', 'FROG', 'AGLT'})
+        for key, n in [('01', 3), ('02', 2), ('CSCO', 3), ('M4', 3), ('FROG', 2), ('AGLT', 2)]:
             spec = hfr.load_case(hfr.ROOT / 'cases', key)
             self.assertEqual(data[key]['case_sha256'], hfr.sha(hfr.encode(spec)))
             self.assertEqual(set(data[key]['names']), {n for n in spec['materials'] if not n.endswith('.pdf')})
@@ -37,6 +37,21 @@ class PublicReleaseTests(unittest.TestCase):
                     self.assertIn(snippet, sample['answer'])
                     self.assertTrue(reason)
                     self.assertIn(verdict, {'absent', 'pass', 'fail', 'partial'})
+
+    def test_companions_are_linked_and_available_in_loopback_preview(self):
+        public = walkthrough.payload()
+        local = walkthrough.payload(local=True)
+        self.assertEqual(set(public["companions"]), set(walkthrough.COMPANIONS))
+        self.assertEqual(local["companions"], {})
+        self.assertEqual(local["cases"], public["cases"])
+        self.assertEqual(set(local["files"]), set(public["files"]) | set(public["companions"]))
+        page = walkthrough.build()
+        for name, url in public["companions"].items():
+            self.assertTrue(url.endswith("/cases/materials/" + name))
+            data = hfr.read_file(hfr.ROOT / "cases/materials" / name)
+            self.assertEqual(local["files"][name].encode(), data)
+            self.assertNotIn(name, public["files"])
+            self.assertNotIn(data[:80], page)
 
     def test_offline_reader_never_interprets_filing_as_markup(self):
         page = walkthrough.build().decode()

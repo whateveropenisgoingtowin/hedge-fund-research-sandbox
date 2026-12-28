@@ -323,7 +323,7 @@ def demo(roadshow_note=None):
     print("Local walkthrough | authored examples | no model calls")
     catalog = ROOT / "cases"
     with tempfile.TemporaryDirectory() as tmp:
-        for key in ("01", "02", "CSCO", "M4"):
+        for key in ("01", "02", "CSCO", "M4", "FROG", "AGLT"):
             run = Path(tmp) / key
             start(run, key, catalog / "materials", "worked-example", catalog,
                   roadshow_note=roadshow_note if key == "02" else None)
@@ -334,7 +334,7 @@ def demo(roadshow_note=None):
                   "Unfinished demo")
             print(f"Case {key}  {len(state['rounds'])} sealed turns  review complete")
             print("Receipt", state["head_sha256"])
-            if key in ("CSCO", "M4"):
+            if key in ("CSCO", "M4", "FROG", "AGLT"):
                 check(report["arithmetic"] == "match", f"{key} amounts did not reconcile")
                 print(f"  {key} reference calculations verified:", report["arithmetic"])
                 continue
@@ -353,7 +353,7 @@ def main(argv=None, catalog=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     begin = commands.add_parser("start", help="verify local files and create a fresh run")
-    begin.add_argument("case", help="01, 02, CSCO or M4")
+    begin.add_argument("case", help="01, 02, CSCO, M4, FROG or AGLT")
     inputs = begin.add_mutually_exclusive_group()
     inputs.add_argument("--materials", type=Path, help="complete original input directory or ZIP")
     inputs.add_argument("--roadshow-note", type=Path, help="optional byte-identical copy of the bundled case 02 note")

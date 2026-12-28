@@ -17,6 +17,11 @@ Use `python3 examples/adapter.py CSCO --output ../example-cisco` to exercise all
 
 Use `python3 examples/adapter.py M4 --output ../example-m4` for the M4 service contract, or call `run_case("M4", ...)`. Your controller receives 14 files first and 17 after the first submission.
 
+For the two-round research cases, use separate output folders. In both cases all documents are available in the first turn.
+
+    python3 examples/adapter.py FROG --output ../example-frog
+    python3 examples/adapter.py AGLT --output ../example-aglt
+
 ## Connect your controller
 
 Import `run_case` from a Python process with the repository root on its import path. In this example, the caller supplies its own trusted `generate` function. It accepts chat messages plus a mapping of filenames to bytes and returns the final answer as a string.

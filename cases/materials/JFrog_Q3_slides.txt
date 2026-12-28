@@ -1,0 +1,1180 @@
+© JFrog, 2026. All Rights Reserved.
+Disclaimer
+This presentation contains forward-looking statements that reflect our current views with respect to, among other things, the operations and financial performance
+of JFrog Ltd. and its subsidiaries (collectively, “JFrog,” “we,” “us,” or “our”). All statements other than statements of historical facts contained in this presentation,
+including statements regarding matters such as our industry, business strategy, goals, and expectations concerning our products and future operations, may be
+forward-looking statements. We may, in some cases, use words such as “outlook,” “believes,” “expects,” “potential,” “continues,” “may,” “will,” “should,” “could,”
+“seeks,” “predicts,” “intends,” “trends,” “plans,” “estimates,” “anticipates,” or the negative version of these words or other comparable words that convey uncertainty
+of future events or outcomes, to identify forward-looking statements in this presentation. The forward-looking statements contained in this presentation are based
+on management’s current expectations and are subject to uncertainty and changes in circumstances.
+
+Although we believe that the assumptions underlying the forward-looking statements are reasonable, there can be no assurance that management’s expectations,
+beliefs, and projections will result or be achieved. There are a number of factors, many of which are beyond our control, that could cause actual results to differ
+materially from the results anticipated by these forward-looking statements, including, but not limited to: larger well-funded companies shifting their existing
+business models to become more competitive with us; our ability to provide or adapt our platform for changes in laws and regulations or public perception, or
+changes in the enforcement of such laws, including relating to data privacy; the effects of companies more effectively catering to our customers by offering more
+tailored products or platforms at lower costs; adverse general economic and market conditions; the effects of declining demand for sales and marketing
+subscription platforms; our ability to improve our technology and keep up with new processes for data collection, organization, and cleansing; our ability to provide
+a highly accurate, reliable, and comprehensive platform moving forward; our reliance on third-party systems that we do not control to integrate with our system
+and our potential inability to continue to support integration; our ability to successfully integrate technology from recent acquisitions; our ability to adequately fund
+research and development potentially limiting introduction of new features, integrations, and enhancements; our ability to attract new customers and expand the
+existing subscriptions; a decrease in participation in our contributory network or increased opt-out rates impacting the depth, breadth, and accuracy of our
+platform; and our failure to protect and maintain our brand and our ability to attract and retain customers.
+
+Should one or more of these risks or uncertainties materialize, or should any of our assumptions prove incorrect, our actual results may vary in material respects
+from those projected in these forward-looking statements. Factors or events that could cause our actual results to differ may emerge from time to time, and it is not
+possible for us to predict all of them. We may not actually achieve the plans, intentions or expectations disclosed in our forward-looking statements, and you should
+not place undue reliance on our forward-looking statements. Any forward-looking statement made by us in this presentation speaks only as of the date of this
+presentation. We undertake no obligation to publicly update or review any forward-looking statement, whether as a result of new information, future
+developments, or otherwise, except as required by law.
+
+
+
+
+                                                                         © JFrog, 2026. All Rights Reserved.
+      6,600                  83%                                               1,800+             $40Bn+
+Customers as of FY25       Fortune 100                                         Employees             TAM
+
+
+
+
+                   JFROG AT A GLANCE
+
+   $642MM                    28%                                          $207MM                   124%
+    3Q’26 LTM               3Q’26 LTM                                   3Q’26 LTM                 3Q’26 LTM
+     Revenue           YoY Revenue Growth                             Free Cash Flow       Net Dollar Retention Rate
+
+
+                                         © JFrog, 2026. All Rights Reserved.
+   One Platform
+For Trusted Software
+
+
+
+    POWERING THE SOFTWARE
+    THAT POWERS THE WORLD
+        © JFrog, 2026. All Rights Reserved.
+Our Vision for Software Delivery
+
+
+         Software should flow seamlessly from developer to
+    production no matter the languages or frameworks you use.
+
+
+
+
+     SECURE          AUTOMATED                          GOVERNED   TRUSTED
+
+
+
+
+                            © JFrog, 2026. All Rights Reserved.
+JFrog Powers Industries
+   10/10              10/10                    9/10                             8/10               8/10
+Top Companies in   Top Companies in   Top Companies in                      Top Companies in   Top Companies in
+  TECHNOLOGY           FINANCE        TRANSPORTATION                             RETAIL          HEALTHCARE
+
+
+
+
+                                      © JFrog, 2026. All Rights Reserved.
+JFROG
+SOFTWARE SUPPLY
+CHAIN PLATFORM
+
+
+
+     © JFrog, 2026. All Rights Reserved.
+                                                     DEVELOPERS &
+                                                        AGENTS
+
+
+                            Automation                              Compliance
+
+
+
+     THE
+                                                        JFrog
+  SOFTWARE                                            Software
+                 SECURITY                              Supply               AI & ML
+SUPPLY CHAIN                                           Chain
+  SYSTEM OF                                           Platform
+
+   RECORD
+                                  Runtime                           Scale
+
+
+                                                         OPS
+
+
+
+
+               © JFrog, 2026. All Rights Reserved.
+ The JFrog Software Supply Chain Platform
+                                                              EDGE                                                  DEVGOVOPS
+
+
+
+                         OTA              FLEET             CONTINUOUS            REMOTE                 ACCESS
+Third-Party Models     UPDATES         MANAGEMENT           MONITORING           CONTROL                SCOPING
+                                                                                                                                      IoT Devices
+                                                                                                                        APP
+                                                                                                                      CONTEXT
+                                                           MLOPS & AI
+
+
+                                                                                                                                      Multi-Cloud
+                                                                                                                         RISK
+                       EXPERIMENT                            ML DATA             SERVING &              ML MODEL     INTRODUCER
+  Data Sources                         BUILD SYSTEM
+                        TRACKING                             PIPELINES          MONITORING              SECURITY
+
+
+
+                                                          DEVSECOPS & AI
+                                                                                                                       POLICY
+                                                            SECURITY                                                   GATES          Data Centers
+ Native Support
+   for All OSS
+  Repositories
+                         OSS             SOURCE               BINARY             SECRETS                RUNTIME
+                       CURATION           CODE               SCANNING           DETECTION               SECURITY
+
+                                                                                                                       ASPM        DISTRIBUTION
+
+                                                      SINGLE SOURCE OF TRUTH
+   Source Code
+   Repositories
+                                                                                                                     LIFECYCLE
+                        ARTIFACT        EVIDENCE               DATA            DISTRIBUTED              RELEASE                               IMMUTABLE
+                                                                                                                    GOVERNANCE    EDGES
+                      MANAGEMENT       COLLECTION            RETENTION        DEVELOPMENT             MANAGEMENT                               RELEASES
+  Native Support
+for All CI/CD Tools
+
+
+                      AI / OSS / EXT      SBOM               METADATA             RBAC                     IDE       REPORTING
+                        CATALOG        MANAGEMENT           MANAGEMENT         MANAGEMENT              EXTENSIONS    & INSIGHTS
+
+                                                                         © JFrog, 2026. All Rights Reserved.
+                     Freedom of Choice
+                                   Universal by design
+
+
+
+
+                 40+                                   JFrog                 SaaS, SH &
+       Twin   Technologies                        Platform                     Hybrid
+        e
+               & Packages                                                    Any Cloud
+
+                                                                                          Edge & IoT devices
+
+
+
+
+Opkg
+
+
+
+
+                             100+ integrations across customers’ ecosystem
+
+
+
+
+                                      © JFrog, 2026. All Rights Reserved.
+The Total Economic Impact
+of the JFrog Software Supply Chain Platform
+
+
+
+
+                      393%                <6 Months                                    156 hrs                          30%
+                         ROI                           Payback                       Saved per                       Less Time on
+                                                                                  Year / Developer*                  OSS Security
+
+
+
+
+                                                                             !
+
+                       $13.5M                                          $6.7M                                   $3.4M
+                     Accelerated Software                           Automation of                       Increased Productivity
+                        Delivery Time                              Activities on OSS
+
+                                       A JFROG COMMISSIONED STUDY BY FORRESTER CONSULTING. FULL STUDY AVAILABLE AT JFROG.COM/TEI
+                                                               *REDUCED BUILD WAIT TIME AND MINIMUM TIME TO RESOLUTION (MTTR)
+
+                                      © JFrog, 2026. All Rights Reserved.
+JFROG
+ DEVOPS
+
+
+
+  © JFrog, 2026. All Rights Reserved.
+Modern Methods to Streamline DevOps Workflows
+
+                                                         Improve Developer Experience
+                                           People
+
+
+   Dev       Ops                                           Future-Proof DevOps with
+                                                             Flexibility & Scalability
+                                          Process
+
+
+
+                                                          Consolidate Point Solutions
+                                              Tools
+
+
+
+                   © JFrog, 2026. All Rights Reserved.
+                JFrog Artifactory
+                Definitive AI and Software Artifact Management at Scale
+
+
+                            JFrog offers the most feature-rich artifact management system,
+                            supporting the broadest of technologies and artifact types.
+
+                            Gartner, Critical Capabilities for DevOps Platforms, 2024
+
+
+
+
+Operates as a single source of truth
+Eliminates silos with one system for every artifact across teams.
+
+Powers native developer experiences
+The commands they know in the spaces they prefer to work.
+
+Enhances automation and CI/CD performance
+Serve and receive build outputs to any tool across pipelines.
+
+Governs the SDLC with visibility
+Metadata and attestation evidence is managed with artifacts for
+one place to automate and enforce policies confidently.
+
+
+                                                                    © JFrog, 2026. All Rights Reserved.
+Running Your SDLC with JFrog Artifactory
+
+                       DEV       BUILD                                   TESTING   STAGING
+
+
+
+
+     40+
+   Technologies                                                                    DEPLOY
+
+
+
+
+                                                                                   RUNTIME
+
+
+
+
+                  Automation | Metadata | Evidence | Governance
+                                   © JFrog, 2026. All Rights Reserved.
+JFROG
+SOFTWARE SUPPLY
+ CHAIN SECURITY
+
+
+     © JFrog, 2026. All Rights Reserved.
+The Total Economic Impact
+of JFrog Software Supply Chain Security
+
+
+
+
+                      282%                <6 Months                                      $4M                          $337K
+                         ROI                           Payback                               NPV                      Less Time on
+                                                                                                                      OSS Security
+
+
+
+
+                                                                            !
+
+                        $1.2M                                          $2.5M                                    $1.4M
+                        Vulnerability                       Reduced Vulnerabilities                      Improved Onboarding
+                      Remediation Time
+                           Saved
+
+                                  A JFROG COMMISSIONED STUDY BY FORRESTER CONSULTING, 2026. FULL STUDY AVAILABLE AT JFROG.COM/TEI
+
+                                      © JFrog, 2026. All Rights Reserved.
+2026 GARTNER® MAGIC QUADRANT
+Software Supply Chain Security
+
+
+
+                                                             #1                 HIGHEST FOR ABILITY TO EXECUTE
+                                                                                among all vendors evaluated
+
+
+
+
+                                                     KEY TAKEAWAYS
+                                                     ■         Named a Leader in the first-ever Magic Quadrant dedicated to
+                                                               software supply chain security
+                                                     ■         Positioned highest on Ability to Execute, ahead of every other
+                                                               evaluated vendor
+                                                     ■         Recognized for a unified platform approach rather than a stack of
+                                                               point tools
+                                                     ■         Coverage spans SCA, OSS license and third-party governance, threat
+                                                               intel, SBOM lifecycle, and binary management
+
+
+
+                                                    Gartner Magic Quadrant for Software Supply Chain Security, June 2026
+                                                    https://jfrog.com/gartner-magic-quadrant
+
+                                 © JFrog, 2026. All Rights Reserved.
+JFrog Security – End-to-End SSCS
+One Platform: Holistic Software Supply Chain Security Embedded With Customers’ Software System of Record
+
+
+
+                        Customers regain                                                   Minimizes friction
+                        control & full visibility                                          & streamlines security
+
+
+
+
+                        Reduces noise                                                      Customizes policies
+                        & enhances accuracy                                                & automates processes
+
+
+
+
+                           By deploying JFrog, we’ve seen less vulnerabilities, which has given our
+                           developers more time to focus on developing new applications.
+                           —CISO at FFF Enterprises (Leading Healthcare Company)
+
+
+
+                                                     © JFrog, 2026. All Rights Reserved.
+ JFrog Software Supply Chain Security
+Curation & Catalog                                                Xray & Advanced Security                                                                   Runtime
+GOVERNANCE
+                    Block                                                                          OPERATIONAL                                         FULL        INTEGRITY
+                   MALICIOUS               SCA                         SBOM                                                        SAST             VISIBILITY    VERIFICATION
+AT THE EDGE                                                                                            RISK
+                   PACKAGES
+
+    LIVE           PACKAGE             CONTEXTUAL                   SECRETS                         MISCONFIGS                     IaC             TRACEABILITY   PRIORITIZATION
+ASSESSMENT         CATALOG
+                                        ANALYSIS                   DETECTION                                                                                                         Public
+
+
+
+
+                                                                                                                                                                                   On Prem
+
+                                                        Curate                Create              Package               Promote      Distribute     Deploy         Run
+                                 IDE Plugin        Git Scanning        JFrog CLI (Build)
+                               SCA, Advanced     Scan Git repos and     Command Line
+                               Security, SAST    Git pulls (Frogbot)       Interface
+
+                                                                                                                                                                                   Edge & IoT
+                                        Source Code Scanning                                                    Binary Scanning
+
+                                                                               Fail              Block                   Block         Block
+ Security Gates:
+                                                                              Build            Download                Promotion    Distribution
+
+
+
+
+               Software Supply Chain Security Embedded Holistically with the Software System of Record
+
+                                                                                 © JFrog, 2026. All Rights Reserved.
+The Research Advantage
+
+ JFrog Security Research
+
+  2.8M+      Malicious Artifacts
+             Discovered
+
+
+
+   1700+     CVEs Scored
+
+
+
+    200+     Zero-day Vulnerabilities
+             Disclosed
+
+
+
+       20    OSS Security Tools
+             Released
+
+
+
+  25000+     Leaked Secrets
+             Discovered
+
+
+
+
+                    Visit JFrog Security Research | Follow @JFrogSecurity on X
+
+
+
+
+                                         Visit JFrog Security Research | Follow @JFrogSecurity on X
+                                                                                 © JFrog, 2026. All Rights Reserved.
+                 JFrog Curation
+                 Blocks Malicious Packages from Entering Organizations
+
+
+
+
+Easily applies policies on OSS packages
+Automate policy enforcement to block risky packages
+
+
+
+End-to-End Visibility and Governance
+Full audit trail of OSS package downloads
+                                                                                            Security
+
+Frictionless Developer Experience
+Maintains balance between agility and security
+
+
+
+
+                                                      © JFrog, 2026. All Rights Reserved.
+                  JFrog Xray
+                  Comprehensive Software Composition Analysis (SCA)
+
+Detects and Prevents
+Vulnerabilities, license & compliance issues,
+malicious packages and operational risk
+
+
+Controls Scans
+Periodic and/or on demand via JFrog CLI
+
+
+Leverages Enhanced CVE Analysis
+Delivers clear understanding of findings and
+recommended actions
+
+
+Defines and Enforces Policies
+Focus on the violations most critical to
+organizations
+
+
+Generates SBOM Reports
+Understand and analyze dependencies. Provide
+audit-ready reports to ensure compliance
+
+                                                © JFrog, 2026. All Rights Reserved.
+                 JFrog Advanced Security
+                 Contextualize Your SDLC Security
+
+Protects the SDLC
+In addition to existing SCA with Xray, leverages SAST,
+Secret scanning, misconfigurations, and IaC security
+
+
+Less noise, more accuracy
+Contextual, applicable findings that are
+relevant to customers’ specific organization
+
+
+
+Reduces Friction
+Meets developers in their IDEs, Git
+repositories, and directly through their CLI.
+
+
+
+Customizable, Automated Policies
+Defines, automates and enforces security policies
+
+
+
+                                                         © JFrog, 2026. All Rights Reserved.
+               JFrog Runtime
+               Protect Applications in Runtime
+
+
+
+Complete Runtime Visibility
+Gain a clear and contextualized view of all
+running applications and workloads. Ensure
+Runtime integrity
+
+Accelerates Incident Response and
+Prioritization
+Full visibility to image ownership and
+deployment history
+
+
+Automates Security Enforcement &
+Integrity Checking
+Automatically triggers security scans on active
+images and verifies application integrity
+
+
+                                                  © JFrog, 2026. All Rights Reserved.
+JFROG
+ AI & MLOPS
+
+
+
+    © JFrog, 2026. All Rights Reserved.
+JFrog MLOps in our Platform
+                 End-to-End Security
+
+ Open Source
+ Repositories
+
+
+                      Block Malicious Models              Model Scanning, Code and Package Scanning,                     Extend SSC Security
+                            at the Gate                         and Model License Compliance                               to the Runtime
+
+
+  Community
+   Models &      Discover, Build, Deploy
+ External APIs
+
+
+
+
+                                                                                       ML Data                   AI/ML Lifecycle
+    Data                                                                               Pipelines                  Management
+   Sources                                                                                                                                       Cloud
+                                               Discovery, Policies,             Dataset management,             Training, Fine-tuning,
+                                                  Governance                        Feature store           Building, Serving, Monitoring
+
+
+
+                                                                                                                                               Self-Hosted
+
+
+                  Store & Register
+
+
+                                                        Model, Container, Python, and Dataset Registry, and
+                                                                       Hugging Face Proxy
+
+
+                                                                      © JFrog, 2026. All Rights Reserved.
+A Single SDLC that Embeds AI/ML
+                                                                                                                                 OPS Teams
+
+
+
+
+ Dev                                                                   SDLC                                                      New version of
+Teams                                                                                                                           a market leading
+                                                                                                                                   SW Product
+
+                      CURATE           CODE                                                                  MONITOR
+                                                  BUILD            TEST                  RELEASE
+                       PKGS             &                                                                       &
+          DevOps                                    &                &                      &      OPERATE               SEC
+                        &            EXPERIMENT                                                              EVALUATE
+           Teams                                  TRAIN           SECURE                 DEPLOY                         Teams
+                      MODELS          TRACKING                                                                MODELS
+
+
+
+                                                                   MLOps                                                           Embedded
+    AI & Data      Enterprise Data
+                                                                                                                                   ML models
+     Science
+      Teams
+
+
+
+
+                                                          © JFrog, 2026. All Rights Reserved.
+                  JFrog ML
+                  Deliver Trusted AI Applications at Speed
+
+
+Unites MLOps and DevSecOps
+Apply the same secure lifecycle practices to AI/ML.
+
+
+Train, Deploy and Monitor Any Model
+Untangle complex toolchains for simplified AI lifecycles.
+
+
+Transforms Data into Useful Features
+Robust feature engineering pipelines across teams.
+
+
+Eliminates Infrastructure Hassles
+Focus on development and get models to production, fast.
+
+
+Achieves Secure and Compliant AI Usage
+Centralized control and traceability over model access and deployment
+
+
+                                                            © JFrog, 2026. All Rights Reserved.
+       AI SECURITY
+The unified hub for AI & ML initiatives, allowing customers to:
+
+
+
+
+   01 Discover Models
+
+   02 Secure & Govern Models
+
+   03 Connect & Deploy Models
+                                          © JFrog, 2026. All Rights Reserved.
+Our Partnership with Hugging Face
+Helping secure the world’s most popular model hub
+
+                   2M+
+                   scanned models in
+                   public repositories
+
+
+                   400+
+                   models contained
+                   malicious behavior
+
+
+                   60+
+                   models contained OS-
+                   agnostic reverse shell
+                   malware
+
+
+                                         © JFrog, 2026. All Rights Reserved.
+JFROG
+  DEVGOVOPS
+(GOVERNANCE & COMPLIANCE)
+
+
+
+
+         © JFrog, 2026. All Rights Reserved.
+                JFrog
+                AppTrust
+Application Context
+●   Complete application overview
+●   Clear ownership
+●   Business context
+●   SBOM
+●   Version lifecycle management
+
+
+Evidence-Based Control Points
+● Gates -trigger alerts as early as needed,
+  block as late as you prefer
+
+
+Certify releases with “Trusted Release” badge
+● Policy approved applications
+
+
+Maintain Trust with Post-Deployment Monitoring
+● Monitor and get alerts for new CVEs
+● Remediate to maintain application integrity
+
+
+                                                © JFrog, 2026. All Rights Reserved.
+                   E2E DevGovOps
+                       With JFrog AppTrust
+
+
+
+
+Evidence-Based     From Code                      Control Gates,      Natively
+ Unified Policy   To Consumer                    Throughout SDLC     Integrated
+    Engine                                                         Cross-platform
+
+                          © JFrog, 2026. All Rights Reserved.
+How is Trust Achieved?
+ Clear application entity and overview
+ Evidence-based policies acting as strategic gates across the SDLC
+ Application versions that comply with defined policies are marked “Trusted”
+ Post-release monitoring for new CVEs to ensure continued trust
+
+
+
+                                      Application
+         Application
+                                       Resource                           Compliance
+          Security
+                                     Management
+
+
+
+
+                                    © JFrog, 2026. All Rights Reserved.
+JFROG
+ CLOUD
+
+
+
+  © JFrog, 2026. All Rights Reserved.
+Fit-For-Purpose Cloud Freedom
+
+                  SaaS | Multi-cloud | Hybrid | Self-managed
+
+
+
+
+         PETABYTES
+    of monthly data transfer        SCALABLE                             MULTI-CLOUD
+                                  workloads that meet                     flexibility and vendor
+        THOUSANDS               customer’s hybrid needs                  freedom for customers
+    of concurrent requests
+
+
+
+        Architected for flexibility, scale, performance and resiliency
+                               IN THE ERA OF AI.
+                                   © JFrog, 2026. All Rights Reserved.
+JFROG
+STRATEGIC PARTNERS
+ & COLLABORATIONS
+
+
+
+      © JFrog, 2026. All Rights Reserved.
+JFrog <> NVIDIA
+
+
+
+   Enterprise approved NVIDIA                     Enhanced Security and                            Optimized Performance
+        NIM consumption                               Compliance                                       and Flexibility
+
+  • Artifactory as the single source of       • Continuous security and secrets              • Local hosting minimizes internet
+    truth aligns NIM consumption with           scanning across NIM models                     downloads and leverages high-speed
+    enterprise best practices                                                                  internal networks
+                                              • Centralized control for NIM and
+  • The solution enables seamless               other artifacts                              • Self-hosted, multi-cloud, and air-gap
+    workflows with NIM and all binaries                                                        deployment options
+                                              • Comprehensive access auditing
+                                                and usage statistics                         • Leverages JFrog as a unified gateway for
+
+
+
+
+  “
+                                                                                               seamless access to NVIDIA NIMs
+
+
+
+          By integrating with NVIDIA AI Enterprise and streamlining deployment onto AI Factories, JFrog is delivering
+          the essential pipeline to rapidly secure, manage, and scale these AI Agents from development straight into
+          production.
+                                                                                                       VP of Enterprise AI, NVIDIA
+
+                                                       © JFrog, 2026. All Rights Reserved.
+JFrog <> GitHub – One Platform Experience
+
+
+                       •   Simplified SSO setup, Identity & Access
+                           Management
+                                                                            “
+                       •   Traceability of binaries to source code
+   Risk Reduction,
+ Tool Consolidation,   •   Copilot-driven Agentic Coding and
+                                                                            JFrog’s technical chops
+          &                Remediation                                      and strategic alignment
+                                                                            with our product vision
+      Improved         •   Unified Advanced Security                        have been essential to
+                                                                            delivering scalable, high-
+Developer Experience   •   Simplify Auditing and Compliance                 impact solutions for our
+                                                                            customers. Here’s to our
+                           through Unified Attestations                     continued partnership…
+
+                                                                            Mario Rodriguez
+                                                                            Chief Product Officer
+                                                                            GitHub
+
+
+
+
+                                      © JFrog, 2026. All Rights Reserved.
+JFROG
+CUSTOMER WINS
+
+
+
+    © JFrog, 2026. All Rights Reserved.
+      Customer Success
+                                                                  Challenge                                                    JFrog Solution                       RESULTS
+
+
+        FORTUNE 100
+                                                        ● Migrate to the cloud
+                                                        ● Consolidate security
+                                                                                                               JFrog Cloud Enterprise+ provides an end-
+                                                                                                                   to-end platform to modernize and
+                                                                                                                 secure their Software Supply Chain
+                                                                                                                                                                    1.1M
+                                                        ● Achieve traceability from                                                                         Artifacts successfully migrated to
+  AUTOMOTIVE COMPANY                                                                                              (SSC), enabling faster, traceable, and   the cloud with continuous security
+                                                          source code to production
+                                                                                                                compliant software releases to vehicles.     from JFrog Advanced Security
+
+
+
+
+        FORTUNE 100
+                                                        ● Manage & scale operations
+                                                          for 20,000 developers
+                                                                                                                JFrog Cloud Enterprise+ centralizes
+                                                                                                               artifact management and provides a           < 8 hours
+          FINANCIAL                                     ● Ensure security, compliance                             unique protection layer against           To adopt JFrog Advanced Security
+      SERVICES COMPANY                                                                                            threats hiding in compiled code.           & JFrog Curation to holistically
+                                                          and global visibility
+                                                                                                                                                            secure the software supply chain
+
+
+
+
+        FORTUNE 500
+                                                         ● Improve resource
+                                                           management efficiently
+                                                                                                                  JFrog Cloud Enterprise+ provides
+                                                                                                                hybrid, global elastic service to ensure         20,000
+                                                                                                                  the software supply chain scales           Developers secured end-to-end
+  TECHNOLOGY COMPANY                                     ● Scale development                                                                               with >99.9% uptime and improved
+                                                                                                                throughout the entire organization
+                                                           operations globally                                                                             efficiency, with 200 days saved per
+                                                                                                                          of ~20k developers
+                                                                                                                                                                   year in admin costs
+
+
+
+
+* Results as reported by specific customer’s employee. Other organizations may experience different results.
+                                                                                                 © JFrog, 2026. All Rights Reserved.
+Voice Of Customer: Why We Win
+EXISTING                   WHY CUSTOMERS                                          JFROG’S DIFFERENTIATED
+OFFERINGS                  CHOOSE JFROG                                           PLATFORM
+
+HOME-GROWN /               ✓ Addresses enterprise-level complexity and scale
+IN-HOUSE APPROACH          ✓ Flexible and easy to use                             ✓ Unique focus on software
+                           ✓ Strong ecosystem integration                           artifacts as system of record
+
+
+DEVOPS FOCUSED VENDORS     ✓ Depth of functionality and scalability               ✓ End-to-end platform unifying
+                                                                                    DevOps, DevSecOps, MLOps,
+                           ✓ Universal package support
+                                                                                    DevGovOps
+                           ✓ Hybrid all-in-one solution
+
+                                                                                  ✓ Holistic software supply
+CLOUD PROVIDERS            ✓ Hybrid                                                 chain security
+                           ✓ Multi-cloud
+                           ✓ Breadth and depth of functionality                   ✓ SaaS, Multi-cloud, Hybrid &
+                                                                                    On-prem flexibility
+SECURITY POINT SOLUTIONS   ✓ Holistic security built-in, not bolted on
+                           ✓ Code, binary, container & Runtime security in one    ✓ Deep developer mindshare
+                           ✓ Deep contextual analysis to deliver focus              with enterprise scalability
+
+
+
+
+                                            © JFrog, 2026. All Rights Reserved.
+JFrog Drives Global Industries
+    JFrog Enterprise+ will provide us with an ideal                                                   JFrog Enterprise+ increases developer
+     setup that will allow us to meet our rigorous                                                productivity and eliminates frustration. JFrog
+
+
+
+
+           JFROG
+     requirements from the get go. It's advanced                                                  Distribution is basically a CDN On-Prem that
+    capabilities, like Access Federation, will reduce                                              enables us to distribute software to remote
+   our overhead by keeping the users, permissions,                                                          locations in a reliable way.
+          and groups in-sync between sites.
+
+
+
+
+  “                                                                                           “
+                     Siva Mandadi
+               DevOps - Autonomous Driving                                                                       Artem Semenov
+                        Mercedes                                                                       Senior Manager for DevOps and Tooling
+                                                                                                                 Align Technology
+
+
+
+
+      Instead of a 15-month cycle, today we can                                               Since moving to Artifactory, our team has been
+             release virtually on request.                                                       able to cut down our maintenance burden
+                                                                                               significantly… we’re able to move on and be a
+                                                                                                    more in depth DevOps organization.
+
+
+
+
+  “                                                                                           “
+                                                                                                                  Stefan Krause
+                 Martin Eggenberger                                                                              Software Engineer
+                   Chief Architect                                                                                    Workiva
+                      Monster
+
+                                                        © JFrog, 2026. All Rights Reserved.
+JFROG
+ THE NUMBERS
+
+
+
+    © JFrog, 2026. All Rights Reserved.
+Consistent Revenue Growth
+Total Revenue
+$MM
+
+
+
+
+                                                28%
+                                               Growth
+               24%                                                  681.0
+                                                                                                                                                                                179.2 184.0
+              Growth
+                                                                                                                                                                        163.8
+                                                                                                                                                                154.0
+                                  531.8                                                                                                                 145.3
+                                                                                                                                                136.9
+      428.5                                                                                                                       122.4 127.2
+                                                                                                                          116.1
+                                                                                                    103.0 109.1
+
+
+
+
+      FY'24                      FY'25                           FY'26 (1)
+
+
+
+
+              (1)   Based on the midpoint of our total revenue guidance for FY’26
+              (2)   Based on the midpoint of our total revenue guidance for 4Q’26
+
+                                                                                    © JFrog, 2026. All Rights Reserved.
+High NET & Gross Dollar Retention
+                                  Trailing 4-Quarter Average NDRR(1)
+
+
+                                                                                                                                         124%
+
+
+                                                                                                           121%
+
+
+                 118%
+                                               119%
+                                                                             120%
+                                                                                                                                                                                          97%
+                                                                                                                                                                                        Gross Dollar
+                                                                                                                                                                                      Retention Rate(2)
+
+
+
+
+                 Q3'25                         Q4'25                         Q1'26                         Q2'26                         Q3'26
+
+    (1)   Our net dollar retention rate compares our annual recurring revenue (“ARR”) from the same set of customers across comparable periods. Our ARR includes monthly subscription customers, so long as we generate
+          revenue from these customers. We annualize our monthly subscriptions by taking the revenue we would contractually expect to receive from such customers in a given month and multiplying it by 12. We calculate
+          net dollar retention rate by first identifying customers (the “Base Customers”), which were customers in the last month of a particular quarter (the “Base Quarter”). We then calculate the contracted ARR from these
+          Base Customers in the last month of the same quarter of the subsequent year (the “Comparison Quarter”). This calculation captures upsells, contraction, and attrition since the Base Quarter. We then divide total
+          Comparison Quarter ARR by total Base Quarter ARR for Base Customers. Our net dollar retention rate in a particular quarter is obtained by averaging the result from that particular quarter with the corresponding
+          results from each of the prior three quarters.
+    (2)   We calculate gross dollar retention rate by first calculating Base Quarter ARR for Base Customers minus ARR attrition for those customers between the Base Quarter and the Comparison Quarter, divided by their
+          contracted Base Quarter ARR. ARR attrition for those customers for each quarter is calculated by identifying any customer that has zero ARR at the end of the Comparison Quarter, but had positive ARR in the Base
+          Quarter, and aggregating the dollars of ARR generated by each such customer in the Base Quarter. Our gross dollar retention rate reflects only customer losses and does not reflect customer expansion or
+          contraction. Our gross dollar retention rate in a particular quarter is obtained by averaging the result from that particular quarter with the corresponding results from each of the prior three quarters.
+
+                                                                                   © JFrog, 2026. All Rights Reserved.
+LAND & EXPAND IN ACTION
+Fortune 100 Automotive Company                                                                     Fortune 100 Healthcare Company
+ARR ($ Thousands)                                                                                  ARR ($ Thousands)                                                    4,203
+                                                               10,250 10,261
+                                                                                                                                                                3,429
+
+
+
+
+                                               2,494   2,667
+                                                                                                                    213    247    225    229    341     303
+   1     16         46    48    102     64                                                         86         94
+
+ 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025                                              2016         2017   2018   2019   2020   2021   2022    2023    2024    2025
+
+
+
+Fortune 100 Financial Company                                                                      Global 2000 Aerospace & Defense Company
+ARR ($ Thousands)                                                      5,648                       ARR ($ Thousands)                                                    2,833
+                                                               4,601                                                                                            2,250
+
+                                                                                                                                                        1,516
+                                                                                                                                                1,338
+                                               2,313 2,508
+                                                                                                                                         946
+                                                                                                                                  797
+                                       1,225                                                                               622
+                                699                                                                                 390
+                         430                                                                      149        243
+   1      88        88
+
+ 2016   2017   2018      2019   2020   2021    2022    2023    2024    2025                     2016         2017   2018   2019   2020   2021   2022    2023    2024    2025
+
+
+
+                                                                       © JFrog, 2026. All Rights Reserved.
+CONSISTENT EXPANSION
+                                                                                                                              ARR
+
+
+
+
+  2011   2012    2013     2014      2015       2016     2017    2018    2019   2020    2021     2022     2023      2024       2025
+
+         2011   2012    2013     2014   2015     2016    2017    2018   2019   2020   2021    2022     2023     2024   2025
+ENTERPRISE+ PLATFORM ADOPTION
+Percent of Revenue from Enterprise Plus Subscriptions
+
+
+                                                                                                                       109M
+                                                                                                                       61%
+                                                                                                               97M
+                                                                                                       90M     59%
+                                                                                               83M     58%
+                                                                                       76M     57%
+                                                     67M                70M            56%
+                                          62M        55%                55%
+                                 55M      54%
+               49M      51M
+      47M                        50%
+               49%      50%
+      49%
+
+
+
+
+     Q4-23    Q1-24    Q2-24    Q3-24    Q4-24     Q1-25              Q2-25            Q3-25   Q4-25   Q1-26   Q2-26   Q3-26
+
+
+
+
+                                                 © JFrog, 2026. All Rights Reserved.
+Investor Relations | LT Target Model
+
+ ($ in millions)            FY25A                                          FY26E      FY27E
+
+
+ Revenue                    $531.8                                    $680 - 682      $775 - 825
+
+ Gross Margin               83.3%                                     83.0 – 83.5%    ~80.0%
+
+ Operating Margin           17.3%                                     20.9% - 21.2%   21.0-23.0%
+
+ Free-Cash-Flow $           $142.3                                    $194 - $196     $200-240
+
+ Free-Cash-Flow Margin      26.7%                                      28.6%          26.0-29.0%
+
+
+ ***Model Issued May 2023
+
+
+
+
+                                     © JFrog, 2026. All Rights Reserved.
+MAY THE FROG BE WITH YOU!
+
+
+         © JFrog, 2026. All Rights Reserved.
+GAAP to NON-GAAP Reconciliations
+Gross Profit and Margin                                                                     Three Months Ended            Nine Months Ended
+(In $000)                                                                                     September 30,                 September 30,
+                                                                                            2026           2025           2026          2025
+Reconciliation of gross profit and gross margin
+GAAP gross profit                                                                       $    142,652   $   106,007    $   390,649   $   295,251
+ Plus: Share-based compensation expense                                                        4,298          4,420        12,467        12,830
+ Plus: Amortization of acquired intangibles                                                    2,846          4,501        11,842        13,613
+Non-GAAP gross profit                                                                   $    149,796   $   114,928    $   414,958   $   321,694
+
+GAAP gross margin                                                                              79.6%          77.4%         78.6%           76.4%
+Non-GAAP gross margin                                                                          83.6%          83.9%         83.5%           83.2%
+
+
+
+
+                                                  © JFrog, 2026. All Rights Reserved.
+GAAP to NON-GAAP Reconciliations
+Operating Expenses                                                                               Three Months Ended             Nine Months Ended
+(In $000)                                                                                           September 30,                 September 30,
+                                                                                                  2026         2025             2026         2025
+Reconciliation of operating expenses
+GAAP research and development                                                                $     56,353    $    51,167    $   162,193     $   141,926
+ Less: Share-based compensation expense                                                           (14,513)       (15,254)       (42,704)        (43,417)
+ Less: Acquisition-related costs                                                                     (959)        (1,112)        (3,146)         (3,452)
+ Plus: Acquisition-related refundable research and development tax credits                          3,612            —            3,612              —
+Non-GAAP research and development                                                            $     44,493    $   34,801     $   119,955     $    95,057
+
+GAAP sales and marketing                                                                     $     62,632    $    55,969    $   181,526     $   164,212
+ Less: Share-based compensation expense                                                           (14,129)       (14,446)       (39,456)        (40,533)
+ Less: Acquisition-related costs                                                                     (406)          (449)        (1,344)         (1,386)
+ Less: Amortization of acquired intangibles                                                          (175)          (261)          (525)         (2,632)
+Non-GAAP sales and marketing                                                                 $     47,922    $    40,813    $   140,201     $   119,661
+
+GAAP general and administrative                                                              $     25,516    $   20,461     $     74,959    $    59,644
+ Less: Share-based compensation expense                                                            (8,853)       (6,740)         (26,370)       (18,934)
+ Less: Acquisition-related costs                                                                       (1)          (17)             (40)           (49)
+Non-GAAP general and administrative                                                          $     16,662    $   13,704     $     48,549    $    40,661
+
+                                                       © JFrog, 2026. All Rights Reserved.
+GAAP to NON-GAAP Reconciliations
+Operating Income (Loss) and Margin                                                                Three Months Ended             Nine Months Ended
+(In $000)                                                                                           September 30,                  September 30,
+                                                                                                  2026        2025               2026        2025
+Reconciliation of operating income (loss) and operating margin
+GAAP operating loss                                                                           $     (1,849)   $   (21,590)   $    (28,029)   $   (70,531)
+ Plus: Share-based compensation expense                                                             41,793        40,860         120,997         115,714
+ Plus: Acquisition-related costs                                                                     1,366         1,578           4,530           4,887
+ Plus: Amortization of acquired intangibles                                                          3,021         4,762          12,367          16,245
+ Less: Acquisition-related refundable research and development tax credits                          (3,612)           —           (3,612)             —
+Non-GAAP operating income                                                                     $     40,719    $   25,610     $   106,253     $    66,315
+
+GAAP operating margin                                                                                (1.0)%       (15.8)%          (5.6)%         (18.2)%
+Non-GAAP operating margin                                                                            22.7%          18.7%          21.4%            17.2%
+
+
+
+
+                                                        © JFrog, 2026. All Rights Reserved.
+GAAP to NON-GAAP Reconciliations
+Free Cash Flow                                                                                  Three Months Ended                 Nine Months Ended
+(In $000)                                                                                             September 30,                  September 30,
+                                                                                                  2026              2025           2026            2025
+Reconciliation of free cash flow
+Net cash provided by operating activities                                                  $          69,314    $    30,157    $   164,726     $    95,034
+ Less: purchases of property and equipment                                                            (2,823)        (1,346)        (7,200)         (2,620)
+Free cash flow                                                                             $          66,491    $    28,811    $   157,526     $    92,414
+
+
+Supplemental disclosure:
+Key employee holdback payments related to acquisitions(1)                                  $          (5,654)   $    (5,654)   $     (5,654)   $    (5,654)
+
+(1) Payments were made pursuant to a holdback arrangement with key employees of Qwak AI Ltd., which was acquired in July 2024.
+
+
+
+
+                                                                © JFrog, 2026. All Rights Reserved.
+

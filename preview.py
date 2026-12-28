@@ -4,11 +4,12 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 
 from hfr import ROOT, load_case, match, read_file
+from walkthrough import build
 
 
 def assets():
     """Expose only the reader and its eight verified PDF companions."""
-    result = {"/index.html": ("text/html; charset=utf-8", read_file(ROOT / "index.html"))}
+    result = {"/index.html": ("text/html; charset=utf-8", build(local=True))}
     result["/"] = result["/index.html"]
     for key in ("CSCO", "M4"):
         for name, info in load_case(ROOT / "cases", key)["materials"].items():

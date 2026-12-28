@@ -1,5 +1,7 @@
 # Source records and availability
 
+For JFrog, GitLab and Agility, see the [23-document register · 软件与机器人研究材料](RESEARCH-CASES.md).
+
 For MiniMax M4, see the [document register](M4.md). For Cisco materials, see [the release order and document register](CISCO.md). The two Anthropic cases are documented below.
 
 Each case uses immutable UTF-8 snapshots. [The manifest](../cases/manifest.json) binds the file names, byte counts, SHA-256 values and prompt sequence. These are the text files used in the pilot, not newly downloaded HTML or PDFs. Their line numbers refer to the snapshots in this repository.

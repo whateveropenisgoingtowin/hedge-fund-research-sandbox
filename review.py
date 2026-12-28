@@ -65,12 +65,15 @@ def verified(run):
     state = hfr.verify(run, hfr.catalog_for(run), include_answers=True)
     key = state["run"]["case"]
     check(state["status"] == "complete", "Finish all submissions before review")
-    check(key in ("01", "02", "CSCO", "M4") and len(state["rounds"]) == (2 if key == "02" else 3),
+    check(key in ("01", "02", "CSCO", "M4", "FROG", "AGLT") and len(state["rounds"]) == (2 if key in ("02", "FROG", "AGLT") else 3),
           "Unrecognized exercise")
     return state
 
 
 def sheet(state):
+    if state["run"]["case"] in ("FROG","AGLT"):
+        from field_review import blank
+        return blank(state)
     if state["run"]["case"] == "CSCO":
         from cisco_review import blank
         return blank(state)
@@ -147,6 +150,9 @@ def audit_number(item, answer, label, case, primary):
 
 def evaluate(run, form):
     state = verified(run)
+    if state["run"]["case"] in ("FROG","AGLT"):
+        from field_review import evaluate_sheet
+        return evaluate_sheet(state,form,fields,assess)
     if state["run"]["case"] == "CSCO":
         from cisco_review import evaluate_sheet
         return evaluate_sheet(state, form, fields, assess)

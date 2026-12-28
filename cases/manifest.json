@@ -53,6 +53,45 @@
         }
       ]
     },
+    "AGLT": {
+      "materials": {
+        "20261006_Investor_Day.txt": {
+          "bytes": 66546,
+          "sha256": "d7fd090a1829f8072e1245f962219d82408efb891c9fa1dc3bbbe03c8594a13c"
+        },
+        "20261026_GXO.txt": {
+          "bytes": 19529,
+          "sha256": "2bb7de60a252e5f868fc12795ac2c5383768d2dcd51552d0c677afff8774b053"
+        },
+        "20261116_S1A.txt": {
+          "bytes": 914374,
+          "sha256": "9fc37c7e13e92e978e63fa8217f9ab0a475a47455986d447a3760908bda1bd53"
+        },
+        "Agility.txt": {
+          "bytes": 3280,
+          "sha256": "c2c0ad54523973412da7bdedf0effa409d4eaccf56bd8461f3e95cdf7fdf8d96"
+        }
+      },
+      "prompts": [
+        {
+          "bytes": 469,
+          "file": "brief.txt",
+          "release": [
+            "20261116_S1A.txt",
+            "20261006_Investor_Day.txt",
+            "20261026_GXO.txt",
+            "Agility.txt"
+          ],
+          "sha256": "d756027f20507fee8a04b7971191480aa9c7a802bae960a7251bce6ad90cc620"
+        },
+        {
+          "bytes": 363,
+          "file": "review.txt",
+          "release": [],
+          "sha256": "81fcb6b9d914a9c0f1f6601bb94748cd83143b8cfe004d7cdbf3d7a7399c4cff"
+        }
+      ]
+    },
     "CSCO": {
       "materials": {
         "Award.txt": {
@@ -211,6 +250,120 @@
           "file": "03.txt",
           "release": [],
           "sha256": "9eb1f0cbfcb4fe9a5c0cd9a57b389b40d8807783c882b8fb5c1aea993f346fbe"
+        }
+      ]
+    },
+    "FROG": {
+      "materials": {
+        "ECR.txt": {
+          "bytes": 13625,
+          "sha256": "cc74374e7eed3ec2bb12ec05f8da6c7e3dd6120fd89f05ed078bd9cb38fd254d"
+        },
+        "F2025Q2.txt": {
+          "bytes": 26967,
+          "sha256": "9b5911a3dca1001d0bc51c26b6b1c68c5c7e8cb757c0b0e66b24bb98b9c3633f"
+        },
+        "F2025Q4.txt": {
+          "bytes": 28597,
+          "sha256": "7b73d65383abeeb6f4fa8afb12df68557d79830c60d7abad3c037695a78242d9"
+        },
+        "F2026Q1.txt": {
+          "bytes": 26419,
+          "sha256": "5d5ddb8f0f4060a47921b569358d28b4a5e9080da3faea5a25515f4cd4c818ba"
+        },
+        "F2026Q2.txt": {
+          "bytes": 28698,
+          "sha256": "824d8591d36fe17c298acd53c2d3dd368a969429920f2941cfffa15c2aa8ca57"
+        },
+        "G2025Q2.txt": {
+          "bytes": 28032,
+          "sha256": "b3d6063c18861882d1eb9a0429ee04fff9e4393e0eaffead77e4fa456d4fb548"
+        },
+        "G2025Q4.txt": {
+          "bytes": 29999,
+          "sha256": "63e1e240fe811a2600151281404a317236727457061960555af7fd3823a5d446"
+        },
+        "G2026Q1.txt": {
+          "bytes": 26600,
+          "sha256": "ff62eb5856f06c25d76bdf32295cc0c3e1b158783c3f48693614382d72de56a8"
+        },
+        "G2026Q2.txt": {
+          "bytes": 29142,
+          "sha256": "3642812470f7b8a4e05cbbed6715fbfab1324acff027831bf9dc69282ff8dded"
+        },
+        "GitLab_Q3_10Q.txt": {
+          "bytes": 334531,
+          "sha256": "820fb51a1fa0b3576490b7e7d2f17c235789c6c35ba84cc70a783720f9b8f1f1"
+        },
+        "GitLab_Q3_release.txt": {
+          "bytes": 31218,
+          "sha256": "8ea3b6b8ad4acd104594fe9afebebd92d1d438ca9d626bebec49d067b1812c1d"
+        },
+        "GitLab_Q3_slides.txt": {
+          "bytes": 41038,
+          "sha256": "1515353a4dec26a4aae605d204449341ed9b0d06b93892b2195b2465fe8040de"
+        },
+        "JFrog_Cloud.txt": {
+          "bytes": 295,
+          "sha256": "b89337902efefe8026688257ca77ba70facdab7fdbf884c7262b6b9a67d69726"
+        },
+        "JFrog_Q3_10Q.txt": {
+          "bytes": 327948,
+          "sha256": "acda29eb0dcf12cd561e53dc6b407ccd9df5eff727baf04ca01473726f87ffe1"
+        },
+        "JFrog_Q3_call.txt": {
+          "bytes": 52394,
+          "sha256": "d0b9a6f150b4a467092d89e8acf25c4e9f2e60ab3692a5b47bddc551ad7c92e1"
+        },
+        "JFrog_Q3_release.txt": {
+          "bytes": 30300,
+          "sha256": "eb2ab81f1d8153bd6dd3a9a36700fbe443bcf9b6ee97a3c111db066fc1ac52d9"
+        },
+        "JFrog_Q3_slides.txt": {
+          "bytes": 60780,
+          "sha256": "4a9dd176e9ba3a3751efd5637dc5a18f6a182dae83c5ad790422b4dd16139ea9"
+        },
+        "gitlab.txt": {
+          "bytes": 37126,
+          "sha256": "2709e41d2e6407c7cc56ad6a2ba084c01f067f4006ee2baa009ed46633c993a8"
+        },
+        "gitusage.txt": {
+          "bytes": 8004,
+          "sha256": "9d864ed0d8bbd2211cbfbde2cfac7dcd418c9f9cdc7c1343d7ab03cf191c166b"
+        }
+      },
+      "prompts": [
+        {
+          "bytes": 485,
+          "file": "brief.txt",
+          "release": [
+            "JFrog_Q3_10Q.txt",
+            "GitLab_Q3_10Q.txt",
+            "JFrog_Q3_release.txt",
+            "GitLab_Q3_release.txt",
+            "F2025Q2.txt",
+            "F2025Q4.txt",
+            "F2026Q1.txt",
+            "F2026Q2.txt",
+            "G2025Q2.txt",
+            "G2025Q4.txt",
+            "G2026Q1.txt",
+            "G2026Q2.txt",
+            "JFrog_Q3_slides.txt",
+            "GitLab_Q3_slides.txt",
+            "JFrog_Q3_call.txt",
+            "gitlab.txt",
+            "gitusage.txt",
+            "ECR.txt",
+            "JFrog_Cloud.txt"
+          ],
+          "sha256": "e429a1aacd73886514841b98566fdc9543dcc363d7e748b38c055aab178a9b13"
+        },
+        {
+          "bytes": 757,
+          "file": "review.txt",
+          "release": [],
+          "sha256": "7e0127dc366a800fabbe06ddf088658c7ebe69390c09949ef5221f63a781cc35"
         }
       ]
     },

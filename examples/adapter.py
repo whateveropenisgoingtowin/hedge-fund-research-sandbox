@@ -55,7 +55,7 @@ def run_case(case, output, respond, *, materials=None, roadshow_note=None, label
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("case", choices=("01", "02", "CSCO", "M4"))
+    parser.add_argument("case", choices=("01", "02", "CSCO", "M4", "FROG", "AGLT"))
     parser.add_argument("--output", type=Path, required=True, help="new directory outside the repository")
     parser.add_argument("--roadshow-note", type=Path, help="optional byte-identical copy of the bundled case 02 note")
     args = parser.parse_args(argv)
@@ -67,6 +67,9 @@ def main(argv=None):
         from examples.cisco import EXAMPLES as rows
     if args.case == "M4":
         from examples.m4 import EXAMPLES as rows
+    if args.case in ("FROG", "AGLT"):
+        from examples.field import teaching
+        rows = teaching(args.case)
     replies = tuple(row[0] + "\n" for row in rows)
 
     def scripted(*, prompt, attachments, history):
